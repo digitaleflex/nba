@@ -12,38 +12,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Trois voix (charte « Le Registre ») : voir styles/fonts.css */
+  --font-sans: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  --color-background: #fafbfc;
-  --color-foreground: oklch(0.15 0.01 260);
-  --color-card: #ffffff;
-  --color-card-foreground: oklch(0.15 0.01 260);
-  --color-popover: #ffffff;
-  --color-popover-foreground: oklch(0.15 0.01 260);
-  --color-primary: oklch(0.35 0.06 260);
+  /* Matières : papier (clair) et nuit (sombre). Le vert Signal est réservé à l'action. */
+  --color-background: #f4f1ea;
+  --color-foreground: #0a1628;
+  --color-card: #fffdf8;
+  --color-card-foreground: #0a1628;
+  --color-popover: #fffdf8;
+  --color-popover-foreground: #0a1628;
+  --color-primary: #076c42; /* vert lisible sur papier (5,8:1) */
   --color-primary-foreground: #ffffff;
-  --color-secondary: oklch(0.55 0.03 260);
+  --color-secondary: #5a6474;
   --color-secondary-foreground: #ffffff;
-  --color-muted: oklch(0.96 0.005 260);
-  --color-muted-foreground: oklch(0.55 0.01 260);
-  --color-accent: oklch(0.45 0.08 260);
-  --color-accent-foreground: #ffffff;
-  --color-destructive: oklch(0.55 0.2 25);
+  --color-muted: #ebe6da;
+  --color-muted-foreground: #5a6474;
+  --color-accent: #0a1628;
+  --color-accent-foreground: #f4f1ea;
+  --color-destructive: #b3312e; /* pertes, ratures */
   --color-destructive-foreground: #ffffff;
-  --color-success: oklch(0.6 0.18 155);
+  --color-success: #076c42;
   --color-success-foreground: #ffffff;
-  --color-warning: oklch(0.75 0.15 85);
-  --color-warning-foreground: oklch(0.15 0.01 260);
-  --color-border: oklch(0 0 0 / 0.08);
-  --color-input: oklch(0 0 0 / 0.1);
-  --color-ring: oklch(0.45 0.08 260);
+  --color-warning: #ffb547; /* ambre : urgence uniquement */
+  --color-warning-foreground: #0a1628;
+  --color-border: rgb(10 22 40 / 0.18);
+  --color-input: rgb(10 22 40 / 0.28);
+  --color-ring: #19c37d;
 
   /* Interactive state tokens */
-  --color-hover: oklch(0.93 0.005 260);
-  --color-active: oklch(0.3 0.06 260);
-  --color-selected: oklch(0.35 0.06 260 / 0.1);
-  --color-disabled: oklch(0 0 0 / 0.4);
+  --color-hover: #ebe6da;
+  --color-active: #055a37;
+  --color-selected: rgb(7 108 66 / 0.1);
+  --color-disabled: rgb(10 22 40 / 0.4);
 
   /* Touch targets (WCAG 2.2 — minimum 44×44) */
   --touch-target-min: 44px;
@@ -61,53 +64,60 @@
   --spacing-10: 40px;
   --spacing-12: 48px;
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
+  /* Coins quasi droits : le registre n'a pas de cartes arrondies.
+     (rounded-full reste rond : avatars, pastilles.) */
+  --radius-xs: 0px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
 
-  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.04);
-  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.03);
-  --shadow-md: 0 4px 16px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);
-  --shadow-lg: 0 8px 32px oklch(0 0 0 / 0.08), 0 4px 8px oklch(0 0 0 / 0.04);
-  --shadow-xl: 0 16px 56px oklch(0 0 0 / 0.1), 0 8px 16px oklch(0 0 0 / 0.06);
-  --shadow-2xl: 0 24px 80px oklch(0 0 0 / 0.14), 0 12px 24px oklch(0 0 0 / 0.08);
-  --shadow-primary: 0 4px 20px oklch(0.35 0.06 260 / 0.18);
+  /* Pas d'ombre portée : des filets. Seuls les calques flottants gardent un léger relief. */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 8px 24px rgb(10 22 40 / 0.12);
+  --shadow-xl: 0 12px 32px rgb(10 22 40 / 0.16);
+  --shadow-2xl: 0 20px 48px rgb(10 22 40 / 0.2);
+  --shadow-primary: none;
 
-  /* Gradient signature de marque */
-  --gradient-primary: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  /* Plus de dégradé : un aplat vert */
+  --gradient-primary: linear-gradient(var(--color-primary), var(--color-primary));
 }
 
 .dark {
-  --color-background: #09090b;
-  --color-foreground: #fafafa;
-  --color-card: #0c0c0f;
-  --color-card-foreground: #fafafa;
-  --color-popover: #121215;
-  --color-popover-foreground: #fafafa;
-  --color-primary: oklch(0.45 0.08 260);
-  --color-primary-foreground: #ffffff;
-  --color-secondary: oklch(0.25 0.03 260);
-  --color-secondary-foreground: #a1a1aa;
-  --color-muted: #18181b;
-  --color-muted-foreground: #a1a1aa;
-  --color-accent: oklch(0.35 0.06 260);
-  --color-accent-foreground: #fafafa;
-  --color-destructive: oklch(0.55 0.2 25);
-  --color-destructive-foreground: #fafafa;
-  --color-success: oklch(0.6 0.18 155);
-  --color-success-foreground: #09090b;
-  --color-warning: oklch(0.75 0.15 85);
-  --color-warning-foreground: #09090b;
-  --color-border: oklch(1 0 0 / 0.1);
-  --color-input: oklch(1 0 0 / 0.12);
-  --color-ring: oklch(0.45 0.08 260);
+  --color-background: #0a1628;
+  --color-foreground: #e8edf4;
+  --color-card: #0f1e33;
+  --color-card-foreground: #e8edf4;
+  --color-popover: #13233a;
+  --color-popover-foreground: #e8edf4;
+  --color-primary: #19c37d; /* Signal */
+  --color-primary-foreground: #0a1628;
+  --color-secondary: #1a2c46;
+  --color-secondary-foreground: #9aa8bb;
+  --color-muted: #13233a;
+  --color-muted-foreground: #9aa8bb;
+  --color-accent: #e8edf4;
+  --color-accent-foreground: #0a1628;
+  --color-destructive: #e0605c;
+  --color-destructive-foreground: #0a1628;
+  --color-success: #19c37d;
+  --color-success-foreground: #0a1628;
+  --color-warning: #ffb547;
+  --color-warning-foreground: #0a1628;
+  --color-border: rgb(255 255 255 / 0.14);
+  --color-input: rgb(255 255 255 / 0.22);
+  --color-ring: #19c37d;
 
   /* Interactive state tokens - dark mode */
-  --color-hover: oklch(0.22 0.02 260);
-  --color-active: oklch(0.55 0.08 260);
-  --color-selected: oklch(0.45 0.08 260 / 0.15);
-  --color-disabled: oklch(1 0 0 / 0.3);
+  --color-hover: #1a2c46;
+  --color-active: #2bd68f;
+  --color-selected: rgb(25 195 125 / 0.14);
+  --color-disabled: rgb(255 255 255 / 0.3);
+
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 12px 32px rgb(0 0 0 / 0.5);
+  --shadow-2xl: 0 20px 48px rgb(0 0 0 / 0.55);
 }

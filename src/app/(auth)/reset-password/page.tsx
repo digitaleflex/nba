@@ -7,7 +7,8 @@ import { toast } from "sonner"
 import { authClient } from "@nba/lib/auth-client"
 import { Button, Input, Card, CardContent } from "@nba/design-system"
 import { PasswordField } from "@nba/app/components/password-field"
-import { TrendingUp, CheckCircle, ArrowLeft } from "lucide-react"
+import { CheckCircle, ArrowLeft } from "lucide-react"
+import { BrandMark } from "@nba/app/components/brand-mark"
 
 export default function ResetPasswordPage({
   searchParams,
@@ -104,9 +105,7 @@ export default function ResetPasswordPage({
 
       <div className="w-full max-w-sm space-y-8">
         <div className="text-center space-y-3">
-          <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/20 animate-float">
-            <TrendingUp className="size-7 text-primary" />
-          </div>
+          <BrandMark />
           <h1 className="text-3xl font-bold tracking-tight">
             Nouveau mot de passe
           </h1>

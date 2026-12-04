@@ -5,7 +5,8 @@ import Link from "next/link"
 import { toast } from "sonner"
 import { Button, Input, Card, CardContent, Tooltip, TooltipTrigger, TooltipContent } from "@nba/design-system"
 import { PasswordField } from "@nba/app/components/password-field"
-import { TrendingUp, HelpCircle } from "lucide-react"
+import { HelpCircle } from "lucide-react"
+import { BrandMark } from "@nba/app/components/brand-mark"
 import { safeAuthErrorMessage, AUTH_MESSAGES } from "@nba/lib/auth-error-messages"
 
 export default function LoginPage() {
@@ -83,9 +84,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-sm space-y-8">
         <div className="text-center space-y-3">
-          <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/20 animate-float">
-            <TrendingUp className="size-7 text-primary" />
-          </div>
+          <BrandMark />
           <h1 className="text-3xl font-bold tracking-tight">
             <span className="text-primary">Never</span>BrokeAgain
           </h1>
