@@ -195,7 +195,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
                     <XAxis dataKey="day" tick={AXIS_TICK} axisLine={false} tickLine={false} />
                     <YAxis allowDecimals={false} tick={AXIS_TICK} axisLine={false} tickLine={false} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "var(--color-muted)", opacity: 0.4 }} />
-                    <Bar dataKey="signaux" name="Signaux" fill="#10b981" radius={[6, 6, 0, 0]} barSize={24} />
+                    <Bar dataKey="signaux" name="Signaux" fill="#19c37d" radius={[6, 6, 0, 0]} barSize={24} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

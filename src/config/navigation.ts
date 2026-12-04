@@ -82,7 +82,7 @@ const dashboardMobile: NavItem[] = [
   {
     id: "dashboard",
     href: "/dashboard",
-    label: "Tableau de bord",
+    label: "Accueil",
     icon: LayoutDashboard,
     isActive: (pathname) => pathname === "/dashboard",
   },

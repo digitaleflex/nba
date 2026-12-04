@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
-import {Card, CardContent, Badge, Input, Button, cn, EmptyState, Page, PageHeader} from "@nba/design-system"
+import {Card, CardContent, Input, Button, cn, EmptyState, Page, PageHeader} from "@nba/design-system"
 import { useDebouncedValue } from "@nba/design-system/hooks/use-debounced-value"
 import { ArrowRight } from "lucide-react"
 import {
@@ -19,6 +19,7 @@ import {
   Archive,
 } from "lucide-react"
 import { MarkdownMessage } from "@nba/lib/markdown"
+import { parseSignalHeadline } from "@nba/lib/signal-headline"
 import { useSocket } from "@nba/lib/hooks/use-socket"
 import { useNotificationSound } from "@nba/lib/hooks/use-notification-sound"
 import { MobileFilterSheet } from "./mobile-filter-sheet"
@@ -110,6 +111,7 @@ function getDateGroup(dateStr: string): string {
 
 function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?: boolean }) {
   const Comp = justArrived ? motion.div : "div"
+  const head = parseSignalHeadline(signal.content)
   return (
     <Comp
       {...(justArrived ? { initial: { x: 20, opacity: 0 }, animate: { x: 0, opacity: 1 }, transition: { duration: 0.3 } } : {})}
@@ -119,21 +121,17 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
         "relative overflow-hidden border border-border/50 bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200 cursor-pointer",
         justArrived && "ring-2 ring-primary/60"
       )}>
-        {!signal.read && (
-          <div className="absolute right-3 top-3 z-10">
-            <Badge variant="default" className="bg-primary text-primary-foreground text-xs tracking-wider font-bold uppercase px-2 py-0.5 animate-[bounce_1s_ease-in-out_infinite]">
-              Nouveau
-            </Badge>
-          </div>
-        )}
+        {!signal.read && <span className="absolute inset-y-0 left-0 w-1 bg-primary" aria-hidden="true" />}
         <CardContent className="p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 font-mono tabular-nums">
               <Clock className="size-3.5 shrink-0" />
               <span>{formatRelativeDate(signal.publishedAt || signal.createdAt)}</span>
-              <span aria-hidden="true">•</span>
+              <span aria-hidden="true">·</span>
               <span>{formatTime(signal.publishedAt || signal.createdAt)}</span>
-              {!signal.read && <span className="size-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />}
+              {!signal.read && (
+                <span className="label-mono text-primary">Nouveau</span>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
               {signal.taken && (
@@ -146,9 +144,33 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
             </div>
           </div>
 
-          <div className="text-sm text-foreground whitespace-pre-wrap leading-relaxed break-words line-clamp-6">
-            <MarkdownMessage content={signal.content} />
-          </div>
+          {head && (
+            <div className="flex items-baseline gap-3 border-b border-dashed border-border pb-3">
+              <span
+                className={cn(
+                  "label-mono px-1.5 py-0.5 border",
+                  head.side === "BUY" ? "border-success/40 bg-success/10 text-success" : "border-destructive/40 bg-destructive/10 text-destructive"
+                )}
+              >
+                {head.side === "BUY" ? "Achat" : "Vente"}
+              </span>
+              <span className="font-display text-2xl leading-none">{head.symbol}</span>
+              {head.entry && (
+                <span className="ml-auto font-mono text-sm tabular-nums text-foreground">
+                  <span className="text-muted-foreground">@ </span>{head.entry}
+                </span>
+              )}
+            </div>
+          )}
+
+          {(!head || head.rest) && (
+            <div className={cn(
+              "text-foreground whitespace-pre-wrap leading-relaxed break-words line-clamp-6",
+              head ? "font-mono text-[13px] tabular-nums" : "text-sm"
+            )}>
+              <MarkdownMessage content={head ? head.rest : signal.content} />
+            </div>
+          )}
 
           {Array.isArray(signal.imageUrls) && signal.imageUrls.length > 0 && (
             <div className="flex gap-2 pt-1">
@@ -188,8 +210,8 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
 
           {!signal.read && (
             <div className="flex items-center gap-1.5 text-xs font-medium text-primary animate-[fadeIn_0.5s_ease-in] group-hover:gap-2 transition-all">
-              Cliquez pour voir le détail
-              <ArrowRight className="size-3.5 animate-[bounce_1s_ease-in-out_infinite]" />
+              Voir le détail
+              <ArrowRight className="size-3.5" />
             </div>
           )}
         </CardContent>

@@ -20,7 +20,7 @@ interface EvolutionChartProps {
   height?: number
 }
 
-const COLORS = ["#10b981", "#6366f1", "#f59e0b", "#ec4899", "#06b6d4"]
+const COLORS = ["#19c37d", "#5f7597", "#ffb547", "#c9b98f", "#9aa8bb"]
 
 const UNIT_TITLES: Record<string, string> = {
   "€": "Montants (€)",

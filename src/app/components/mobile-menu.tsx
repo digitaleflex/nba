@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { BrandLogo } from "@nba/app/components/brand-logo"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, Button, cn } from "@nba/design-system"
@@ -63,7 +64,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
         >
           <DialogHeader className="flex flex-row items-center justify-between space-y-0 p-4 border-b border-border">
             <DialogTitle className="flex items-center gap-2.5 font-bold text-base">
-              <span className="text-primary font-black">Never</span>BrokeAgain
+              <BrandLogo />
             </DialogTitle>
             <Button
               variant="ghost"

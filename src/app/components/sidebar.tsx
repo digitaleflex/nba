@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { BrandLogo } from "@nba/app/components/brand-logo"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 import { motion, useReducedMotion } from "motion/react"
@@ -105,11 +106,7 @@ export function Sidebar({ space, user }: SidebarProps) {
       <div className="flex flex-col min-h-0 flex-1 space-y-7 overflow-y-auto" role="region" aria-label="Contenu défilant">
         <div className={cn("flex items-center gap-2 px-2 shrink-0", isCollapsed ? "justify-center" : "justify-between")}>
           <Link href="/dashboard" className="flex items-center gap-2.5 font-bold text-lg tracking-tight shrink-0">
-            {isCollapsed ? (
-              <span className="bg-primary text-primary-foreground font-black text-sm rounded-lg size-8 flex items-center justify-center shadow-xs select-none">NB</span>
-            ) : (
-              <span className="text-foreground tracking-tight"><span className="text-primary font-black">Never</span>BrokeAgain</span>
-            )}
+            <BrandLogo compact={isCollapsed} />
           </Link>
           {!isCollapsed && space === "admin" && (
             <span className="rounded-full bg-primary/10 border border-primary/20 px-2 py-0.5 text-xs font-bold text-primary uppercase tracking-wider shrink-0">

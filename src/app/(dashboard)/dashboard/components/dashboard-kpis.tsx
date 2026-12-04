@@ -52,10 +52,10 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
             <Card key={kpi.label} className="border-border">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-medium text-muted-foreground">{kpi.label}</span>
+                  <span className="label-mono text-muted-foreground">{kpi.label}</span>
               {(() => { const Icon = iconMap[kpi.iconName]; return Icon ? <Icon className={cn("size-4", kpi.tone)} /> : null })()}
                 </div>
-                <p className="text-2xl font-bold tabular-nums text-muted-foreground flex items-center gap-2">
+                <p className="font-display text-3xl tabular-nums text-muted-foreground flex items-center gap-2">
                   —
                   <Tooltip>
                     <TooltipTrigger>
@@ -80,10 +80,10 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
         <Card key={kpi.label} className="border-border">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-muted-foreground">{kpi.label}</span>
+              <span className="label-mono text-muted-foreground">{kpi.label}</span>
               {(() => { const Icon = iconMap[kpi.iconName]; return Icon ? <Icon className={cn("size-4", kpi.tone)} /> : null })()}
             </div>
-            <p className={cn("text-2xl font-bold tabular-nums", kpi.tone)}>{kpi.value}</p>
+            <p className={cn("font-display text-3xl tabular-nums", kpi.tone)}>{kpi.value}</p>
           </CardContent>
         </Card>
       ))}

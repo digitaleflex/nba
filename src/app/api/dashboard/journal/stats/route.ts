@@ -44,9 +44,9 @@ function buildEvolution(byDay: Array<{ date: string; pnl: number; winRate: numbe
   return {
     labels,
     series: [
-      { key: "pnlCum", label: "PnL cumulé", color: "#10b981", unit: "€", values: pnlCum },
-      { key: "winRate", label: "Win rate %", color: "#6366f1", unit: "%", values: chronological.map((d) => d.winRate) },
-      { key: "confidence", label: "Confiance moy.", color: "#f59e0b", unit: "/5", values: chronological.map((d) => d.avgConfidence) },
+      { key: "pnlCum", label: "PnL cumulé", color: "#19c37d", unit: "€", values: pnlCum },
+      { key: "winRate", label: "Win rate %", color: "#5f7597", unit: "%", values: chronological.map((d) => d.winRate) },
+      { key: "confidence", label: "Confiance moy.", color: "#ffb547", unit: "/5", values: chronological.map((d) => d.avgConfidence) },
     ],
   }
 }

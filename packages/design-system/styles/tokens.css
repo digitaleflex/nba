@@ -84,6 +84,26 @@
 
   /* Plus de dégradé : un aplat vert */
   --gradient-primary: linear-gradient(var(--color-primary), var(--color-primary));
+
+  /* Palettes Tailwind recolorées aux teintes de la charte : les classes codées en dur
+     (emerald-*, rose-*, amber-*, blue-*…) suivent la marque sans réécrire chaque écran.
+     emerald/green/teal → Signal · rose/red/pink → corail · amber/yellow/orange → ambre
+     blue/indigo/violet/purple/sky/cyan → ardoise (information, neutre). */
+  --color-emerald-50: #e8f9f1; --color-emerald-100: #c9f1de; --color-emerald-200: #98e4c2; --color-emerald-300: #5fd4a2; --color-emerald-400: #34cc8b; --color-emerald-500: #19c37d; --color-emerald-600: #087a4b; --color-emerald-700: #076c42; --color-emerald-800: #055a37; --color-emerald-900: #04472c; --color-emerald-950: #022a1a;
+  --color-green-50: #e8f9f1; --color-green-100: #c9f1de; --color-green-200: #98e4c2; --color-green-300: #5fd4a2; --color-green-400: #34cc8b; --color-green-500: #19c37d; --color-green-600: #087a4b; --color-green-700: #076c42; --color-green-800: #055a37; --color-green-900: #04472c; --color-green-950: #022a1a;
+  --color-teal-50: #e8f9f1; --color-teal-100: #c9f1de; --color-teal-200: #98e4c2; --color-teal-300: #5fd4a2; --color-teal-400: #34cc8b; --color-teal-500: #19c37d; --color-teal-600: #087a4b; --color-teal-700: #076c42; --color-teal-800: #055a37; --color-teal-900: #04472c; --color-teal-950: #022a1a;
+  --color-rose-50: #fbeceb; --color-rose-100: #f6d2d0; --color-rose-200: #eca7a4; --color-rose-300: #df7a76; --color-rose-400: #e0605c; --color-rose-500: #c9403c; --color-rose-600: #b3312e; --color-rose-700: #932825; --color-rose-800: #74201e; --color-rose-900: #5a1918; --color-rose-950: #330d0c;
+  --color-red-50: #fbeceb; --color-red-100: #f6d2d0; --color-red-200: #eca7a4; --color-red-300: #df7a76; --color-red-400: #e0605c; --color-red-500: #c9403c; --color-red-600: #b3312e; --color-red-700: #932825; --color-red-800: #74201e; --color-red-900: #5a1918; --color-red-950: #330d0c;
+  --color-pink-50: #fbeceb; --color-pink-100: #f6d2d0; --color-pink-200: #eca7a4; --color-pink-300: #df7a76; --color-pink-400: #e0605c; --color-pink-500: #c9403c; --color-pink-600: #b3312e; --color-pink-700: #932825; --color-pink-800: #74201e; --color-pink-900: #5a1918; --color-pink-950: #330d0c;
+  --color-amber-50: #fff6e8; --color-amber-100: #ffe9c7; --color-amber-200: #ffd590; --color-amber-300: #ffc463; --color-amber-400: #ffb547; --color-amber-500: #f0a12a; --color-amber-600: #9a5d00; --color-amber-700: #8a5300; --color-amber-800: #6b4000; --color-amber-900: #4f2f00; --color-amber-950: #2e1b00;
+  --color-yellow-50: #fff6e8; --color-yellow-100: #ffe9c7; --color-yellow-200: #ffd590; --color-yellow-300: #ffc463; --color-yellow-400: #ffb547; --color-yellow-500: #f0a12a; --color-yellow-600: #9a5d00; --color-yellow-700: #8a5300; --color-yellow-800: #6b4000; --color-yellow-900: #4f2f00; --color-yellow-950: #2e1b00;
+  --color-orange-50: #fff6e8; --color-orange-100: #ffe9c7; --color-orange-200: #ffd590; --color-orange-300: #ffc463; --color-orange-400: #ffb547; --color-orange-500: #f0a12a; --color-orange-600: #9a5d00; --color-orange-700: #8a5300; --color-orange-800: #6b4000; --color-orange-900: #4f2f00; --color-orange-950: #2e1b00;
+  --color-blue-50: #eef1f6; --color-blue-100: #d9e0ea; --color-blue-200: #b3c0d3; --color-blue-300: #8a9cb8; --color-blue-400: #7f95b8; --color-blue-500: #5f7597; --color-blue-600: #3d5478; --color-blue-700: #2a3f60; --color-blue-800: #1d304d; --color-blue-900: #13233a; --color-blue-950: #0a1628;
+  --color-indigo-50: #eef1f6; --color-indigo-100: #d9e0ea; --color-indigo-200: #b3c0d3; --color-indigo-300: #8a9cb8; --color-indigo-400: #7f95b8; --color-indigo-500: #5f7597; --color-indigo-600: #3d5478; --color-indigo-700: #2a3f60; --color-indigo-800: #1d304d; --color-indigo-900: #13233a; --color-indigo-950: #0a1628;
+  --color-violet-50: #eef1f6; --color-violet-100: #d9e0ea; --color-violet-200: #b3c0d3; --color-violet-300: #8a9cb8; --color-violet-400: #7f95b8; --color-violet-500: #5f7597; --color-violet-600: #3d5478; --color-violet-700: #2a3f60; --color-violet-800: #1d304d; --color-violet-900: #13233a; --color-violet-950: #0a1628;
+  --color-purple-50: #eef1f6; --color-purple-100: #d9e0ea; --color-purple-200: #b3c0d3; --color-purple-300: #8a9cb8; --color-purple-400: #7f95b8; --color-purple-500: #5f7597; --color-purple-600: #3d5478; --color-purple-700: #2a3f60; --color-purple-800: #1d304d; --color-purple-900: #13233a; --color-purple-950: #0a1628;
+  --color-sky-50: #eef1f6; --color-sky-100: #d9e0ea; --color-sky-200: #b3c0d3; --color-sky-300: #8a9cb8; --color-sky-400: #7f95b8; --color-sky-500: #5f7597; --color-sky-600: #3d5478; --color-sky-700: #2a3f60; --color-sky-800: #1d304d; --color-sky-900: #13233a; --color-sky-950: #0a1628;
+  --color-cyan-50: #eef1f6; --color-cyan-100: #d9e0ea; --color-cyan-200: #b3c0d3; --color-cyan-300: #8a9cb8; --color-cyan-400: #7f95b8; --color-cyan-500: #5f7597; --color-cyan-600: #3d5478; --color-cyan-700: #2a3f60; --color-cyan-800: #1d304d; --color-cyan-900: #13233a; --color-cyan-950: #0a1628;
 }
 
 .dark {

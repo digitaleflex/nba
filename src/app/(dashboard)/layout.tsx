@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+import { BrandLogo } from "@nba/app/components/brand-logo"
 import { getServerSession } from "@nba/lib/get-session"
 import { prisma } from "@nba/lib/db"
 import Link from "next/link"
@@ -60,9 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <header className="md:hidden border-b bg-card/80 backdrop-blur-xl sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <MobileMenu space="dashboard" user={user} />
-        <div className="flex items-center gap-2 font-bold text-sm">
-          <span className="text-primary font-extrabold">Never</span>BrokeAgain
-        </div>
+        <BrandLogo className="[&_.font-display]:text-base" />
       </div>
       <div className="flex items-center gap-2">
         <Link
