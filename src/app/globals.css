@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../../packages/design-system/styles/fonts.css";
 @import "../../packages/design-system/styles/tokens.css";
 
 * {
@@ -16,7 +17,7 @@ body {
 }
 
 ::selection {
-  background-color: oklch(0.35 0.06 260 / 0.3);
+  background-color: rgb(25 195 125 / 0.3);
 }
 
 /* ─── Interactive States ─── */
@@ -112,31 +113,31 @@ body {
 
 /* ─── Glow Effects ─── */
 .glow-primary {
-  box-shadow: 0 0 20px oklch(0.35 0.06 260 / 0.15),
-              0 0 40px oklch(0.35 0.06 260 / 0.05);
+  box-shadow: 0 0 20px rgb(25 195 125 / 0.15),
+              0 0 40px rgb(25 195 125 / 0.05);
 }
 
 .glow-accent {
-  box-shadow: 0 0 20px oklch(0.45 0.08 260 / 0.15),
-              0 0 40px oklch(0.45 0.08 260 / 0.05);
+  box-shadow: 0 0 20px rgb(25 195 125 / 0.15),
+              0 0 40px rgb(25 195 125 / 0.05);
 }
 
 .dark .glow-primary {
-  box-shadow: 0 0 24px oklch(0.55 0.08 260 / 0.25),
-              0 0 48px oklch(0.55 0.08 260 / 0.1);
+  box-shadow: 0 0 24px rgb(25 195 125 / 0.25),
+              0 0 48px rgb(25 195 125 / 0.1);
 }
 
 .dark .glow-accent {
-  box-shadow: 0 0 24px oklch(0.55 0.08 260 / 0.25),
-              0 0 48px oklch(0.55 0.08 260 / 0.1);
+  box-shadow: 0 0 24px rgb(25 195 125 / 0.25),
+              0 0 48px rgb(25 195 125 / 0.1);
 }
 
 /* ─── Premium Border ─── */
 .border-glow {
   border-image: linear-gradient(
     135deg,
-    oklch(0.35 0.06 260 / 0.3),
-    oklch(0.45 0.08 260 / 0.3)
+    rgb(25 195 125 / 0.3),
+    rgb(25 195 125 / 0.3)
   ) 1;
 }
 
@@ -164,11 +165,11 @@ body {
 @media screen and (-webkit-min-device-pixel-ratio: 0) {
   @-webkit-keyframes pulse-glow {
     0%, 100% {
-      box-shadow: 0 0 20px oklch(0.35 0.06 260 / 0.15);
+      box-shadow: 0 0 20px rgb(25 195 125 / 0.15);
     }
     50% {
-      box-shadow: 0 0 30px oklch(0.35 0.06 260 / 0.3),
-                  0 0 60px oklch(0.35 0.06 260 / 0.1);
+      box-shadow: 0 0 30px rgb(25 195 125 / 0.3),
+                  0 0 60px rgb(25 195 125 / 0.1);
     }
   }
 
@@ -244,11 +245,11 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px oklch(0.35 0.06 260 / 0.15);
+    box-shadow: 0 0 20px rgb(25 195 125 / 0.15);
   }
   50% {
-    box-shadow: 0 0 30px oklch(0.35 0.06 260 / 0.3),
-                0 0 60px oklch(0.35 0.06 260 / 0.1);
+    box-shadow: 0 0 30px rgb(25 195 125 / 0.3),
+                0 0 60px rgb(25 195 125 / 0.1);
   }
 }
 
@@ -758,4 +759,40 @@ textarea,
   .admin-table .hide-mobile {
     display: none;
   }
+}
+
+
+/* ─── Marque « Le Registre » : trois voix ─── */
+/* L'affirmation : titre de page en condensé gras capitales. */
+h1,
+.font-display {
+  font-family: var(--font-sans);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* L'humain : un mot qui touche, en italique à empattements. */
+.voice-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* La preuve : rubriques, heures, valeurs. Chiffres alignés. */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tabular,
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }

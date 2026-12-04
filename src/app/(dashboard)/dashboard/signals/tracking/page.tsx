@@ -149,8 +149,8 @@ export default function SignalTrackingPage() {
                       type="monotone"
                       dataKey="pris"
                       name="Tradés"
-                      stroke="#059669"
-                      fill="#059669"
+                      stroke="#19c37d"
+                      fill="#19c37d"
                       fillOpacity={0.2}
                       strokeWidth={2}
                       dot={false}
@@ -171,8 +171,8 @@ export default function SignalTrackingPage() {
                     <XAxis dataKey="label" tick={{ fontSize: 10 }} interval="preserveStartEnd" minTickGap={24} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={28} />
                     <Tooltip />
-                    <Bar dataKey="pris" name="Tradés" fill="#059669" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="manques" name="Non tradés" fill="#e5e7eb" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="pris" name="Tradés" fill="#19c37d" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="manques" name="Non tradés" fill="#c9b98f" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

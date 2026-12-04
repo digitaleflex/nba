@@ -152,8 +152,8 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
                 <XAxis dataKey="month" tick={AXIS_TICK} axisLine={false} tickLine={false} />
                 <YAxis tick={AXIS_TICK} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "var(--color-muted)", opacity: 0.4 }} />
-                <Bar dataKey="newMrr" name="MRR ajouté" fill="#10b981" radius={[6, 6, 0, 0]} barSize={28} />
-                <Line type="monotone" dataKey="cumulatedMrr" name="MRR cumulé" stroke="#8b5cf6" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Bar dataKey="newMrr" name="MRR ajouté" fill="#19c37d" radius={[6, 6, 0, 0]} barSize={28} />
+                <Line type="monotone" dataKey="cumulatedMrr" name="MRR cumulé" stroke="#5f7597" strokeWidth={2.5} dot={{ r: 3 }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -180,7 +180,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
                       return [`${formatMoney(p.monthlyRevenue, p.currency)}/mois · ${p.members} membre(s)`, "Revenu"]
                     }}
                   />
-                  <Bar dataKey="monthlyRevenue" name="MRR" fill="#10b981" radius={[0, 6, 6, 0]} barSize={18}>
+                  <Bar dataKey="monthlyRevenue" name="MRR" fill="#19c37d" radius={[0, 6, 6, 0]} barSize={18}>
                     <LabelList
                       dataKey="monthlyRevenue"
                       position="right"

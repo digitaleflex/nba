@@ -2,22 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider, ToastProvider, TopLoader, TooltipProvider } from "@nba/design-system";
 import { OfflineBanner } from "./components/offline-banner";
 import { DeviceFingerprintInit } from "@nba/lib/hooks/use-device-fingerprint";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 function getMetadataBase() {
   try {
@@ -51,8 +40,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#030711" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1628" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -77,7 +66,7 @@ export default async function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

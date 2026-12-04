@@ -476,3 +476,18 @@ Before creating a new component:
 - COMPONENT_LIBRARY.md
 - UI_GUIDELINES.md
 - ACCESSIBILITY.md
+
+## Identité « Le Registre » (alignée sur la page de vente)
+
+Reprise de la charte de la page de vente du Cercle Signaux X (`digitaleflex/lecercle-signaux`, `docs/charte-graphique.html`).
+
+- **Matières** : papier `#F4F1EA` (clair), nuit `#0A1628` (sombre), ticket `#FFFDF8` (cartes clair).
+- **Signal** : vert `#19C37D` réservé à l'action (bouton principal en sombre). Sur papier, le vert lisible `#076C42` sert de `--color-primary` (5,8:1). Ambre `#FFB547` pour l'urgence seulement, corail `#B3312E` pour les pertes.
+- **Trois voix** (polices hébergées dans `public/fonts`, déclarées dans `packages/design-system/styles/fonts.css`, licence OFL) :
+  - affirmation : Archivo condensée 800, capitales (`h1`, `.font-display`) ;
+  - humain : Instrument Serif italique (`.voice-serif`) ;
+  - preuve : IBM Plex Mono (`font-mono`, `.label-mono`), chiffres alignés.
+- **Formes** : coins quasi droits (rayons 0 à 4 px, `rounded-full` conservé pour avatars et pastilles), pas d'ombre portée sauf calques flottants, aplat vert à la place du dégradé.
+- **Logo** : `public/brand/` (symbole encre et blanc), `BrandMark` pour les pages d'authentification. Icônes PWA dont une version `maskable` sur fond nuit.
+
+Reste à migrer : couleurs codées en dur dans les graphiques (`#10b981`, `#6366f1`…) et teintes Tailwind (`emerald-*`, `blue-*`) dans une soixantaine de fichiers.

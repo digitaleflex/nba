@@ -52,7 +52,7 @@ const PERIODS = [
 ]
 
 /** Palette charts — lisibles en clair ET en sombre. */
-const CHART_COLORS = ["#8b5cf6", "#10b981", "#f59e0b", "#3b82f6", "#ef4444", "#ec4899", "#14b8a6"]
+const CHART_COLORS = ["#5f7597", "#19c37d", "#ffb547", "#8a9cb8", "#e0605c", "#c9b98f", "#9aa8bb"]
 const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 11 }
 const TOOLTIP_STYLE = {
   background: "var(--color-popover)",
@@ -160,8 +160,8 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
               <AreaChart data={growthSeries} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gradSignups" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#5f7597" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#5f7597" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
@@ -172,7 +172,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
                   type="monotone"
                   dataKey="inscriptions"
                   name="Inscriptions"
-                  stroke="#8b5cf6"
+                  stroke="#5f7597"
                   strokeWidth={2}
                   fill="url(#gradSignups)"
                   dot={false}
@@ -230,7 +230,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
             <div className="relative h-[160px] pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <RadialBarChart
-                  data={[{ name: "Vérifiés", value: data.kyc.verifiedPct, fill: "#10b981" }]}
+                  data={[{ name: "Vérifiés", value: data.kyc.verifiedPct, fill: "#19c37d" }]}
                   startAngle={90}
                   endAngle={-270}
                   innerRadius="72%"
@@ -288,7 +288,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
                     width={170}
                   />
                   <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "var(--color-muted)", opacity: 0.5 }} />
-                  <Bar dataKey="count" name="Abonnés" fill="#8b5cf6" radius={[0, 6, 6, 0]} barSize={18}>
+                  <Bar dataKey="count" name="Abonnés" fill="#5f7597" radius={[0, 6, 6, 0]} barSize={18}>
                     <LabelList dataKey="count" position="right" style={{ fill: "var(--color-foreground)", fontSize: 11, fontWeight: 700 }} />
                   </Bar>
                 </BarChart>

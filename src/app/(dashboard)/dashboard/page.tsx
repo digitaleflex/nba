@@ -59,10 +59,10 @@ export default async function DashboardPage() {
       label: "PnL total",
       value: `${totalPnl >= 0 ? "+" : ""}${totalPnl.toFixed(0)} €`,
       iconName: "TrendingUp",
-      tone: totalPnl >= 0 ? "text-emerald-500" : "text-rose-500",
+      tone: totalPnl >= 0 ? "text-success" : "text-destructive",
     },
     {
-      label: "Win rate",
+      label: "Taux de réussite",
       value: `${winRate} %`,
       iconName: "Trophy",
       tone: "text-primary",
@@ -77,7 +77,7 @@ export default async function DashboardPage() {
       label: "Série discipliné",
       value: `${disciplineStreak} j`,
       iconName: "Flame",
-      tone: "text-amber-500",
+      tone: "text-amber-700 dark:text-amber-400",
     },
   ]
 
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
 
       {/* Actions rapides */}
       <div>
-        <h2 className="text-sm font-semibold text-muted-foreground mb-3">Actions rapides</h2>
+        <h2 className="label-mono text-muted-foreground mb-3">Actions rapides</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickActions.map((action) => (
             <Link key={action.label} href={action.href}>
