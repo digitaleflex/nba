@@ -61,6 +61,19 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Base vide jetable : les migrations doivent pouvoir reconstruire le schéma de zéro
+    # (restauration, nouvel environnement). Voir 20261205000000_rattrapage_schema.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nba_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/nba_ci
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v6.0.9
@@ -72,6 +85,12 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: npx prisma validate
+      - name: Migrations rejouées sur une base vide
+        run: npx prisma migrate deploy
+      - name: Seed sur la base neuve
+        run: |
+          npx prisma generate
+          npx tsx scripts/seed.ts
 
   security:
     name: Security Scan + SBOM

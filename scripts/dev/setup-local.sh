@@ -60,15 +60,10 @@ pnpm install --frozen-lockfile >/dev/null
 pnpm db:generate >/dev/null
 
 say "5/7 Schéma de la base"
-# `prisma migrate deploy` échoue sur une base VIDE (relation "trades" does not exist) : on génère le
-# SQL complet depuis schema.prisma. NB : `prisma db push` est bloqué dans les sessions d'agents IA.
-if ! $PSQL_ADMIN -d "$DB_NAME" -tc "SELECT to_regclass('public.users')" | grep -q users; then
-  pnpm -s prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script \
-    | $PSQL_ADMIN -d "$DB_NAME" >/dev/null
-  echo "  schéma créé"
-else
-  echo "  schéma déjà présent"
-fi
+# Les migrations reconstruisent le schéma complet depuis une base vide (vérifié en CI depuis
+# 20261205000000_rattrapage_schema). NB : `prisma db push` est bloqué dans les sessions d'agents IA.
+pnpm -s prisma migrate deploy >/dev/null
+echo "  migrations appliquées"
 
 say "6/7 Données de référence (rôles, plans) et comptes de démo"
 pnpm -s db:seed >/dev/null
