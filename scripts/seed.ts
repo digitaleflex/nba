@@ -36,6 +36,9 @@ const PERMISSIONS: PermissionDef[] = [
   { name: "notifications.send", module: "notifications", description: "Envoyer des notifications" },
   { name: "settings.manage", module: "settings", description: "Gérer les paramètres" },
   { name: "audit.read", module: "audit", description: "Consulter les logs d'audit" },
+  // Aussi créée par la migration 20260713182500, qui ne peut pas la lier aux rôles sur une base neuve
+  // (les rôles sont créés ici, après les migrations).
+  { name: "admin.webhooks.dlq", module: "admin", description: "Voir et rejouer la DLQ des webhooks" },
 ]
 
 type RoleName = (typeof ROLES)[number]["name"]
@@ -49,6 +52,7 @@ const ROLE_PERMISSIONS: Record<RoleName, string[]> = {
     "notifications.send",
     "settings.manage",
     "audit.read",
+    "admin.webhooks.dlq",
   ],
   ADMIN: [
     "users.read", "users.update", "users.suspend",
@@ -57,6 +61,7 @@ const ROLE_PERMISSIONS: Record<RoleName, string[]> = {
     "signals.create", "signals.publish",
     "notifications.send",
     "audit.read",
+    "admin.webhooks.dlq",
   ],
   KYC_AGENT: [
     "kyc.review", "broker.review",

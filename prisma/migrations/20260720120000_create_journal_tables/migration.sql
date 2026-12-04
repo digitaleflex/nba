@@ -1,15 +1,17 @@
+-- [2026-12] « CREATE TYPE IF NOT EXISTS » n'existe pas en PostgreSQL : enums et clés étrangères
+-- passent par des blocs DO tolérant les doublons, pour que la migration rejoue sur une base vide.
 -- Création des tables du Trading Journal manquantes en base (schema drift).
 -- trades, journal_sessions, daily_reflections, streaks + enums associés.
 -- Idempotent (IF NOT EXISTS) car certains enums (TradeStrategy/TradeSetup)
 -- peuvent déjà exister via 20260720110000_journal_improvements.
 
 -- Enums
-CREATE TYPE IF NOT EXISTS "Direction" AS ENUM ('BUY', 'SELL');
-CREATE TYPE IF NOT EXISTS "TradeResult" AS ENUM ('WIN', 'LOSS', 'BREAKEVEN');
-CREATE TYPE IF NOT EXISTS "Mood" AS ENUM ('CONFIDENT', 'NEUTRAL', 'ANXIOUS', 'FEARFUL', 'GREEDY', 'REVENGE');
-CREATE TYPE IF NOT EXISTS "StreakType" AS ENUM ('WIN_STREAK', 'LOSS_STREAK', 'DISCIPLINE_STREAK');
-CREATE TYPE IF NOT EXISTS "TradeStrategy" AS ENUM ('SCALPING', 'DAY_TRADING', 'SWING', 'POSITION');
-CREATE TYPE IF NOT EXISTS "TradeSetup" AS ENUM ('BREAKOUT', 'PULLBACK', 'REVERSAL', 'RANGE', 'TREND', 'OTHER');
+DO $$ BEGIN CREATE TYPE "Direction" AS ENUM ('BUY', 'SELL'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE TYPE "TradeResult" AS ENUM ('WIN', 'LOSS', 'BREAKEVEN'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE TYPE "Mood" AS ENUM ('CONFIDENT', 'NEUTRAL', 'ANXIOUS', 'FEARFUL', 'GREEDY', 'REVENGE'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE TYPE "StreakType" AS ENUM ('WIN_STREAK', 'LOSS_STREAK', 'DISCIPLINE_STREAK'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE TYPE "TradeStrategy" AS ENUM ('SCALPING', 'DAY_TRADING', 'SWING', 'POSITION'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE TYPE "TradeSetup" AS ENUM ('BREAKOUT', 'PULLBACK', 'REVERSAL', 'RANGE', 'TREND', 'OTHER'); EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- trades
 CREATE TABLE IF NOT EXISTS "trades" (
@@ -96,10 +98,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS "daily_reflections_user_id_date_key" ON "daily
 CREATE UNIQUE INDEX IF NOT EXISTS "streaks_user_id_type_key" ON "streaks"("user_id", "type");
 
 -- Foreign keys
-ALTER TABLE "trades" ADD CONSTRAINT "trades_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE "trades" ADD CONSTRAINT "trades_signal_id_fkey" FOREIGN KEY ("signal_id") REFERENCES "signals"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE "trades" ADD CONSTRAINT "trades_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "journal_sessions"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE "journal_sessions" ADD CONSTRAINT "journal_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE "journal_sessions" ADD CONSTRAINT "journal_sessions_plan_id_fkey" FOREIGN KEY ("plan_id") REFERENCES "subscription_plans"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE "daily_reflections" ADD CONSTRAINT "daily_reflections_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-ALTER TABLE "streaks" ADD CONSTRAINT "streaks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "trades" ADD CONSTRAINT "trades_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "trades" ADD CONSTRAINT "trades_signal_id_fkey" FOREIGN KEY ("signal_id") REFERENCES "signals"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "trades" ADD CONSTRAINT "trades_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "journal_sessions"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "journal_sessions" ADD CONSTRAINT "journal_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "journal_sessions" ADD CONSTRAINT "journal_sessions_plan_id_fkey" FOREIGN KEY ("plan_id") REFERENCES "subscription_plans"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "daily_reflections" ADD CONSTRAINT "daily_reflections_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER TABLE "streaks" ADD CONSTRAINT "streaks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;

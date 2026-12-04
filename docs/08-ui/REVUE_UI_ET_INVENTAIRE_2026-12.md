@@ -78,9 +78,9 @@ Légende : ✅ vu à l'écran pendant la revue · 🧩 présent dans le code (ro
 
 | Priorité | # | Défaut | Détail |
 | --- | --- | --- | --- |
-| **P1** | D1 | **Migrations Prisma incomplètes** | `prisma migrate deploy` sur une base vide ne recrée pas le schéma. Une dizaine de tables manquent (`trades`, `journal_sessions`, `daily_reflections`, `streaks`, `redpills`, `security_events`, `login_attempts`…), ainsi que des colonnes (`subscription_plans.max_sessions`, `max_devices`…). Une restauration ou un nouvel environnement depuis les migrations échouerait. Il faut une migration de rattrapage générée par `prisma migrate diff`, à valider sur une copie de la production. |
+| ~~P1~~ | D1 | ✅ **Corrigé** : migrations Prisma incomplètes | Deux anciennes migrations ne passaient pas sur une base vide : ordre inversé, et syntaxe `CREATE TYPE IF NOT EXISTS` invalide. Elles sont rendues rejouables. Une migration de rattrapage idempotente, `20261205000000_rattrapage_schema`, ajoute ce qui manquait, sans rien supprimer et sans effet sur la production. La CI rejoue désormais toutes les migrations sur une base vide. |
 | P2 | D2 | Erreur d'hydratation sur `/admin/tracker` | Texte serveur ≠ client, probablement une date ou heure formatée au rendu. |
-| P2 | D3 | La permission `admin.webhooks.dlq` n'est pas dans `scripts/seed.ts` | Elle n'existe que dans une migration : sur un environnement neuf, la page DLQ renvoie 403 à l'admin. |
+| ~~P2~~ | D3 | ✅ **Corrigé** : la permission `admin.webhooks.dlq` n'était pas dans `scripts/seed.ts` | Elle n'existe que dans une migration : sur un environnement neuf, la page DLQ renvoie 403 à l'admin. |
 | P2 | D4 | Statut « Connexion… » affiché indéfiniment sur Signaux quand le temps réel est coupé | Afficher « Hors ligne, actualisation manuelle » après quelques secondes. |
 | P3 | D5 | FingerprintJS appelle `openfpcdn.io` (monitoring), bloqué par la CSP | Bruit en console. Désactiver le monitoring de la librairie. |
 | P3 | D6 | `/dashboard/devices` : avertissement Base UI `nativeButton` | Un bouton rendu sans `<button>`, ce qui pose un problème d'accessibilité clavier. |
@@ -128,7 +128,7 @@ Légende : ✅ vu à l'écran pendant la revue · 🧩 présent dans le code (ro
 
 ## 4. Suite proposée
 
-1. Migration de rattrapage Prisma (D1), validée sur une copie de la production.
+1. ✅ Migration de rattrapage Prisma (D1) et permission DLQ (D3).
 2. Corrections D2 à D8 (une PR).
 3. Décisions du client : nom de l'application, devise du PnL, format de signal structuré (#372).
 4. Deuxième passe design : sections numérotées, listes en filets, e-mails et pages système.
