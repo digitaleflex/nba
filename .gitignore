@@ -55,3 +55,6 @@ __pycache__/
 /.agents/
 skills-lock.json
 compose.override.yml
+
+# Généré par next dev (agentRules)
+AGENTS.md
