@@ -45,6 +45,18 @@ const buttonVariants = cva(
   }
 )
 
+type IconButtonSize = "icon" | "icon-xs" | "icon-sm" | "icon-lg"
+
+type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>
+
+type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & {
+    loading?: boolean
+  } & (
+    | { size: IconButtonSize; "aria-label": string }
+    | { size?: Exclude<ButtonSize, IconButtonSize>; "aria-label"?: string }
+  )
+
 function Button({
   className,
   variant = "default",
@@ -53,7 +65,7 @@ function Button({
   disabled,
   children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { loading?: boolean }) {
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"

@@ -94,8 +94,8 @@ export function DuplicatesPanel() {
           <Copy className="size-4 text-amber-500" />
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Comptes en double / suspect</h2>
         </div>
-        <button onClick={() => refresh()} className="p-1.5 rounded-md hover:bg-accent cursor-pointer" title="Actualiser">
-          <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
+        <button onClick={() => refresh()} className="p-1.5 rounded-md hover:bg-accent cursor-pointer" title="Actualiser" aria-label="Actualiser la liste des doublons">
+          <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
         </button>
       </div>
 
@@ -181,8 +181,9 @@ export function DuplicatesPanel() {
                             disabled={revoking || g.accounts.length < 2}
                             className="p-1.5 rounded-md text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                             title={`Garder ${a.email} et révoquer les autres comptes du groupe`}
+                            aria-label={`Garder ${a.email} et révoquer les autres comptes du groupe`}
                           >
-                            <ShieldX className="size-3.5" />
+                            <ShieldX className="size-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       </div>
