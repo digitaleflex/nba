@@ -29,7 +29,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
           </div>
 
           {/* Titre */}
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-2">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground mb-2">
             Tout est en ordre, ta demande est bien prise en charge
           </h2>
 

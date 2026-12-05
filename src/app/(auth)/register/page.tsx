@@ -140,7 +140,7 @@ export default function RegisterPage() {
           <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/20 animate-float">
             <TrendingUp className="size-7 text-primary" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight">
             <span className="text-primary">Never</span>BrokeAgain
           </h1>
         </div>

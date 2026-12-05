@@ -13,7 +13,7 @@ export default function NotFoundPage() {
           <TrendingUp className="size-8 text-muted-foreground" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">404</h1>
+          <h1 className="text-2xl font-bold tracking-tight">404</h1>
           <p className="text-lg font-semibold">Page introuvable</p>
           <p className="text-sm text-muted-foreground">
             La page que vous recherchez n&rsquo;existe pas ou a été déplacée.

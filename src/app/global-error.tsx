@@ -23,7 +23,7 @@ export default function GlobalError({
               <TrendingUp className="size-8 text-destructive" />
             </div>
             <div className="space-y-2">
-              <h1 className="text-4xl font-bold tracking-tight">500</h1>
+              <h1 className="text-2xl font-bold tracking-tight">500</h1>
               <p className="text-lg font-semibold">Erreur critique</p>
               <p className="text-sm text-muted-foreground">
                 Une erreur critique est survenue. Pas d&rsquo;inquiétude, aucune donnée n&rsquo;a été perdue.
