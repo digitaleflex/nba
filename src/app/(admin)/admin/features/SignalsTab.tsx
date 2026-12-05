@@ -313,10 +313,10 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
               <div className="flex items-center justify-between pt-2">
                 <span className="text-xs text-muted-foreground">Page {page} / {totalPages}</span>
                 <div className="flex gap-1">
-                  <Button variant="outline" size="icon" className="size-8 cursor-pointer" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} aria-label="Précédent">
+                  <Button variant="outline" size="icon" className="cursor-pointer" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} aria-label="Précédent">
                     <ChevronLeft className="size-4" />
                   </Button>
-                  <Button variant="outline" size="icon" className="size-8 cursor-pointer" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} aria-label="Suivant">
+                  <Button variant="outline" size="icon" className="cursor-pointer" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} aria-label="Suivant">
                     <ChevronRight className="size-4" />
                   </Button>
                 </div>
@@ -365,8 +365,9 @@ function ActionBtn({ icon: Icon, label, color, onClick, loading }: {
       onClick={onClick}
       disabled={loading}
       className={cn(
-        "inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer",
+        "inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer",
         "hover:bg-muted/60",
+        "min-h-11 min-w-11 md:min-h-0 md:min-w-0",
         color ?? "text-muted-foreground hover:text-foreground"
       )}
       title={label}

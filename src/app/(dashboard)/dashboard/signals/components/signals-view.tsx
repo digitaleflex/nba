@@ -483,7 +483,7 @@ export function SignalsView() {
           <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Contenu défilant">
             <button
               onClick={() => setActivePlanId("all")}
-              className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-[36px] ${
+              className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                 activePlanId === "all"
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
@@ -495,7 +495,7 @@ export function SignalsView() {
               <button
                 key={p.id}
                 onClick={() => setActivePlanId(p.id)}
-                className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-[36px] ${
+                className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                   activePlanId === p.id
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
@@ -514,7 +514,7 @@ export function SignalsView() {
             <button
               key={f.key}
               onClick={() => setActiveFilter(f.key)}
-              className={`shrink-0 snap-center px-3 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap min-h-[36px] ${
+              className={`shrink-0 snap-center px-3 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                 activeFilter === f.key
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"

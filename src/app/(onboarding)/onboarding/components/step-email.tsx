@@ -114,7 +114,7 @@ export function StepEmail({ onNext }: StepEmailProps) {
               <p className="text-sm text-muted-foreground mb-4">
                 Nous allons vous envoyer un code de vérification à 6 chiffres par email.
               </p>
-              <Button onClick={handleSendEmail} className="w-full h-9" disabled={loading}>
+              <Button onClick={handleSendEmail} className="w-full" disabled={loading}>
                 {loading ? (
                   <Loader2 className="size-4 animate-spin mr-2" />
                 ) : (

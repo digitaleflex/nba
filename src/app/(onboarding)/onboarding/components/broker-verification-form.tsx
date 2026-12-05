@@ -157,7 +157,7 @@ export function BrokerVerificationForm({
               </p>
             )}
 
-            <Button type="submit" className="w-full h-9" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Envoi en cours…" : "Envoyer"}
               <ArrowRight className="size-4" />
             </Button>

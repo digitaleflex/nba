@@ -116,7 +116,7 @@ export function MobileFilterSheet({
           </DialogTitle>
           <Button
             variant="ghost"
-            size="icon-sm"
+            size="icon"
             onClick={() => onOpenChange(false)}
             className="rounded-full"
             aria-label="Fermer le filtre"
