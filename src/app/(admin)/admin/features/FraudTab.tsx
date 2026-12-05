@@ -206,7 +206,7 @@ export function FraudTab() {
         <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Evenements recents (HAUT/CRITIQUE)</h3>
         <DualRender
           desktop={
-            <div className="overflow-x-auto" role="region" aria-label="Contenu défilant">
+            <div className="overflow-x-auto" role="region" aria-label="Événements récents de fraude" tabIndex={0}>
               <table className="admin-table w-full min-w-[680px] text-xs text-left">
             <thead><tr className="border-b text-muted-foreground uppercase tracking-wider text-xs">
               <th className="px-3 py-2">Date</th><th className="px-3 py-2">Type</th><th className="px-3 py-2">Severite</th><th className="px-3 py-2">Utilisateur</th><th className="px-3 py-2">IP</th><th className="px-3 py-2 text-right">Action</th>
@@ -298,7 +298,7 @@ export function FraudTab() {
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Tentatives d&apos;authentification récentes (connexion + inscription)</h3>
           <span className="text-xs text-muted-foreground">{attempts.length} affichées / 100 max</span>
         </div>
-        <div className="overflow-x-auto" role="region" aria-label="Contenu défilant">
+        <div className="overflow-x-auto" role="region" aria-label="Tentatives d'authentification" tabIndex={0}>
           <table className="admin-table w-full min-w-[680px] text-xs text-left">
             <thead><tr className="border-b text-muted-foreground uppercase tracking-wider text-xs">
               <th className="px-3 py-2">Date</th><th className="px-3 py-2">Type</th><th className="px-3 py-2">Statut</th><th className="px-3 py-2">Email</th><th className="px-3 py-2">Raison</th><th className="px-3 py-2">IP</th>

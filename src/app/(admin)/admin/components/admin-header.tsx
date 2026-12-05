@@ -188,7 +188,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
               {loading && <Loader2 className="size-4.5 text-muted-foreground animate-spin shrink-0" />}
             </div>
 
-            <div id="search-results" className="max-h-[350px] overflow-y-auto p-2" role="listbox">
+            <div id="search-results" className="max-h-[350px] overflow-y-auto p-2" role="listbox" aria-label="Résultats de recherche" tabIndex={0}>
               {query.length < 2 ? (
                 <div className="py-8 text-center text-xs text-muted-foreground select-none">
                   Tapez au moins 2 caractères pour rechercher...
