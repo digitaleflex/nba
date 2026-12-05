@@ -165,7 +165,7 @@ export default function ResetPasswordPage({
                   )}
                 </div>
               )}
-              <Button type="submit" className="w-full h-9" disabled={loading || !token}>
+              <Button type="submit" className="w-full" disabled={loading || !token}>
                 {loading ? "Réinitialisation…" : "Réinitialiser le mot de passe"}
               </Button>
             </CardContent>
