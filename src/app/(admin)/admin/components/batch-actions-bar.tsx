@@ -290,7 +290,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
                       <span>{dialogResult.failed} erreur{dialogResult.failed > 1 ? "s" : ""}</span>
                     </div>
                     {dialogResult.errors && (
-                      <div className="max-h-24 overflow-y-auto space-y-0.5" role="region" aria-label="Contenu défilant">
+                      <div className="max-h-24 overflow-y-auto space-y-0.5" role="region" aria-label="Erreurs de l'opération" tabIndex={0}>
                         {dialogResult.errors.slice(0, 5).map((e, i) => (
                           <p key={i} className="text-xs text-muted-foreground pl-6">
                             {e.id.slice(0, 8)}... — {e.error}

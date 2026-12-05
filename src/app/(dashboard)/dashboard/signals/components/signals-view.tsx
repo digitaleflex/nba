@@ -480,7 +480,7 @@ export function SignalsView() {
 
       {activePlans.length > 1 && (
         <div className="relative sm:static">
-          <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Contenu défilant">
+          <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Plans de signaux" tabIndex={0}>
             <button
               onClick={() => setActivePlanId("all")}
               className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-[36px] ${
@@ -509,7 +509,7 @@ export function SignalsView() {
       )}
 
       <div className="relative sm:static">
-        <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Contenu défilant">
+        <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Filtres des signaux" tabIndex={0}>
           {availableFilters.map((f) => (
             <button
               key={f.key}

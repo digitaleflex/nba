@@ -405,7 +405,7 @@ export default function NotificationsPage() {
       </div>
 
       <Dialog open={prefsOpen} onOpenChange={setPrefsOpen}>
-        <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto" role="region" aria-label="Contenu défilant">
+        <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto" role="region" aria-label="Préférences de notification" tabIndex={0}>
           <DialogHeader>
             <DialogTitle>Préférences de notification</DialogTitle>
             <DialogDescription>

@@ -272,7 +272,7 @@ function RecipientDetails({ users }: { users: PerUser[] }) {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden md:block overflow-x-auto" role="region" aria-label="Contenu défilant">
+      <div className="hidden md:block overflow-x-auto" role="region" aria-label="Tableau des signaux" tabIndex={0}>
         <table className="w-full text-sm">
           <thead className="text-muted-foreground bg-muted/5">
             <tr className="text-left">

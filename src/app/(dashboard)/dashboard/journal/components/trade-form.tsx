@@ -763,7 +763,7 @@ export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
   return (
     <>
       <Dialog open onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto" role="region" aria-label="Contenu défilant">
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto" role="region" aria-label="Formulaire de trade" tabIndex={0}>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {signalId ? "Trade depuis un signal" : "Nouveau trade"}

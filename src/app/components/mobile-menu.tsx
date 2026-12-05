@@ -77,7 +77,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
             </Button>
           </DialogHeader>
 
-          <nav aria-label="Navigation" className="flex-1 overflow-y-auto p-3 space-y-1">
+          <nav aria-label="Navigation" className="flex-1 overflow-y-auto p-3 space-y-1" tabIndex={0}>
             {space === "admin" ? (
               (() => {
                 const sections = [
