@@ -296,21 +296,21 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             <div className="flex items-center gap-1">
               <button
                 onClick={() => batchReview("APPROVED")}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer min-h-11 md:min-h-0"
               >
                 <CheckCircle2 className="size-3" />
                 Tout approuver
               </button>
               <button
                 onClick={() => batchReview("REJECTED")}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer min-h-11 md:min-h-0"
               >
                 <XCircle className="size-3" />
                 Tout refuser
               </button>
               <button
                 onClick={clearSelection}
-                className="text-xs text-muted-foreground hover:text-foreground px-2 cursor-pointer"
+                className="inline-flex items-center text-xs text-muted-foreground hover:text-foreground px-2 cursor-pointer min-h-11 md:min-h-0"
               >
                 Annuler
               </button>
@@ -352,7 +352,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                         aria-label="Changer de plan"
                         value={req.plan.id}
                         onChange={(e) => handleChangePlan(req.id, e.target.value)}
-                        className="text-xs border border-border rounded-md bg-card px-2 py-1 text-foreground cursor-pointer outline-none focus:border-primary/50 max-w-[140px] truncate"
+                        className="text-xs border border-border rounded-md bg-card px-2 py-1 text-foreground cursor-pointer outline-none focus:border-primary/50 max-w-[140px] truncate min-h-11 md:min-h-0"
                       >
                         {plans.map((p) => (
                           <option key={p.id} value={p.id}>{p.name}</option>
@@ -489,7 +489,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                   aria-label="Plan de réexamen"
                   value={reexaminePlanId}
                   onChange={(e) => setReexaminePlanId(e.target.value)}
-                  className="w-full text-xs border border-border rounded-md bg-background px-3 py-2 text-foreground outline-none focus:border-primary/50 cursor-pointer"
+                  className="w-full text-xs border border-border rounded-md bg-background px-3 py-2 text-foreground outline-none focus:border-primary/50 cursor-pointer min-h-11 md:min-h-0"
                 >
                   {plans.map((p) => (
                     <option key={p.id} value={p.id}>{p.name}</option>

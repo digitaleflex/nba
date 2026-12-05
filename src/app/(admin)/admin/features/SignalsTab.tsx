@@ -365,8 +365,9 @@ function ActionBtn({ icon: Icon, label, color, onClick, loading }: {
       onClick={onClick}
       disabled={loading}
       className={cn(
-        "inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer",
+        "inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-xs transition-colors cursor-pointer",
         "hover:bg-muted/60",
+        "min-h-11 min-w-11 md:min-h-0 md:min-w-0",
         color ?? "text-muted-foreground hover:text-foreground"
       )}
       title={label}
