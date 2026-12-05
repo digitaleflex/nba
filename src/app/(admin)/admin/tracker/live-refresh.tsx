@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation"
 
 export function LiveRefresh({ intervalMs = 10000 }: { intervalMs?: number }) {
   const router = useRouter()
-  const [updatedAt, setUpdatedAt] = useState<Date>(new Date())
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null)
 
   useEffect(() => {
+    // Init côté client uniquement : évite l'erreur d'hydratation (serveur ≠ client).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUpdatedAt(new Date())
     const id = setInterval(() => {
       router.refresh()
       setUpdatedAt(new Date())
@@ -21,7 +24,7 @@ export function LiveRefresh({ intervalMs = 10000 }: { intervalMs?: number }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
       </span>
-      Actualisé automatiquement · {updatedAt.toLocaleTimeString("fr-FR")}
+      Actualisé automatiquement · {updatedAt ? updatedAt.toLocaleTimeString("fr-FR") : "à l'instant"}
     </span>
   )
 }
