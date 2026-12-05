@@ -403,8 +403,8 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
             className="h-9 w-full rounded-lg border border-border/60 bg-background pl-8 pr-3 text-xs outline-none focus:border-primary/50"
           />
           {searchQuery && (
-            <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer">
-              <X className="size-3.5" />
+            <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Effacer la recherche" title="Effacer">
+              <X className="size-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -579,6 +579,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                             onClick={() => updateMember(m.id, { isActive: !m.isActive })}
                             className="cursor-pointer"
                             title={m.isActive ? "Désactiver" : "Activer"}
+                            aria-label={m.isActive ? "Désactiver ce membre" : "Activer ce membre"}
                           >
                             {m.isActive ? (
                               <StatusBadge tone="success">
@@ -769,16 +770,18 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page <= 1}
               className="p-1.5 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-border disabled:opacity-30 hover:bg-muted/50 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              aria-label="Page précédente"
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
             <span className="text-xs text-muted-foreground px-2">{page} / {totalPages}</span>
             <button
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page >= totalPages}
               className="p-1.5 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-border disabled:opacity-30 hover:bg-muted/50 transition-colors cursor-pointer disabled:cursor-not-allowed"
+              aria-label="Page suivante"
             >
-              <ChevronRight className="size-4" />
+              <ChevronRight className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
