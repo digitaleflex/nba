@@ -313,10 +313,10 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
               <div className="flex items-center justify-between pt-2">
                 <span className="text-xs text-muted-foreground">Page {page} / {totalPages}</span>
                 <div className="flex gap-1">
-                  <Button variant="outline" size="icon" className="size-8 cursor-pointer" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} aria-label="Précédent">
+                  <Button variant="outline" size="icon" className="cursor-pointer" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} aria-label="Précédent">
                     <ChevronLeft className="size-4" />
                   </Button>
-                  <Button variant="outline" size="icon" className="size-8 cursor-pointer" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} aria-label="Suivant">
+                  <Button variant="outline" size="icon" className="cursor-pointer" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} aria-label="Suivant">
                     <ChevronRight className="size-4" />
                   </Button>
                 </div>

@@ -40,7 +40,7 @@ function collectContext() {
 interface ReportBugDialogProps {
   className?: string
   variant?: "ghost" | "outline" | "default"
-  size?: "icon" | "sm" | "default" | "icon-sm"
+  size?: "icon" | "sm" | "default"
   label?: string
   onOpenChange?: (open: boolean) => void
 }

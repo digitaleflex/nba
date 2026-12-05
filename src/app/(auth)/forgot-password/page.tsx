@@ -117,7 +117,7 @@ export default function ForgotPasswordPage() {
                   {error}
                 </p>
               )}
-              <Button type="submit" className="w-full h-9" loading={loading}>
+              <Button type="submit" className="w-full" loading={loading}>
                 {loading ? "Envoi…" : "Envoyer le lien"}
               </Button>
             </CardContent>
