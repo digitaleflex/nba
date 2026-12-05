@@ -125,7 +125,7 @@ export function CronsTab() {
           const StatusIcon = job.lastStatus === "success" ? CheckCircle2
             : job.lastStatus === "failed" ? XCircle
             : HelpCircle
-          const statusColor = job.lastStatus === "success" ? "text-emerald-500"
+          const statusColor = job.lastStatus === "success" ? "text-success"
             : job.lastStatus === "failed" ? "text-rose-500"
             : "text-muted-foreground"
 

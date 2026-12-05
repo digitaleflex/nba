@@ -93,7 +93,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         onClick={toggleTaken}
         className={cn(
           "h-9 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer font-semibold transition-colors",
-          taken ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "border-emerald-600/30 text-emerald-700 hover:bg-emerald-50"
+          taken ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "border-emerald-600/30 text-success hover:bg-emerald-50"
         )}
       >
         {isTaking ? (
@@ -145,7 +145,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         onClick={handleCopyContent}
         className="h-9 text-xs rounded-xl text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
       >
-        {contentCopied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
+        {contentCopied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
         <span>{contentCopied ? "Copié !" : "Copier"}</span>
       </Button>
 
@@ -155,7 +155,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         onClick={handleShare}
         className="h-9 text-xs rounded-xl text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
       >
-        {copied ? <Check className="size-4 text-emerald-500" /> : <Share2 className="size-4" />}
+        {copied ? <Check className="size-4 text-success" /> : <Share2 className="size-4" />}
         <span>{copied ? "Lien copié !" : "Partager"}</span>
       </Button>
 

@@ -194,7 +194,7 @@ export default function MaintenancePage() {
               </div>
             </div>
             <div
-              className={`mt-2.5 flex items-center gap-1.5 text-xs leading-5 ${done ? "text-emerald-300" : "text-slate-400"}`}
+              className={`mt-2.5 flex items-center gap-1.5 text-xs leading-5 ${done ? "text-success" : "text-slate-400"}`}
               role="status"
               aria-live="polite"
             >

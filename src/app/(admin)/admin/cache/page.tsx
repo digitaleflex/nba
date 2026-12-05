@@ -61,7 +61,7 @@ function timeAgo(iso: string) {
 }
 
 function healthColor(level: string) {
-  if (level === "healthy") return "text-emerald-600 bg-emerald-500/5 border-emerald-500/20"
+  if (level === "healthy") return "text-success bg-emerald-500/5 border-emerald-500/20"
   if (level === "degraded") return "text-amber-600 bg-amber-500/5 border-amber-500/20"
   return "text-rose-600 bg-rose-500/5 border-rose-500/20"
 }
@@ -125,7 +125,7 @@ export default function CacheStatusPage() {
               variant="outline"
               className={cn(
                 "text-xs py-0.5 px-2 flex items-center gap-1.5",
-                pulse ? "border-emerald-500/40 text-emerald-600 bg-emerald-500/5" : "border-border text-muted-foreground",
+                pulse ? "border-emerald-500/40 text-success bg-emerald-500/5" : "border-border text-muted-foreground",
               )}
             >
               <span
@@ -166,7 +166,7 @@ export default function CacheStatusPage() {
               <p className="text-xl font-bold text-foreground">{redisStatus === "healthy" ? "OK" : "DOWN"}</p>
               {redis?.version && <p className="text-xs text-muted-foreground mt-1">v{redis.version}</p>}
             </div>
-            <Database className={cn("size-5", redisStatus === "healthy" ? "text-emerald-500" : "text-rose-500")} />
+            <Database className={cn("size-5", redisStatus === "healthy" ? "text-success" : "text-rose-500")} />
           </CardContent>
         </Card>
         <Card className={cn("border", anyQueueFailed ? "border-amber-500/40 bg-amber-500/5" : "border-border")}>
@@ -183,7 +183,7 @@ export default function CacheStatusPage() {
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">WebSocket</p>
-              <p className={cn("text-xl font-bold", data?.websocket?.startsWith("healthy") ? "text-emerald-600" : "text-rose-600")}>
+              <p className={cn("text-xl font-bold", data?.websocket?.startsWith("healthy") ? "text-success" : "text-rose-600")}>
                 {data?.websocket?.startsWith("healthy") ? "OK" : "DOWN"}
               </p>
             </div>
@@ -304,7 +304,7 @@ export default function CacheStatusPage() {
               className={cn(
                 "text-xs py-0 px-2",
                 data?.websocket?.startsWith("healthy")
-                  ? "text-emerald-600 border-emerald-500/20"
+                  ? "text-success border-emerald-500/20"
                   : "text-rose-600 border-rose-500/20",
               )}
             >

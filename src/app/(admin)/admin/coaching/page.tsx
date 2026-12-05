@@ -123,7 +123,7 @@ export default function CoachingPage() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard icon={BarChart3} label="Total trades" value={journal.stats.totalTrades} />
-          <StatCard icon={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? TrendingUp : TrendingDown} label="PnL total" value={`${journal.stats.totalPnl ? Number(journal.stats.totalPnl).toFixed(2) : "0"} €`} color={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? "text-emerald-500" : "text-red-500"} />
+          <StatCard icon={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? TrendingUp : TrendingDown} label="PnL total" value={`${journal.stats.totalPnl ? Number(journal.stats.totalPnl).toFixed(2) : "0"} €`} color={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? "text-success" : "text-red-500"} />
           <StatCard icon={Star} label="Win rate" value={`${journal.stats.winRate}%`} />
           <StatCard icon={Calendar} label="Sessions" value={journal.sessions.length} />
         </div>
@@ -235,7 +235,7 @@ export default function CoachingPage() {
                     <p className="text-xs text-muted-foreground">{m.email}{!m.isActive && " · suspendu"}</p>
                   </td>
                   <td className="px-2 py-3 font-mono">{m.totalTrades}</td>
-                  <td className={`px-2 py-3 font-mono font-bold ${Number(m.totalPnl) >= 0 ? "text-emerald-500" : "text-red-500"}`}>
+                  <td className={`px-2 py-3 font-mono font-bold ${Number(m.totalPnl) >= 0 ? "text-success" : "text-red-500"}`}>
                     {Number(m.totalPnl ?? 0).toFixed(2)} €
                   </td>
                   <td className="px-2 py-3 font-mono">{m.winRate}%</td>
@@ -266,8 +266,8 @@ function TradeRow({ trade: t, expanded, onToggle }: { trade: AdminTrade; expande
         <td className="px-2 py-2 text-muted-foreground">{new Date(t.tradedAt).toLocaleDateString("fr-FR")}</td>
         <td className="px-2 py-2 font-medium">{t.pair}</td>
         <td className="px-2 py-2">{t.direction === "BUY" ? "📈" : "📉"}</td>
-        <td className="px-2 py-2"><span className={`px-1.5 py-0.5 rounded text-xs font-bold ${t.result === "WIN" ? "bg-emerald-100 text-emerald-700" : t.result === "LOSS" ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-700"}`}>{t.result}</span></td>
-        <td className={`px-2 py-2 font-mono font-bold ${Number(t.pnl) >= 0 ? "text-emerald-500" : "text-red-500"}`}>{Number(t.pnl).toFixed(2)}</td>
+        <td className="px-2 py-2"><span className={`px-1.5 py-0.5 rounded text-xs font-bold ${t.result === "WIN" ? "bg-emerald-100 text-success" : t.result === "LOSS" ? "bg-red-100 text-red-700" : "bg-gray-100 text-gray-700"}`}>{t.result}</span></td>
+        <td className={`px-2 py-2 font-mono font-bold ${Number(t.pnl) >= 0 ? "text-success" : "text-red-500"}`}>{Number(t.pnl).toFixed(2)}</td>
         <td className="px-2 py-2 text-muted-foreground">{[t.strategy, t.setupType].filter(Boolean).join(" · ") || "—"}</td>
         <td className="px-2 py-2 text-muted-foreground">{t.mood || "—"}</td>
       </tr>

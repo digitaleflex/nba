@@ -335,7 +335,7 @@ export default function NotificationsPage() {
       icon: ShieldCheck,
       title: "Notifications autorisées",
       desc: "Ton navigateur affichera les notifications système.",
-      color: "text-emerald-600 dark:text-emerald-400",
+      color: "text-success",
       bg: "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900",
       pulse: false,
     },

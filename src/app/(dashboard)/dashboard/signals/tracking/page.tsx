@@ -114,7 +114,7 @@ export default function SignalTrackingPage() {
           <div className="grid grid-cols-3 gap-2">
             <Card>
               <CardContent className="py-3 px-3 text-center">
-                <div className="text-2xl font-extrabold text-emerald-600">{data.totalPris}</div>
+                <div className="text-2xl font-extrabold text-success">{data.totalPris}</div>
                 <div className="text-xs text-muted-foreground font-medium">signaux tradés</div>
               </CardContent>
             </Card>

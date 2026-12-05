@@ -384,7 +384,7 @@ export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
             onClick={() => setDirection("BUY")}
             className={cn(
               "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium border transition-colors",
-              direction === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500" : "border-border text-muted-foreground hover:border-emerald-500/30",
+              direction === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-success" : "border-border text-muted-foreground hover:border-emerald-500/30",
             )}
           >
             <ArrowUp className="size-4" /> BUY
@@ -411,7 +411,7 @@ export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
               className={cn(
                 "flex-1 py-2 rounded-lg text-sm font-medium border transition-colors",
                 result === r
-                  ? r === "WIN" ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
+                  ? r === "WIN" ? "bg-emerald-500/10 border-emerald-500/30 text-success"
                     : r === "LOSS" ? "bg-rose-500/10 border-rose-500/30 text-rose-500"
                     : "bg-amber-500/10 border-amber-500/30 text-amber-500"
                   : "border-border text-muted-foreground hover:border-primary/30",
@@ -605,7 +605,7 @@ export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
         <div className="grid grid-cols-3 gap-2">
           <div className="flex flex-col items-center justify-center rounded-lg bg-muted/30 p-2">
             <span className="text-xs text-muted-foreground uppercase">PnL net</span>
-            <span className={cn("text-sm font-mono font-bold", pnl >= 0 ? "text-emerald-400" : "text-rose-400")}>
+            <span className={cn("text-sm font-mono font-bold", pnl >= 0 ? "text-success" : "text-rose-400")}>
               {pnl.toFixed(2)}€
             </span>
           </div>

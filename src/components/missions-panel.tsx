@@ -21,14 +21,14 @@ function MissionItem({ mission }: { mission: Mission }) {
       )}
     >
       {mission.completed ? (
-        <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+        <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
       ) : (
         <Circle className="size-5 text-muted-foreground shrink-0 mt-0.5" />
       )}
       <div className="flex-1 min-w-0">
         <p className={cn(
           "text-sm font-medium",
-          mission.completed ? "text-emerald-500" : "text-foreground"
+          mission.completed ? "text-success" : "text-foreground"
         )}>
           J{mission.day} — {mission.title}
         </p>
@@ -77,7 +77,7 @@ export function MissionsPanel() {
                     Missions J1-J6
                   </h3>
                   {allDone && (
-                    <span className="text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-success bg-emerald-500/10 px-2 py-0.5 rounded-full">
                       Complété !
                     </span>
                   )}

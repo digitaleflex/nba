@@ -601,7 +601,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             ) : (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="size-4 text-emerald-500" />
+                  <CheckCircle2 className="size-4 text-success" />
                   <span>{batchResult.succeeded} {batchResult.action}</span>
                 </div>
                 {batchResult.failed > 0 && (

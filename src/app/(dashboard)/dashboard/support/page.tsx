@@ -50,7 +50,7 @@ export default function SupportPage() {
           {sent ? (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
               <div className="size-12 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <Check className="size-6 text-emerald-500" />
+                <Check className="size-6 text-success" />
               </div>
               <p className="font-semibold text-foreground">Message envoyé !</p>
               <p className="text-sm text-muted-foreground">

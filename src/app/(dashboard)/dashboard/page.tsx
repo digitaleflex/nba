@@ -59,7 +59,7 @@ export default async function DashboardPage() {
       label: "PnL total",
       value: `${totalPnl >= 0 ? "+" : ""}${totalPnl.toFixed(0)} €`,
       iconName: "TrendingUp",
-      tone: totalPnl >= 0 ? "text-emerald-500" : "text-rose-500",
+      tone: totalPnl >= 0 ? "text-success" : "text-rose-500",
     },
     {
       label: "Win rate",

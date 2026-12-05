@@ -31,7 +31,7 @@ interface BugReport {
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: typeof Circle }> = {
   OPEN: { label: "Ouvert", color: "text-amber-600 border-amber-500/20 bg-amber-500/10", icon: Circle },
   IN_PROGRESS: { label: "En cours", color: "text-blue-600 border-blue-500/20 bg-blue-500/10", icon: Clock },
-  FIXED: { label: "Corrigé", color: "text-emerald-600 border-emerald-500/20 bg-emerald-500/10", icon: CheckCircle2 },
+  FIXED: { label: "Corrigé", color: "text-success border-emerald-500/20 bg-emerald-500/10", icon: CheckCircle2 },
   CLOSED: { label: "Fermé", color: "text-muted-foreground border-border bg-muted/40", icon: XCircle },
 }
 
@@ -186,7 +186,7 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
         {d.adminNote && (
           <Card className="border-emerald-500/20 bg-emerald-500/5">
             <CardContent className="p-5 space-y-1.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-wider text-success">
                 Note admin · {d.respondedBy || "Admin"} {d.respondedAt ? `· ${formatDate(d.respondedAt)}` : ""}
               </p>
               <p className="text-sm text-foreground/85 whitespace-pre-wrap">{d.adminNote}</p>

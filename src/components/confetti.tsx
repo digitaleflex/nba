@@ -34,7 +34,7 @@ export function Confetti({ onComplete }: { onComplete?: () => void }) {
             exit={{ scale: 0 }}
             transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 200, damping: 15 }}
           >
-            <CheckCircle2 className="size-16 text-emerald-500 drop-shadow-lg" />
+            <CheckCircle2 className="size-16 text-success drop-shadow-lg" />
           </motion.div>
           {!reduce &&
             particles.map((_, i) => (

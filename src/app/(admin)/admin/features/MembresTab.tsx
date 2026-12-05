@@ -851,7 +851,7 @@ function MemberCard({
         {m.country && <span className="flex items-center gap-1"><User className="size-3" />{m.country}</span>}
         <span className="flex items-center gap-1"><Calendar className="size-3" />{new Date(m.createdAt).toLocaleDateString("fr-FR")}</span>
         {pushCount > 0 ? (
-          <span className="flex items-center gap-1 text-emerald-600"><Bell className="size-3" />Push</span>
+          <span className="flex items-center gap-1 text-success"><Bell className="size-3" />Push</span>
         ) : (
           <span className="flex items-center gap-1"><BellOff className="size-3" />Push off</span>
         )}

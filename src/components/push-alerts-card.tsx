@@ -107,7 +107,7 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
   return (
     <Card className="border-emerald-500/30 bg-emerald-500/5">
       <CardContent className={compact ? "p-3 space-y-2" : "p-4 space-y-3"}>
-        <p className="text-sm font-semibold flex items-center gap-2 text-emerald-600">
+        <p className="text-sm font-semibold flex items-center gap-2 text-success">
           <CheckCircle2 className="size-4" /> Alertes actives sur cet appareil
         </p>
         {variant === "full" && (

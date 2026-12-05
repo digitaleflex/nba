@@ -157,7 +157,7 @@ export function ReflectionsTab() {
               {r.note && <p className="text-xs text-muted-foreground line-clamp-3">{r.note}</p>}
               <div className="flex gap-3 text-xs text-muted-foreground mt-1">
                 <span>{r.wins}W {r.losses}L</span>
-                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-emerald-400" : "text-rose-400"}>{Number(r.totalPnl) >= 0 ? "+" : ""}{Number(r.totalPnl).toFixed(0)}€</span>}
+                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-success" : "text-rose-400"}>{Number(r.totalPnl) >= 0 ? "+" : ""}{Number(r.totalPnl).toFixed(0)}€</span>}
               </div>
             </div>
           ))}

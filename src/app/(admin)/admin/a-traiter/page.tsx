@@ -50,7 +50,7 @@ export default function ATraiterPage() {
       ) : data.total === 0 ? (
         <Card className="border-emerald-500/20 bg-emerald-500/5">
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
-            <PartyPopper className="size-8 text-emerald-500" />
+            <PartyPopper className="size-8 text-success" />
             <p className="font-semibold">Tout est à jour</p>
             <p className="text-xs text-muted-foreground">Aucune demande, vérification, bug ou ticket en attente.</p>
           </CardContent>

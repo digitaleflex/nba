@@ -250,7 +250,7 @@ function Metric({
       <p
         className={cn(
           "text-base font-bold",
-          tone === "ok" && "text-emerald-400",
+          tone === "ok" && "text-success",
           tone === "bad" && "text-rose-400",
           tone === "warn" && "text-amber-400",
           tone === "neutral" && "text-foreground",

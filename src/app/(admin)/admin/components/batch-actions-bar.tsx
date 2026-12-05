@@ -172,7 +172,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
             <button
               onClick={() => batchAction("activate", { isActive: true }, "activé(s)")}
               disabled={loading !== null}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-emerald-600 hover:bg-emerald-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-success hover:bg-emerald-500/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Activer les membres sélectionnés"
             >
               {loading === "activate" ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCheck className="size-3.5" />}
@@ -274,7 +274,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
             ) : (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="size-4 text-emerald-500" />
+                  <CheckCircle2 className="size-4 text-success" />
                   <span>{dialogResult.succeeded} {dialogResult.label || "traité(s)"}</span>
                 </div>
                 {dialogResult.skipped > 0 && (
