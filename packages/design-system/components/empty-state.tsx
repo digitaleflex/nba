@@ -64,12 +64,12 @@ export function EmptyState({
     <div className={cn("flex flex-col items-center justify-center py-16 px-4 select-none text-center", className)}>
       {Icon && (
         <div className="mb-4 rounded-full bg-muted/50 p-4 ring-1 ring-border/20">
-          <Icon className="size-8 text-muted-foreground/40" />
+          <Icon className="size-8 text-muted-foreground" />
         </div>
       )}
-      {title && <p className="text-sm font-semibold text-foreground/70 mb-1">{title}</p>}
+      {title && <p className="text-sm font-semibold text-foreground mb-1">{title}</p>}
       {description && (
-        <p className="text-xs text-muted-foreground/60 text-center max-w-xs mb-4">{description}</p>
+        <p className="text-xs text-muted-foreground text-center max-w-xs mb-4">{description}</p>
       )}
 
       {action && (
