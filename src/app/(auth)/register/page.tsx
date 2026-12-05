@@ -138,7 +138,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-3">
           <BrandMark />
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight">
             <span className="text-primary">Never</span>BrokeAgain
           </h1>
         </div>

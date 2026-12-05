@@ -19,7 +19,7 @@ export function NoAccessView() {
             </div>
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-3">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground mb-3">
             Accès aux Signaux
           </h2>
           <p className="text-muted-foreground max-w-md mb-8 text-sm md:text-base">

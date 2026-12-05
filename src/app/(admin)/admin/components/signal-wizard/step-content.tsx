@@ -122,7 +122,7 @@ export function StepContent({
               )}
             >
               <Plus className="size-5 mb-0.5" />
-              <span className="text-[8px] font-bold">Ajouter</span>
+              <span className="text-xs font-bold">Ajouter</span>
             </div>
           )}
           {imageUrls.length === 0 && (
