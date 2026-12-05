@@ -167,7 +167,7 @@ export default function ProfilePage() {
               </Select>
             </div>
 
-            <Button type="submit" className="w-full h-9" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Enregistrement…" : "Continuer"}
               <ArrowRight className="size-4" />
             </Button>

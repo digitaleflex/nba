@@ -68,7 +68,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
             </DialogTitle>
             <Button
               variant="ghost"
-              size="icon-sm"
+              size="icon"
               onClick={() => setOpen(false)}
               className="rounded-full size-8"
               aria-label="Fermer le menu"

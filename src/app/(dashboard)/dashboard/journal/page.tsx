@@ -125,7 +125,7 @@ function SessionBanner() {
         <div className="flex items-center gap-3 rounded-lg border border-dashed px-4 py-2.5">
           <span className="size-3 rounded-full bg-muted-foreground/20" />
           <span className="flex-1 text-sm text-muted-foreground">Aucune session active</span>
-          <Button size="sm" variant="outline" onClick={startSession} disabled={starting} className="gap-1.5 text-xs h-7">
+          <Button size="sm" variant="outline" onClick={startSession} disabled={starting} className="gap-1.5">
             <Play className="size-3" /> {starting ? "..." : "Démarrer"}
           </Button>
         </div>

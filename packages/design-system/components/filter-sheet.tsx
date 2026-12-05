@@ -35,7 +35,7 @@ export function FilterSheet({ groups, activeCount, onReset, className }: FilterS
       <div className={cn("flex items-center gap-2", className)}>
         <Button
           variant="outline"
-          size="mobile-sm"
+          size="sm"
           onClick={() => setOpen(true)}
           className="md:hidden"
           aria-label="Filtres"
