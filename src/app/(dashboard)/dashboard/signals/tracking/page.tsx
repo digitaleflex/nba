@@ -142,8 +142,8 @@ export default function SignalTrackingPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={data.series.map((s) => ({ ...s, label: shortDay(s.day) }))}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-                    <XAxis dataKey="label" tick={{ fontSize: 10 }} interval="preserveStartEnd" minTickGap={24} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={28} />
+                    <XAxis dataKey="label" tick={{ fontSize: 12 }} interval="preserveStartEnd" minTickGap={24} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} width={28} />
                     <Tooltip />
                     <Area
                       type="monotone"
@@ -168,8 +168,8 @@ export default function SignalTrackingPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.series.map((s) => ({ ...s, label: shortDay(s.day) }))}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-                    <XAxis dataKey="label" tick={{ fontSize: 10 }} interval="preserveStartEnd" minTickGap={24} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={28} />
+                    <XAxis dataKey="label" tick={{ fontSize: 12 }} interval="preserveStartEnd" minTickGap={24} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} width={28} />
                     <Tooltip />
                     <Bar dataKey="pris" name="Tradés" fill="#059669" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="manques" name="Non tradés" fill="#e5e7eb" radius={[4, 4, 0, 0]} />

@@ -24,7 +24,7 @@ import { useDashboardLayout } from "../hooks/useDashboardLayout"
 import { StatCard, SectionTitle, TabLoading, DANGER_BOX } from "./ui"
 import { SmartSuggestions } from "../components/SmartSuggestions"
 
-const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 11 }
+const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 12 }
 const TOOLTIP_STYLE = {
   background: "var(--color-popover)",
   border: "1px solid var(--color-border)",

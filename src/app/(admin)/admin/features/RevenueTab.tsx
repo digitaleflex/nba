@@ -40,7 +40,7 @@ interface RevenueData {
   atRisk: { members: number; expiredAccesses: number; mrr: number }
 }
 
-const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 11 }
+const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 12 }
 const TOOLTIP_STYLE = {
   background: "var(--color-popover)",
   border: "1px solid var(--color-border)",
@@ -185,7 +185,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
                       dataKey="monthlyRevenue"
                       position="right"
                       formatter={(v) => formatMoney(Number(v), data.currency)}
-                      style={{ fill: "var(--color-foreground)", fontSize: 11, fontWeight: 700 }}
+                      style={{ fill: "var(--color-foreground)", fontSize: 12, fontWeight: 700 }}
                     />
                   </Bar>
                 </RBarChart>

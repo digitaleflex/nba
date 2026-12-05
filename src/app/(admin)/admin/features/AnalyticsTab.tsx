@@ -53,7 +53,7 @@ const PERIODS = [
 
 /** Palette charts — lisibles en clair ET en sombre. */
 const CHART_COLORS = ["#8b5cf6", "#10b981", "#f59e0b", "#3b82f6", "#ef4444", "#ec4899", "#14b8a6"]
-const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 11 }
+const AXIS_TICK = { fill: "var(--color-muted-foreground)", fontSize: 12 }
 const TOOLTIP_STYLE = {
   background: "var(--color-popover)",
   border: "1px solid var(--color-border)",
@@ -282,14 +282,14 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
                   <YAxis
                     type="category"
                     dataKey="planName"
-                    tick={{ ...AXIS_TICK, fontSize: 11 }}
+                    tick={{ ...AXIS_TICK, fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                     width={170}
                   />
                   <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: "var(--color-muted)", opacity: 0.5 }} />
                   <Bar dataKey="count" name="Abonnés" fill="#8b5cf6" radius={[0, 6, 6, 0]} barSize={18}>
-                    <LabelList dataKey="count" position="right" style={{ fill: "var(--color-foreground)", fontSize: 11, fontWeight: 700 }} />
+                    <LabelList dataKey="count" position="right" style={{ fill: "var(--color-foreground)", fontSize: 12, fontWeight: 700 }} />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
