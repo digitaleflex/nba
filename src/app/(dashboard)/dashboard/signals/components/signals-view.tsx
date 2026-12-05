@@ -22,6 +22,7 @@ import { MarkdownMessage } from "@nba/lib/markdown"
 import { useSocket } from "@nba/lib/hooks/use-socket"
 import { useNotificationSound } from "@nba/lib/hooks/use-notification-sound"
 import { MobileFilterSheet } from "./mobile-filter-sheet"
+import { ConnectionStatus } from "./connection-status"
 
 interface SignalData {
   id: string
@@ -392,13 +393,7 @@ export function SignalsView() {
         <PageHeader
           title="Signaux"
           actions={
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <span className={cn(
-                "inline-block h-2 w-2 rounded-full",
-                status === "connected" ? "bg-emerald-400 animate-pulse" : "bg-neutral-500"
-              )} />
-              {status === "connected" ? "En direct" : "Connexion…"}
-            </span>
+            <ConnectionStatus status={status} onRefresh={handleRefresh} />
           }
         />
         <div className="flex items-center gap-2">
