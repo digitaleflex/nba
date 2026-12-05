@@ -25,7 +25,7 @@ interface SupportTicket {
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: typeof Circle }> = {
   OPEN: { label: "Ouvert", color: "text-amber-600 border-amber-500/20 bg-amber-500/10", icon: Circle },
   IN_PROGRESS: { label: "En cours", color: "text-blue-600 border-blue-500/20 bg-blue-500/10", icon: Clock },
-  CLOSED: { label: "Fermé", color: "text-emerald-600 border-emerald-500/20 bg-emerald-500/10", icon: CheckCircle2 },
+  CLOSED: { label: "Fermé", color: "text-success border-emerald-500/20 bg-emerald-500/10", icon: CheckCircle2 },
 }
 
 function formatDate(dateStr: string) {
@@ -139,7 +139,7 @@ export default function AdminSupportPage() {
           {(d.adminResponse as string) && (
             <Card className="border-emerald-500/20 bg-emerald-500/5">
               <CardContent className="p-5 space-y-1.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-600">
+                <p className="text-xs font-bold uppercase tracking-wider text-success">
                   Réponse de {d.respondedBy as string || "Admin"} · {d.respondedAt ? formatDate(d.respondedAt as string) : ""}
                 </p>
                 <p className="text-sm text-foreground/85 whitespace-pre-wrap">{d.adminResponse as string}</p>
@@ -231,7 +231,7 @@ export default function AdminSupportPage() {
                           <p className="font-semibold text-sm text-foreground truncate">
                             {d.subject as string || ticket.title}
                           </p>
-                          {hasResponse && <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0" />}
+                          {hasResponse && <CheckCircle2 className="size-3.5 text-success shrink-0" />}
                         </div>
                          <p className="text-xs text-muted-foreground truncate flex items-center gap-1.5">
                           <span className="font-medium">{ticket.user?.name || "Inconnu"}</span>

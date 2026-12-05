@@ -36,7 +36,7 @@ const COLOR_SOLID: Record<ChartColor, string> = {
 }
 const COLOR_TEXT: Record<ChartColor, string> = {
   primary: "text-primary",
-  emerald: "text-emerald-600",
+  emerald: "text-success",
   rose: "text-rose-600",
   blue: "text-blue-600",
 }

@@ -227,7 +227,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
                     <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${p.winRate}%` }} />
                   </div>
                   <span className="w-10 text-right text-xs tabular-nums shrink-0">{p.winRate}%</span>
-                  <span className={`w-14 sm:w-16 text-right text-xs font-mono tabular-nums shrink-0 ${p.pnl >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                  <span className={`w-14 sm:w-16 text-right text-xs font-mono tabular-nums shrink-0 ${p.pnl >= 0 ? "text-success" : "text-rose-400"}`}>
                     {p.pnl >= 0 ? "+" : ""}{p.pnl.toFixed(0)}€
                   </span>
                 </div>
@@ -259,7 +259,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
         {stats.bestTrade && (
           <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
             <span className="text-xs text-muted-foreground">Meilleur trade</span>
-            <p className="font-mono font-bold text-emerald-400">+{stats.bestTrade.pnl.toFixed(2)}€</p>
+            <p className="font-mono font-bold text-success">+{stats.bestTrade.pnl.toFixed(2)}€</p>
             <p className="text-xs text-muted-foreground">{stats.bestTrade.pair}</p>
           </div>
         )}
@@ -276,7 +276,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
 }
 
 function KPI({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
-  const colorClass = color === "emerald" ? "text-emerald-400" : color === "rose" ? "text-rose-400" : "text-foreground"
+  const colorClass = color === "emerald" ? "text-success" : color === "rose" ? "text-rose-400" : "text-foreground"
   return (
     <div className="rounded-lg border bg-card p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -287,7 +287,7 @@ function KPI({ label, value, sub, color }: { label: string; value: string; sub?:
 }
 
 function RiskMetric({ label, value, tone }: { label: string; value: string; tone: "emerald" | "rose" | "neutral" }) {
-  const toneClass = tone === "emerald" ? "text-emerald-400" : tone === "rose" ? "text-rose-400" : "text-foreground"
+  const toneClass = tone === "emerald" ? "text-success" : tone === "rose" ? "text-rose-400" : "text-foreground"
   return (
     <div className="rounded-lg border bg-background/50 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>

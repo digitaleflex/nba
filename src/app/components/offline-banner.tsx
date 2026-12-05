@@ -31,7 +31,7 @@ export function OfflineBanner() {
     <div
       className={`fixed top-0 left-0 right-0 z-[60] px-4 py-2 text-center text-sm font-medium transition-all duration-300 ${
         online
-          ? "bg-green-500/10 text-green-600 dark:text-green-400"
+          ? "bg-green-500/10 text-success"
           : "bg-destructive/10 text-destructive"
       }`}
       role="alert"

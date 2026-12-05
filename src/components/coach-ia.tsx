@@ -24,7 +24,7 @@ const severityConfig = {
   achievement: {
     icon: Sparkles,
     bg: "bg-emerald-500/10 border-emerald-500/30",
-    text: "text-emerald-500",
+    text: "text-success",
   },
 }
 

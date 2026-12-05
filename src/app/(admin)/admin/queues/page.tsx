@@ -116,7 +116,7 @@ export default function AdminQueuesPage() {
                       Indisponible
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-xs text-emerald-600 border-emerald-500/20">
+                    <Badge variant="outline" className="text-xs text-success border-emerald-500/20">
                       <CheckCircle2 className="mr-1 size-3" /> Actif
                     </Badge>
                   )}

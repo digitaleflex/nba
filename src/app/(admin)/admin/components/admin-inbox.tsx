@@ -174,7 +174,7 @@ export function AdminInbox() {
       onClick={() => setOpen((v) => !v)}
       className={cn(
         "relative flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer",
-        pulse && "animate-pulse text-emerald-500"
+        pulse && "animate-pulse text-success"
       )}
       aria-label="Inbox admin"
     >

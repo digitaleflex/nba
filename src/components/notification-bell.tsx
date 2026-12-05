@@ -267,7 +267,7 @@ export function NotificationBell() {
             <span className="text-sm font-semibold">Notifications</span>
             <div className="flex items-center gap-3">
               {wsStatus === "connected" ? (
-                <span className="text-xs text-emerald-600 dark:text-emerald-400 flex items-center gap-1" title="Notifications en temps réel">
+                <span className="text-xs text-success flex items-center gap-1" title="Notifications en temps réel">
                   <Wifi className="size-3" />
                   live
                 </span>

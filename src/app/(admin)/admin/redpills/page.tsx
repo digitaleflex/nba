@@ -322,7 +322,7 @@ export default function AdminRedpillsPage() {
                       {recordedUrl && <audio controls src={recordedUrl} className="w-full h-8" preload="metadata" />}
                       {form.audioUrl && (
                         <div className="space-y-1">
-                          <p className="text-xs text-emerald-600">✓ Note vocale prête : {form.audioUrl}</p>
+                          <p className="text-xs text-success">✓ Note vocale prête : {form.audioUrl}</p>
                           <audio
                             controls
                             preload="metadata"
@@ -405,7 +405,7 @@ export default function AdminRedpillsPage() {
                         Démarrer la caméra
                       </Button>
                       {recordedVideoUrl && <video controls src={recordedVideoUrl} className="w-full max-h-48 rounded-lg" preload="metadata" />}
-                      {form.videoUrl && <p className="text-xs text-emerald-600">✓ Vidéo prête : {form.videoUrl}</p>}
+                      {form.videoUrl && <p className="text-xs text-success">✓ Vidéo prête : {form.videoUrl}</p>}
                     </div>
                   ) : (
                     <VideoRecorder onDone={handleRecordedVideo} onCancel={() => setShowVideoRecorder(false)} />

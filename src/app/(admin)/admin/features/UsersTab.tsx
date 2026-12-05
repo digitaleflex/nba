@@ -127,7 +127,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
                       </Badge>
                     </td>
                     <td className="px-6 py-4">
-                      <Badge variant="outline" className={cn(member.isActive ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : "bg-rose-500/10 text-rose-600 border-rose-500/20")}>
+                      <Badge variant="outline" className={cn(member.isActive ? "bg-emerald-500/10 text-success border-emerald-500/20" : "bg-rose-500/10 text-rose-600 border-rose-500/20")}>
                         {member.isActive ? "Actif" : "Suspendu"}
                       </Badge>
                     </td>
@@ -175,7 +175,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
                         <p className="font-semibold truncate">{member.name || "—"}</p>
                         <p className="text-xs text-muted-foreground truncate">{member.email}</p>
                       </div>
-                      <Badge variant="outline" className={cn(member.isActive ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : "bg-rose-500/10 text-rose-600 border-rose-500/20")}>
+                      <Badge variant="outline" className={cn(member.isActive ? "bg-emerald-500/10 text-success border-emerald-500/20" : "bg-rose-500/10 text-rose-600 border-rose-500/20")}>
                         {member.isActive ? "Actif" : "Suspendu"}
                       </Badge>
                     </div>

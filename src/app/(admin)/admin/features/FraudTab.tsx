@@ -223,7 +223,7 @@ export function FraudTab() {
                   <td className="px-3 py-2 text-muted-foreground font-mono text-xs">{e.ipAddress || "—"}</td>
                   <td className="px-3 py-2 text-right">
                     {acknowledged ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-500 inline" />
+                      <CheckCircle2 className="size-3.5 text-success inline" />
                     ) : (
                       <button
                         onClick={async () => {
@@ -266,7 +266,7 @@ export function FraudTab() {
                           <p className="truncate">{e.user ? e.user.email : "—"}{e.ipAddress ? ` · ${e.ipAddress}` : ""}</p>
                         </div>
                         {acknowledged ? (
-                          <p className="flex items-center gap-1.5 text-xs text-emerald-600"><CheckCircle2 className="size-3.5" /> Traité</p>
+                          <p className="flex items-center gap-1.5 text-xs text-success"><CheckCircle2 className="size-3.5" /> Traité</p>
                         ) : (
                           <Button
                             variant="outline"
@@ -313,7 +313,7 @@ export function FraudTab() {
                     </span>
                   </td>
                   <td className="px-3 py-2">
-                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.success ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.success ? "bg-emerald-100 text-success" : "bg-red-100 text-red-700"}`}>
                       {a.success ? "Succès" : "Échec"}
                     </span>
                   </td>

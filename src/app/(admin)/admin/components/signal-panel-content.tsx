@@ -28,7 +28,7 @@ export function SignalPanelContent({ data, onZoomImage }: SignalPanelContentProp
             <Badge
               variant="outline"
               className={cn(
-                data.status === "PUBLISHED" && "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+                data.status === "PUBLISHED" && "bg-emerald-500/10 text-success border-emerald-500/20",
                 data.status === "DRAFT" && "bg-neutral-500/10 text-neutral-400 border-neutral-500/20",
                 data.status === "ARCHIVED" && "bg-rose-500/10 text-rose-400 border-rose-500/20"
               )}
