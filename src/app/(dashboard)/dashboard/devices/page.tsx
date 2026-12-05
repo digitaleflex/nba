@@ -168,6 +168,7 @@ export default function DevicesPage() {
         <Button
           variant="secondary"
           size="sm"
+          nativeButton={false}
           render={<Link href="/dashboard/verify-device" />}
         >
           <KeyRound className="size-4" />
