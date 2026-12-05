@@ -207,7 +207,7 @@ export function LotCalculator({
         <span className="font-mono font-bold text-primary">→ {result.lot.toFixed(2)}</span>
       </div>
       {onApply && (
-        <Button size="sm" variant="outline" className="w-full h-7 text-xs" onClick={() => onApply(result.lot.toFixed(2))}>
+        <Button size="sm" variant="outline" className="w-full" onClick={() => onApply(result.lot.toFixed(2))}>
           Appliquer {result.lot.toFixed(2)} lots
         </Button>
       )}

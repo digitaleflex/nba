@@ -251,7 +251,7 @@ export function KycUploadForm({
               </p>
             )}
 
-            <Button type="submit" className="w-full h-9 transition-all duration-200" disabled={loading}>
+            <Button type="submit" className="w-full transition-all duration-200" disabled={loading}>
               {loading ? (
                 <span className="flex items-center gap-2">
                   <Loader2 className="size-4 animate-spin" />
