@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Search, X, ToggleLeft, ToggleRight, Trash2, Ban, Mail, MoreHorizontal, Eye, Shield, RotateCw, Radio, ChevronLeft, ChevronRight, Inbox, Download, Bell, BellOff, Loader2, User, Phone, Calendar, Layers, CheckCircle2, XCircle, AlertTriangle, RefreshCw, Eraser } from "lucide-react"
-import { Card, CardContent, Badge, Button, cn, EmptyState, DualRender, FilterSheet } from "@nba/design-system"
+import { Card, CardContent, Badge, Button, Page, PageHeader, cn, EmptyState, DualRender, FilterSheet } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { BatchActionsBar } from "../components/batch-actions-bar"
 import { toast } from "sonner"
@@ -317,24 +317,26 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
   }
 
   return (
-    <div className="space-y-6">
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       {confirmNode}
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Membres</h1>
-          <p className="text-xs text-muted-foreground mt-1">Gestion des membres et de leurs abonnements</p>
-        </div>
-        {membres.length > 0 && (
-          <button
-            onClick={exportExcel}
-            className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-            title="Exporter en Excel"
-          >
-            <Download className="size-4" />
-            <span className="hidden sm:inline">Exporter</span>
-          </button>
-        )}
-      </div>
+      <PageHeader
+        title="Membres"
+        description="Gestion des membres et de leurs abonnements"
+        actions={
+          membres.length > 0 ? (
+            <button
+              onClick={exportExcel}
+              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              title="Exporter en Excel"
+              aria-label="Exporter en Excel"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Exporter</span>
+            </button>
+          ) : undefined
+        }
+      />
 
       {/* Modale de confirmation du cleanup fantômes */}
       {cleanupPreview && (
@@ -786,7 +788,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           </div>
         </div>
       )}
-    </div>
+    </Page>
   )
 }
 

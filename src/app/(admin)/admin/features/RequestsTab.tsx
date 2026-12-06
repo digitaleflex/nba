@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react"
 import { toast } from "sonner"
 import { Loader2, ChevronDown, CheckCircle2, XCircle } from "lucide-react"
 import { readBatchStream } from "@nba/lib/batch-stream"
-import { Button, Card, CardContent, Badge, Dialog, DialogContent, DialogHeader, DialogTitle, cn, SwipeableRow, useMediaQuery, EmptyState, Checkbox } from "@nba/design-system"
+import { Button, Card, CardContent, Badge, Dialog, DialogContent, DialogHeader, DialogTitle, Page, PageHeader, cn, SwipeableRow, useMediaQuery, EmptyState, Checkbox } from "@nba/design-system"
 import { Inbox } from "lucide-react"
 import { REQUEST_FILTERS, REQUEST_STATUS_CLASS, REQUEST_STATUS_LABELS, REJECT_REASONS } from "./constants"
 import { AccessRequest, CachedGet } from "./types"
@@ -264,21 +264,18 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
   }
 
   return (
-    <div className="space-y-6">
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       {confirmNode}
-      <div className="flex flex-col gap-4 border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Demandes d&apos;accès</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Historique et validation des dossiers d&apos;inscription des membres.
-          </p>
-        </div>
-        <FilterPills
-          options={REQUEST_FILTERS}
-          active={requestStatusFilter}
-          onChange={setRequestStatusFilter}
-        />
-      </div>
+      <PageHeader
+        title="Demandes d'accès"
+        description="Historique et validation des dossiers d'inscription des membres."
+      />
+      <FilterPills
+        options={REQUEST_FILTERS}
+        active={requestStatusFilter}
+        onChange={setRequestStatusFilter}
+      />
 
       {pendingIds.length > 0 && (
         <div className="flex items-center gap-3">
@@ -620,7 +617,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </Page>
   )
 }
 
