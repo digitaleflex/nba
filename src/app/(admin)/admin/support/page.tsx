@@ -87,35 +87,35 @@ export default function AdminSupportPage() {
     const StatusIcon = sc.icon
 
     return (
-      <div className="space-y-6">
+    <Page gap={6}>
         <button onClick={() => setSelected(null)} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
           <ChevronLeft className="size-4" /> Retour aux tickets
         </button>
 
-        <div className="space-y-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-               <h1 className="text-lg font-bold text-foreground">{d.subject as string || selected.title}</h1>
-              <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2">
-                <span className="font-semibold text-foreground/80">{selected.user?.name || "Inconnu"}</span>
-                <span className="text-muted-foreground">·</span>
-                <a href={`/admin?tab=members&search=${selected.user?.email}`} className="hover:text-foreground transition-colors underline underline-offset-2 decoration-dotted">
-                  {selected.user?.email || ""}
-                </a>
-                {selected.user?.id && (
-                  <>
-                    <span className="text-muted-foreground">·</span>
-                    <code className="text-xs bg-accent/30 px-1.5 py-0.5 rounded font-mono">{selected.user.id.slice(0, 8)}…</code>
-                  </>
-                )}
-                <span className="text-muted-foreground">·</span>
-                <span>{formatDate(selected.createdAt)}</span>
-              </p>
-            </div>
+        <PageHeader
+          title={(d.subject as string) || selected.title}
+          actions={
             <Badge variant="outline" className={cn("text-xs shrink-0", sc.color)}>
               <StatusIcon className="size-3 mr-1" />{sc.label}
             </Badge>
-          </div>
+          }
+        />
+        <div className="space-y-4">
+          <p className="text-xs text-muted-foreground flex items-center gap-2">
+            <span className="font-semibold text-foreground/80">{selected.user?.name || "Inconnu"}</span>
+            <span className="text-muted-foreground">·</span>
+            <a href={`/admin?tab=members&search=${selected.user?.email}`} className="hover:text-foreground transition-colors underline underline-offset-2 decoration-dotted">
+              {selected.user?.email || ""}
+            </a>
+            {selected.user?.id && (
+              <>
+                <span className="text-muted-foreground">·</span>
+                <code className="text-xs bg-accent/30 px-1.5 py-0.5 rounded font-mono">{selected.user.id.slice(0, 8)}…</code>
+              </>
+            )}
+            <span className="text-muted-foreground">·</span>
+            <span>{formatDate(selected.createdAt)}</span>
+          </p>
 
           <div className="flex items-center justify-between gap-3 px-1">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">Message du membre</p>
@@ -184,7 +184,7 @@ export default function AdminSupportPage() {
             </Card>
           )}
         </div>
-      </div>
+      </Page>
     )
   }
 

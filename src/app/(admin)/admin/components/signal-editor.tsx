@@ -296,7 +296,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
       <div className="lg:hidden">
         <div className="flex items-center justify-between border-b border-border pb-4 mb-4">
           <div>
-            <h1 className="text-lg font-bold tracking-tight">Nouveau signal</h1>
+            <h2 className="text-lg font-bold tracking-tight">Nouveau signal</h2>
             <p className="text-xs text-muted-foreground">Étape {step + 1}/{STEPS.length} — {STEPS[step]}</p>
           </div>
           <span className="text-xs text-muted-foreground flex items-center gap-1"><Phone className="size-3" /> Mobile</span>
@@ -349,7 +349,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
     <div className="hidden lg:block max-w-[600px] mx-auto space-y-5">
       <div className="flex items-center justify-between border-b border-border pb-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight">Créer un nouveau signal</h1>
+          <h2 className="text-xl font-bold tracking-tight">Créer un nouveau signal</h2>
           <p className="text-xs text-muted-foreground mt-0.5">Flow guidé en 3 étapes.</p>
         </div>
         <span className="text-xs text-muted-foreground flex items-center gap-1"><Laptop className="size-3" /> Desktop</span>

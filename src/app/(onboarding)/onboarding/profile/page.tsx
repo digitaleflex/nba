@@ -7,6 +7,7 @@ import {
   Card,
   CardContent,
   Input,
+  PageHeader,
   Select,
   SelectContent,
   SelectItem,
@@ -61,17 +62,10 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-md bg-primary/10">
-          <User className="size-5 text-primary" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Compléter ton profil</h1>
-          <p className="text-sm text-muted-foreground">
-            Quelques informations pour personnaliser ton expérience
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Compléter ton profil"
+        description="Quelques informations pour personnaliser ton expérience"
+      />
 
       <Card size="sm" className="relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />

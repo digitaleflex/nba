@@ -114,18 +114,6 @@ export function KycUploadForm({
 
   return (
     <div className={animated ? "space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500" : "space-y-6"}>
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-md bg-primary/10 animate-float">
-          <FileText className="size-5 text-primary" />
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold">Vérification d&rsquo;identité</h2>
-          <p className="text-sm text-muted-foreground">
-            Vérification KYC réglementaire obligatoire pour accéder aux services
-          </p>
-        </div>
-      </div>
-
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm space-y-2 animate-float">
         <div className="flex items-center gap-2 text-primary font-medium">
           <Shield className="size-4" />
