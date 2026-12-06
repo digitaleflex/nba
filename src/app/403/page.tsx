@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { TrendingUp, ArrowLeft, ShieldX, Mail } from "lucide-react"
+import { ArrowLeft, ShieldX, Mail } from "lucide-react"
 import { SUPPORT_EMAIL } from "@nba/lib/constants"
+import { BrandMark } from "@nba/app/components/brand-mark"
 
 export default function ForbiddenPage() {
   return (
@@ -12,11 +13,15 @@ export default function ForbiddenPage() {
         <div className="inline-flex size-16 items-center justify-center rounded-md bg-warning/10 ring-1 ring-warning/20">
           <ShieldX className="size-8 text-warning" />
         </div>
+        <div className="flex items-center justify-center gap-2">
+          <BrandMark className="size-5" />
+          <p className="label-mono text-muted-foreground">SignauxX</p>
+        </div>
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">403</h1>
           <p className="text-lg font-semibold">Accès refusé</p>
-          <p className="text-sm text-muted-foreground">
-            Tu n&rsquo;as pas les permissions nécessaires pour accéder à cette page.
+          <p className="text-sm text-muted-foreground voice-serif">
+            Tu n&rsquo;as pas les droits nécessaires pour voir cette page.
             Si tu penses qu&rsquo;il s&rsquo;agit d&rsquo;une erreur, contacte ton administrateur.
           </p>
         </div>

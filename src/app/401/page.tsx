@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { TrendingUp, ArrowLeft, Mail } from "lucide-react"
+import { KeyRound, ArrowLeft, Mail } from "lucide-react"
 import { SUPPORT_EMAIL } from "@nba/lib/constants"
+import { BrandMark } from "@nba/app/components/brand-mark"
 
 export default function UnauthorizedPage() {
   return (
@@ -10,13 +11,17 @@ export default function UnauthorizedPage() {
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-primary)_0%,_transparent_50%)] opacity-[0.03] pointer-events-none" />
       <div className="w-full max-w-sm text-center space-y-8">
         <div className="inline-flex size-16 items-center justify-center rounded-md bg-destructive/10 ring-1 ring-destructive/20">
-          <TrendingUp className="size-8 text-destructive" />
+          <KeyRound className="size-8 text-destructive" />
+        </div>
+        <div className="flex items-center justify-center gap-2">
+          <BrandMark className="size-5" />
+          <p className="label-mono text-muted-foreground">SignauxX</p>
         </div>
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">401</h1>
           <p className="text-lg font-semibold">Non authentifié</p>
-          <p className="text-sm text-muted-foreground">
-            Tu dois être connecté pour accéder à cette page.
+          <p className="text-sm text-muted-foreground voice-serif">
+            Tu dois te connecter pour accéder à cette page.
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">
