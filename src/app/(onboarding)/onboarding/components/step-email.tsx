@@ -96,7 +96,7 @@ export function StepEmail({ onNext }: StepEmailProps) {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+        <div className="flex size-10 items-center justify-center rounded-md bg-primary/10">
           <Mail className="size-5 text-primary" />
         </div>
         <div>
@@ -154,7 +154,7 @@ export function StepEmail({ onNext }: StepEmailProps) {
                   }}
                   placeholder="000000"
                   aria-label="Code de vérification à 6 chiffres"
-                  className="flex h-12 w-full rounded-md border border-input bg-transparent px-3 py-1 text-center text-2xl tracking-widest shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-12 w-full rounded-md border border-input bg-transparent px-3 py-1 text-center text-2xl tracking-widest transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 

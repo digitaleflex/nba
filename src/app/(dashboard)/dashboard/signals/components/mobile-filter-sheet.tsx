@@ -101,7 +101,7 @@ export function MobileFilterSheet({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="bottom-0 top-auto left-0 right-0 translate-x-0 translate-y-0 rounded-t-2xl rounded-b-none max-w-full sm:max-w-sm data-open:slide-in-from-bottom data-closed:slide-out-to-bottom"
+        className="bottom-0 top-auto left-0 right-0 translate-x-0 translate-y-0 rounded-t-md rounded-b-none max-w-full sm:max-w-sm data-open:slide-in-from-bottom data-closed:slide-out-to-bottom"
         showCloseButton={false}
       >
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4 border-b border-border">
@@ -137,7 +137,7 @@ export function MobileFilterSheet({
                     key={f.key}
                     onClick={() => setTempFilter(f.key)}
                     className={`px-3 py-2 text-sm font-medium rounded-lg border transition-all duration-150 ${tempFilter === f.key
-                        ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                        ? "bg-primary text-primary-foreground border-primary"
                         : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
                       }`}
                   >

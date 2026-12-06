@@ -116,7 +116,7 @@ export function StatCard({ icon: Icon, label, value, sub, tone, className }: Sta
     : tone === "info" ? "text-primary"
     : "text-foreground"
   return (
-    <Card className={cn("border-border/60 bg-card shadow-sm", className)}>
+    <Card className={cn("border-border/60 bg-card", className)}>
       <CardContent className="p-4 flex items-center justify-between">
         <div className="space-y-0.5 min-w-0">
           <p className="text-xs uppercase font-bold text-muted-foreground tracking-widest truncate">{label}</p>
@@ -138,11 +138,11 @@ export function TabLoading({ rows = 3 }: { rows?: number }) {
     <div className="space-y-4" role="status" aria-label="Chargement…">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-20 rounded-xl" />
+          <Skeleton key={i} className="h-20 rounded-md" />
         ))}
       </div>
       {Array.from({ length: rows }).map((_, i) => (
-        <Skeleton key={`r${i}`} className="h-14 rounded-xl" />
+        <Skeleton key={`r${i}`} className="h-14 rounded-md" />
       ))}
     </div>
   )

@@ -64,7 +64,7 @@ export default function ATraiterPage() {
               <Link key={q.key} href={q.href}>
                 <Card className={`transition-colors hover:border-primary/40 ${count > 0 ? "border-primary/20" : "opacity-70"}`}>
                   <CardContent className="p-4 flex items-center gap-3">
-                    <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${count > 0 ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+                    <div className={`size-10 rounded-md flex items-center justify-center shrink-0 ${count > 0 ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                       <Icon className="size-5" />
                     </div>
                     <div className="flex-1 min-w-0">

@@ -72,9 +72,9 @@ export function StepAudience({
                 key={plan.id}
                 onClick={() => togglePlan(plan.id)}
                 className={cn(
-                  "cursor-pointer text-xs p-3 rounded-xl border transition-all duration-200 flex items-center justify-between select-none",
+                  "cursor-pointer text-xs p-3 rounded-md border transition-all duration-200 flex items-center justify-between select-none",
                   isSelected
-                    ? "border-primary/30 bg-primary/5 text-foreground font-semibold shadow-xs"
+                    ? "border-primary/30 bg-primary/5 text-foreground font-semibold"
                     : "border-border hover:bg-muted/30 text-muted-foreground"
                 )}
               >
@@ -95,7 +95,7 @@ export function StepAudience({
       </div>
 
       {selectedPlans.length > 0 && (
-        <div className="rounded-xl bg-primary/5 border border-primary/20 p-3 text-xs space-y-1.5">
+        <div className="rounded-md bg-primary/5 border border-primary/20 p-3 text-xs space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground">Destinataires prévus</span>
             {estimation ? (

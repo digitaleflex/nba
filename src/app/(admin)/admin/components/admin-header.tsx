@@ -125,7 +125,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
         >
           <Search className="size-4 text-muted-foreground" />
           <span>Rechercher...</span>
-          <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-background px-1.5 font-mono text-xs font-medium text-muted-foreground shadow-sm">
+          <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-background px-1.5 font-mono text-xs font-medium text-muted-foreground">
             <span className="text-xs">⌘</span>K
           </kbd>
         </button>
@@ -164,7 +164,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
         >
           <div
             ref={modalRef}
-            className="w-full max-w-lg rounded-2xl border bg-card text-card-foreground shadow-2xl overflow-hidden border-border/60 shadow-black/10 animate-in zoom-in-95 duration-150"
+            className="w-full max-w-lg rounded-md border bg-card text-card-foreground shadow-lg overflow-hidden border-border/60 animate-in zoom-in-95 duration-150"
           >
             <div className="flex items-center gap-3 px-4 border-b border-border/60">
               <Search className="size-4 text-muted-foreground shrink-0" />
@@ -197,7 +197,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                       <h4 className="px-2 pb-1.5 text-xs font-bold text-muted-foreground uppercase tracking-wider">Utilisateurs</h4>
                       <div className="space-y-0.5">
                         {results.users.map((u, i) => (
-                          <button key={u.id} id={`search-option-${i}`} onClick={() => navigateTo("users", `search=${encodeURIComponent(u.email)}`)} role="option" aria-selected={focusedIndex === i} className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === i ? "bg-muted" : "hover:bg-muted/50"}`}>
+                          <button key={u.id} id={`search-option-${i}`} onClick={() => navigateTo("users", `search=${encodeURIComponent(u.email)}`)} role="option" aria-selected={focusedIndex === i} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === i ? "bg-muted" : "hover:bg-muted/50"}`}>
                             <div>
                               <p className="font-semibold">{u.name}</p>
                               <p className="text-xs text-muted-foreground">{u.email}</p>
@@ -215,7 +215,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                       <div className="space-y-0.5">
                         {results.signals.map((s, i) => {
                           const idx = results.users.length + i
-                          return (<button key={s.id} id={`search-option-${idx}`} onClick={() => navigateTo("signals", `edit=${s.id}`)} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
+                          return (<button key={s.id} id={`search-option-${idx}`} onClick={() => navigateTo("signals", `edit=${s.id}`)} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
                             <span className="truncate pr-4 font-medium">{s.content}</span>
                             <span className="rounded bg-primary/10 px-1 text-xs text-primary uppercase shrink-0">{s.status}</span>
                           </button>)
@@ -230,7 +230,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                       <div className="space-y-0.5">
                         {results.kyc.map((k, i) => {
                           const idx = results.users.length + results.signals.length + i
-                          return (<button key={k.id} id={`search-option-${idx}`} onClick={() => navigateTo("kyc", `id=${k.id}`)} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
+                          return (<button key={k.id} id={`search-option-${idx}`} onClick={() => navigateTo("kyc", `id=${k.id}`)} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
                             <div>
                               <p className="font-semibold">{k.user.name}</p>
                               <p className="text-xs text-muted-foreground">{k.documentType} • {k.status}</p>
@@ -248,7 +248,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                       <div className="space-y-0.5">
                         {results.audit.map((a, i) => {
                           const idx = results.users.length + results.signals.length + results.kyc.length + i
-                          return (<button key={a.id} id={`search-option-${idx}`} onClick={() => navigateToAuditLog()} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
+                          return (<button key={a.id} id={`search-option-${idx}`} onClick={() => navigateToAuditLog()} role="option" aria-selected={focusedIndex === idx} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === idx ? "bg-muted" : "hover:bg-muted/50"}`}>
                             <div>
                               <p className="font-semibold truncate">{a.action}</p>
                               <p className="text-xs text-muted-foreground">{a.resourceType}</p>

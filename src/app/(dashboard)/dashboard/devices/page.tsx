@@ -161,7 +161,7 @@ export default function DevicesPage() {
         )}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 rounded-md border border-border bg-muted/30 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span>
           Un nouvel appareil ? Saisissez le code de vérification reçu par email.
         </span>

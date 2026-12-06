@@ -14,7 +14,7 @@ function MissionItem({ mission }: { mission: Mission }) {
       animate="show"
       variants={itemVariant}
       className={cn(
-        "flex items-start gap-3 rounded-xl border p-3 transition-all",
+        "flex items-start gap-3 rounded-md border p-3 transition-all",
         mission.completed
           ? "border-emerald-500/30 bg-emerald-500/5"
           : "border-border bg-card"
@@ -69,7 +69,7 @@ export function MissionsPanel() {
             variants={useMotionVariant("scaleIn")}
             className="absolute top-full right-0 mt-2 w-80 z-50"
           >
-            <div className="rounded-2xl border border-border bg-card shadow-xl overflow-hidden">
+            <div className="rounded-md border border-border bg-card shadow-lg overflow-hidden">
               <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-semibold text-sm flex items-center gap-2">

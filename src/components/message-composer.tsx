@@ -204,7 +204,7 @@ export function MessageComposer({
       {error && <p role="alert" className="text-xs text-destructive mb-2">{error}</p>}
 
       {quotedMessage && (
-        <div className="mb-2 flex items-center gap-2 rounded-xl border-l-2 border-primary bg-muted/40 px-3 py-2">
+        <div className="mb-2 flex items-center gap-2 rounded-md border-l-2 border-primary bg-muted/40 px-3 py-2">
           <Quote className="size-4 text-primary shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium text-primary">{quotedMessage.senderName}</p>
@@ -222,7 +222,7 @@ export function MessageComposer({
       )}
 
       {pending && (
-        <div className="mb-2 flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-2">
+        <div className="mb-2 flex items-center gap-3 rounded-md border border-border bg-muted/40 p-2">
           {isImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={pending.url} alt={pending.name || "image"} className="size-12 rounded-lg object-cover shrink-0" />
@@ -339,7 +339,7 @@ export function MessageComposer({
           rows={1}
           placeholder={pending ? "Ajouter une légende (optionnel)..." : placeholder}
           disabled={disabled}
-          className="flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 max-h-32"
+          className="flex-1 resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 max-h-32"
         />
         <Button size="icon" onClick={doSend} disabled={!canSend} aria-label="Envoyer le message">
           {uploading ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}

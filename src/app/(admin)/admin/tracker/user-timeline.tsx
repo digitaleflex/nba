@@ -37,7 +37,7 @@ export function UserTimeline({ users }: { users: UserInfo[] }) {
   const selected = users.find((u) => u.id === selectedUserId)
 
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
+    <div className="rounded-md border border-border overflow-hidden">
       <div className="px-4 py-3 border-b border-border bg-muted/30">
         <h2 className="font-semibold">Timeline individuelle</h2>
         <p className="text-xs text-muted-foreground">

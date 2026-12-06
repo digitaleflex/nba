@@ -492,7 +492,7 @@ export default function AuditCenterPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center">
+          <div className="size-10 rounded-md bg-primary/10 flex items-center justify-center">
             <Shield className="size-5 text-primary" />
           </div>
           <div>
@@ -940,7 +940,7 @@ export default function AuditCenterPage() {
       {/* Purge confirmation modal */}
       {showPurgeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowPurgeModal(false)}>
-          <div className="bg-background rounded-xl border border-border/50 shadow-xl p-6 max-w-sm w-full mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-background rounded-md border border-border/50 shadow-lg p-6 max-w-sm w-full mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
               <div className="size-10 rounded-full bg-rose-100 dark:bg-rose-950/30 flex items-center justify-center">
                 <Trash2 className="size-5 text-rose-600 dark:text-rose-400" />

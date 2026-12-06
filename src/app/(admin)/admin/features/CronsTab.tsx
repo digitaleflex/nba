@@ -130,7 +130,7 @@ export function CronsTab() {
             : "text-muted-foreground"
 
           return (
-            <Card key={idx} className="border-border/60 bg-card shadow-sm">
+            <Card key={idx} className="border-border/60 bg-card">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
                   <div className="flex flex-col items-center gap-1 pt-0.5">

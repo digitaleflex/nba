@@ -10,7 +10,7 @@ export default function DashboardError({ error, reset }: { error: Error & { dige
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-4">
       <div className="w-full max-w-sm text-center space-y-8">
-        <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-destructive/10 ring-1 ring-destructive/20">
+        <div className="inline-flex size-16 items-center justify-center rounded-md bg-destructive/10 ring-1 ring-destructive/20">
           <TrendingUp className="size-8 text-destructive" />
         </div>
         <div className="space-y-2">

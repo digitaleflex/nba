@@ -15,14 +15,14 @@ export default function AdminLoading() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="rounded-xl border border-border bg-card p-5 space-y-3">
+          <div key={i} className="rounded-md border border-border bg-card p-5 space-y-3">
             <Skeleton variant="shimmer" className="h-4 w-20" />
             <Skeleton variant="shimmer" className="h-8 w-24" />
             <Skeleton variant="shimmer" className="h-3 w-36" />
           </div>
         ))}
       </div>
-      <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+      <div className="rounded-md border border-border bg-card p-6 space-y-4">
         <div className="flex items-center gap-4 border-b border-border pb-4">
           {[1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} variant="shimmer" className="h-8 w-20 rounded-lg" />

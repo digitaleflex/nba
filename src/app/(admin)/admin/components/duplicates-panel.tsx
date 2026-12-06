@@ -88,7 +88,7 @@ export function DuplicatesPanel() {
     useEffect(() => { refresh() }, [refresh])
 
   return (
-    <div className="rounded-xl border p-5 space-y-4">
+    <div className="rounded-md border p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Copy className="size-4 text-amber-500" />

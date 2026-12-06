@@ -100,7 +100,7 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {kycDocs.map((doc) => {
               const card = (
-                <Card key={doc.id} className="border-border/60 bg-card shadow-sm overflow-hidden">
+                <Card key={doc.id} className="border-border/60 bg-card overflow-hidden">
                   <div className="h-40 bg-card border-b border-border flex items-center justify-center text-muted-foreground relative">
                     <ImageIcon className="size-8 text-muted-foreground" />
                     <Badge
@@ -193,7 +193,7 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
           )}
         </>
       ) : kycError ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
           <span>Impossible de charger les dossiers KYC.</span>
           <Button size="sm" variant="outline" onClick={() => fetchKyc()}>Réessayer</Button>
         </div>

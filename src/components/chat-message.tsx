@@ -110,7 +110,7 @@ export function ChatMessage({
   if (message.sendFailed) {
     return (
       <div className={`flex ${isMine ? "justify-end" : "justify-start"} my-1`}>
-        <div className="max-w-[75%] rounded-2xl px-3.5 py-2 text-sm bg-destructive/10 border border-destructive/30 rounded-br-sm">
+        <div className="max-w-[75%] rounded-md px-3.5 py-2 text-sm bg-destructive/10 border border-destructive/30 rounded-br-sm">
           <p className="text-xs text-destructive font-medium">Échec de l&apos;envoi</p>
           {onRetrySend && (
             <button
@@ -168,7 +168,7 @@ export function ChatMessage({
 
       <div className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
         <div
-          className={`max-w-[75%] rounded-2xl px-3.5 py-2 text-sm ${
+          className={`max-w-[75%] rounded-md px-3.5 py-2 text-sm ${
             isMine ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-muted rounded-bl-sm"
           }`}
         >
@@ -284,7 +284,7 @@ export function ChatMessage({
               <Smile className="size-4" />
             </button>
             {showEmoji && (
-              <div className="absolute bottom-8 z-10 flex gap-1 rounded-full border border-border bg-background p-1 shadow-md">
+              <div className="absolute bottom-8 z-10 flex gap-1 rounded-full border border-border bg-background p-1 shadow-lg">
                 {QUICK_EMOJIS.map((e) => (
                   <button
                     key={e}

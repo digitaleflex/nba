@@ -28,7 +28,7 @@ function ItemRow({ item, onAct }: { item: InboxItem; onAct: (item: InboxItem, ac
   const primary = item.actions.filter((a) => a !== "dismiss" && a !== "snooze")
   const secondary = item.actions.filter((a) => a === "snooze" || a === "dismiss")
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-border bg-background/40 p-3">
+    <div className="flex flex-col gap-2 rounded-md border border-border bg-background/40 p-3">
       <button
         onClick={() => {
           router.push(item.link)
@@ -217,7 +217,7 @@ export function AdminInbox() {
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-50 mt-2 w-[360px] rounded-xl border border-border bg-card text-card-foreground shadow-2xl">
+          <div className="absolute right-0 z-50 mt-2 w-[360px] rounded-md border border-border bg-card text-card-foreground shadow-lg">
             <div className="flex items-center justify-between border-b border-border px-3 py-2">
               <span className="text-sm font-semibold text-foreground">Inbox</span>
               <button onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Fermer la boîte de réception">

@@ -14,7 +14,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 py-8">
-      <Card className="w-full max-w-xl bg-background/50 border border-amber-500/30 backdrop-blur-xl shadow-2xl relative overflow-hidden rounded-2xl">
+      <Card className="w-full max-w-xl bg-background/50 border border-amber-500/30 backdrop-blur-xl shadow-lg relative overflow-hidden rounded-md">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none" />
@@ -41,7 +41,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
           </p>
 
           {/* Statut actuel */}
-          <div className="flex items-center gap-3 mb-6 px-4 py-3 rounded-xl bg-amber-500/5 border border-amber-500/20">
+          <div className="flex items-center gap-3 mb-6 px-4 py-3 rounded-md bg-amber-500/5 border border-amber-500/20">
             <Badge variant="outline" className="text-amber-600 border-amber-500/30 bg-amber-500/10 shrink-0">
               En attente
             </Badge>
@@ -57,7 +57,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
           {/* Étapes : ce qui va se passer */}
           <div className="w-full max-w-sm mb-4 space-y-2">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Ce qui va se passer</p>
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
+            <div className="flex items-start gap-3 p-3 rounded-md bg-emerald-500/5 border border-emerald-500/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-emerald-500/10">
                 <CheckCircle2 className="size-4 text-success" />
               </div>
@@ -66,7 +66,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
                 <p className="text-xs text-muted-foreground">Un admin examine ta demande actuellement</p>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-primary/5 border border-primary/10">
+            <div className="flex items-start gap-3 p-3 rounded-md bg-primary/5 border border-primary/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-primary/10">
                 <MessageCircle className="size-4 text-primary" />
               </div>
@@ -75,7 +75,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
                 <p className="text-xs text-muted-foreground">Une confirmation te sera envoyée par message</p>
               </div>
             </div>
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-sky-500/5 border border-sky-500/10">
+            <div className="flex items-start gap-3 p-3 rounded-md bg-sky-500/5 border border-sky-500/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-sky-500/10">
                 <Mail className="size-4 text-sky-500" />
               </div>

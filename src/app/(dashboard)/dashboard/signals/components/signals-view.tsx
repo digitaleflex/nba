@@ -119,7 +119,7 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
     >
     <Link href={`/dashboard/signals/${signal.id}`} className="block group">
       <Card className={cn(
-        "relative overflow-hidden border border-border/50 bg-card hover:border-primary/30 hover:shadow-sm transition-all duration-200 cursor-pointer",
+        "relative overflow-hidden border border-border/50 bg-card hover:border-primary/30 transition-all duration-200 cursor-pointer",
         justArrived && "ring-2 ring-primary/60"
       )}>
         {!signal.read && <span className="absolute inset-y-0 left-0 w-1 bg-primary" aria-hidden="true" />}

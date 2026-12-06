@@ -34,7 +34,7 @@ export function DashboardCustomizer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 bg-black/20 backdrop-blur-sm animate-fade-in pt-20">
-      <div className="w-full max-w-md bg-card border rounded-2xl shadow-xl animate-scale-in">
+      <div className="w-full max-w-md bg-card border rounded-md shadow-lg animate-scale-in">
         <div className="flex items-center justify-between p-5 border-b border-border/40">
           <h2 className="font-semibold text-foreground text-sm">Personnaliser le dashboard</h2>
           <button onClick={onClose} aria-label="Fermer" className="p-1 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer">
@@ -95,7 +95,7 @@ export function DashboardCustomizer({
                   key={value}
                   onClick={() => onUpdateLayout({ theme: value as "light" | "dark" | "auto" })}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer border",
+                    "flex items-center gap-2 px-4 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer border",
                     layout.theme === value
                       ? "bg-primary/10 text-primary border-primary/30"
                       : "bg-background text-muted-foreground border-border hover:bg-muted/50",

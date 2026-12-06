@@ -87,7 +87,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
 
   if (loading && !report) {
     return (
-      <div className="rounded-xl border bg-neutral-50 dark:bg-neutral-900/40 p-4 text-xs text-muted-foreground">
+      <div className="rounded-md border bg-neutral-50 dark:bg-neutral-900/40 p-4 text-xs text-muted-foreground">
         Chargement de la diffusion…
       </div>
     )
@@ -95,7 +95,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-400">
+      <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-400">
         {error}
       </div>
     )
@@ -203,7 +203,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
             Échecs de livraison {report.failures.length >= 50 ? "(50 premiers)" : ""}
             <InfoTooltip content="Liste des envois en erreur, avec l'email du membre et le motif renvoyé par le prestataire. Sert au support pour relancer ou corriger un abonnement." />
           </span>
-          <div className="max-h-40 overflow-y-auto rounded-xl border divide-y" role="region" aria-label="Livraison des signaux" tabIndex={0}>
+          <div className="max-h-40 overflow-y-auto rounded-md border divide-y" role="region" aria-label="Livraison des signaux" tabIndex={0}>
             {report.failures.map((f, idx) => (
               <div key={idx} className="flex items-start justify-between gap-2 p-2 text-xs">
                 <div className="min-w-0">
@@ -246,7 +246,7 @@ function Metric({
   tip?: string
 }) {
   return (
-    <div className="rounded-xl border bg-neutral-50 dark:bg-neutral-900/40 p-2 text-center">
+    <div className="rounded-md border bg-neutral-50 dark:bg-neutral-900/40 p-2 text-center">
       <p
         className={cn(
           "text-base font-bold",

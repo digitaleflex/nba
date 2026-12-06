@@ -79,7 +79,7 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {brokerDocs.map((doc) => (
-              <Card key={doc.id} className="border-border/60 bg-card shadow-sm">
+              <Card key={doc.id} className="border-border/60 bg-card">
                 <CardContent className="p-5 space-y-4">
                   <div className="flex items-start justify-between">
                     <div>
@@ -154,7 +154,7 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
           )}
         </>
       ) : brokerError ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
           <span>Impossible de charger les vérifications broker.</span>
           <Button size="sm" variant="outline" onClick={() => fetchBroker()}>Réessayer</Button>
         </div>

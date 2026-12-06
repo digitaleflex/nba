@@ -302,7 +302,7 @@ export default function NotificationsPage() {
     return (
       <div className="space-y-3" aria-busy="true" aria-label="Chargement des notifications">
         {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="flex items-start gap-3 rounded-xl border border-border p-4">
+          <div key={i} className="flex items-start gap-3 rounded-md border border-border p-4">
             <Skeleton className="size-9 rounded-full shrink-0" />
             <div className="flex-1 space-y-2">
               <Skeleton className="h-3.5 w-1/3" />

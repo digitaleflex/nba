@@ -323,7 +323,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
             role="dialog" aria-modal="true" aria-labelledby="confirm-title-mobile"
             onKeyDown={(e) => { if (e.key === "Escape") setShowConfirm(false) }}
           >
-            <div className="bg-background border rounded-2xl max-w-sm w-full shadow-2xl p-5 space-y-4">
+            <div className="bg-background border rounded-md max-w-sm w-full shadow-lg p-5 space-y-4">
               <div className="flex items-center justify-between border-b pb-2">
                 <h3 id="confirm-title-mobile" className="font-semibold text-base">Confirmation</h3>
                 <button onClick={() => setShowConfirm(false)} className="text-muted-foreground" aria-label="Fermer la confirmation"><X className="size-4" aria-hidden="true" /></button>
@@ -361,7 +361,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
             key={label}
             onClick={() => setStep(i)}
             className={cn(
-              "flex-1 flex items-center gap-2 px-3 py-2 rounded-xl border text-xs transition-colors",
+              "flex-1 flex items-center gap-2 px-3 py-2 rounded-md border text-xs transition-colors",
               i === step ? "border-primary/30 bg-primary/5 text-foreground font-semibold" : "border-border text-muted-foreground hover:bg-muted/30"
             )}
           >
@@ -385,7 +385,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
           role="dialog" aria-modal="true" aria-labelledby="confirm-title-desktop"
           onKeyDown={(e) => { if (e.key === "Escape") setShowConfirm(false) }}
         >
-          <div className="bg-background border rounded-2xl max-w-sm w-full shadow-2xl p-5 space-y-4">
+          <div className="bg-background border rounded-md max-w-sm w-full shadow-lg p-5 space-y-4">
             <div className="flex items-center justify-between border-b pb-2">
               <h3 id="confirm-title-desktop" className="font-semibold text-base">Confirmation de publication</h3>
               <button onClick={() => setShowConfirm(false)} className="text-muted-foreground" aria-label="Fermer la confirmation"><X className="size-4" aria-hidden="true" /></button>
@@ -393,7 +393,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
             <div className="space-y-3">
               <p className="text-xs text-muted-foreground">Ce signal sera envoyé aux membres des groupes sélectionnés.</p>
               {estimation && (
-                <div className="space-y-1.5 rounded-xl bg-muted/40 p-3 border text-xs">
+                <div className="space-y-1.5 rounded-md bg-muted/40 p-3 border text-xs">
                   {estimation.breakdown.map((b) => (
                     <div key={b.planId} className="flex justify-between text-muted-foreground">
                       <span className="truncate pr-2">{b.name}</span>

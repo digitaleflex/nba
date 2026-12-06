@@ -21,7 +21,7 @@ interface EmojiPickerProps {
 
 export function EmojiPicker({ onSelect, onClose }: EmojiPickerProps) {
   return (
-    <div className="absolute bottom-12 left-0 z-20 w-64 rounded-xl border border-border bg-popover p-2 shadow-lg">
+    <div className="absolute bottom-12 left-0 z-20 w-64 rounded-md border border-border bg-popover p-2 shadow-lg">
       <div className="mb-2 flex items-center justify-between">
         <span className="text-xs font-medium text-muted-foreground">Emojis</span>
         <button onClick={onClose} className="text-xs text-muted-foreground hover:text-foreground">

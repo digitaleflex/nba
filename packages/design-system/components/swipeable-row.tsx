@@ -94,7 +94,7 @@ export function SwipeableRow({
   }
 
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl", className)}>
+    <div className={cn("relative overflow-hidden rounded-md", className)}>
       {/* Action layers */}
       <div className="pointer-events-none absolute inset-0 flex">
         {leftActions && (

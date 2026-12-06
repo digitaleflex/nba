@@ -40,7 +40,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <div className="p-5 space-y-1.5">
             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">E-mails envoyés</span>
             <p className="text-2xl font-bold text-foreground">
@@ -48,7 +48,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
             </p>
           </div>
         </Card>
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <div className="p-5 space-y-1.5">
             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">E-mails en échec</span>
             <p className="text-2xl font-bold text-foreground">
@@ -56,7 +56,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
             </p>
           </div>
         </Card>
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <div className="p-5 space-y-1.5">
             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Notifications envoyées</span>
             <p className="text-2xl font-bold text-foreground">
@@ -73,7 +73,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
       ) : emails.length > 0 ? (
         <DualRender
           desktop={
-            <Card className="border-border/60 bg-card shadow-sm">
+            <Card className="border-border/60 bg-card">
               <div className="overflow-x-auto" role="region" aria-label="Liste des e-mails" tabIndex={0}>
             <table className="admin-table w-full min-w-[680px] text-xs text-left">
               <thead>
@@ -125,7 +125,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
           mobile={
             <div className="space-y-3 md:hidden">
               {emails.map((em) => (
-                <Card key={em.id} className="border-border/60 bg-card shadow-sm">
+                <Card key={em.id} className="border-border/60 bg-card">
                   <CardContent className="p-4 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">

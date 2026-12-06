@@ -9,7 +9,7 @@ export default function NotFoundPage() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-primary)_0%,_transparent_50%)] opacity-[0.03] pointer-events-none" />
       <div className="w-full max-w-sm text-center space-y-8">
-        <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-muted ring-1 ring-border">
+        <div className="inline-flex size-16 items-center justify-center rounded-md bg-muted ring-1 ring-border">
           <TrendingUp className="size-8 text-muted-foreground" />
         </div>
         <div className="space-y-2">
