@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, EmptyState } from "@nba/design-system"
+import { Card, CardContent, CardHeader, CardTitle, EmptyState, Page, PageHeader } from "@nba/design-system"
 import {
   BarChart3, Smartphone, Tablet, Monitor, Apple, ShieldCheck, Loader2,
   AlertTriangle, Users
@@ -95,14 +95,12 @@ export function DevicesTab() {
   const maxBrand = Math.max(1, ...Object.values(data.byBrand))
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold tracking-tight">Appareils & Optimisation</h2>
-        <p className="text-sm text-muted-foreground">
-          {data.total} appareil{data.total !== 1 ? "s" : ""} enregistré{data.total !== 1 ? "s" : ""} — données
-          utilisées pour optimiser l&apos;expérience mobile (iOS/Safari notamment).
-        </p>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Appareils & Optimisation"
+        description={`${data.total} appareil${data.total !== 1 ? "s" : ""} enregistré${data.total !== 1 ? "s" : ""} — données utilisées pour optimiser l'expérience mobile (iOS/Safari notamment).`}
+      />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard icon={Monitor} label="Ordinateur" value={data.counts.desktop} tone="info" />
@@ -243,7 +241,7 @@ export function DevicesTab() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </Page>
   )
 }
 
