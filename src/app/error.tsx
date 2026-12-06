@@ -13,7 +13,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-primary)_0%,_transparent_50%)] opacity-[0.03] pointer-events-none" />
       <div className="w-full max-w-sm text-center space-y-8">
-        <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-destructive/10 ring-1 ring-destructive/20">
+        <div className="inline-flex size-16 items-center justify-center rounded-md bg-destructive/10 ring-1 ring-destructive/20">
           <TrendingUp className="size-8 text-destructive" />
         </div>
         <div className="space-y-2">

@@ -57,7 +57,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
               <span className="text-xs text-muted-foreground uppercase font-semibold">
                 Recto (Document principal)
               </span>
-              <div className="border rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+              <div className="border rounded-md overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                 {data.frontFilePath.endsWith(".pdf") ? (
                   <div className="p-4 flex items-center gap-2 justify-center text-muted-foreground">
                     <FileText className="size-5" />
@@ -80,7 +80,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
               <span className="text-xs text-muted-foreground uppercase font-semibold">
                 Verso (Secondaire)
               </span>
-              <div className="border rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+              <div className="border rounded-md overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                 {data.backFilePath.endsWith(".pdf") ? (
                   <div className="p-4 flex items-center gap-2 justify-center text-muted-foreground">
                     <FileText className="size-5" />
@@ -99,7 +99,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
           )}
 
           {!data.frontFilePath && !data.backFilePath && (
-            <div className="py-6 text-center border border-dashed rounded-xl text-muted-foreground">
+            <div className="py-6 text-center border border-dashed rounded-md text-muted-foreground">
               Aucun fichier associé à ce dossier.
             </div>
           )}

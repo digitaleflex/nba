@@ -17,7 +17,7 @@ export default function JournalLoading() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+      <div className="rounded-md border border-border bg-card p-6 space-y-4">
         <div className="flex items-center gap-4">
           <Skeleton variant="shimmer" className="size-12 rounded-full" />
           <div className="space-y-2 flex-1">
@@ -39,12 +39,12 @@ export default function JournalLoading() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+        <div className="rounded-md border border-border bg-card p-5 space-y-3">
           <Skeleton variant="shimmer" className="h-5 w-28" />
           <Skeleton variant="shimmer" className="h-8 w-20" />
           <Skeleton variant="shimmer" className="h-3 w-40" />
         </div>
-        <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+        <div className="rounded-md border border-border bg-card p-5 space-y-3">
           <Skeleton variant="shimmer" className="h-5 w-28" />
           <Skeleton variant="shimmer" className="h-8 w-20" />
           <Skeleton variant="shimmer" className="h-3 w-40" />

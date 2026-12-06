@@ -135,7 +135,7 @@ export default function FraudDashboard() {
       <DuplicatesPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-xl border p-6 space-y-4">
+        <div className="rounded-md border p-6 space-y-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Suspendre un compte</h2>
           <div className="flex gap-2">
             <input className="flex-1 px-3 py-2 text-sm rounded-lg border bg-background" placeholder="Email de l'utilisateur" value={suspendEmail} onChange={e => setSuspendEmail(e.target.value)} />
@@ -143,7 +143,7 @@ export default function FraudDashboard() {
           </div>
         </div>
 
-        <div className="rounded-xl border p-6 space-y-4">
+        <div className="rounded-md border p-6 space-y-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Executer un playbook</h2>
           <div className="flex gap-2">
             <div className="flex-1 flex gap-2">
@@ -162,7 +162,7 @@ export default function FraudDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 rounded-xl border p-6 space-y-4">
+        <div className="lg:col-span-2 rounded-md border p-6 space-y-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Evenements recents (HAUT/CRITIQUE)</h2>
           <div className="overflow-x-auto" role="region" aria-label="Événements récents" tabIndex={0}>
             <table className="w-full text-xs text-left">
@@ -185,7 +185,7 @@ export default function FraudDashboard() {
           </div>
         </div>
 
-        <div className="rounded-xl border p-6 space-y-4">
+        <div className="rounded-md border p-6 space-y-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">IPs bloquees</h2>
           {ips.length === 0 ? <p className="text-sm text-muted-foreground">Aucune IP bloquee</p> : (
             <div className="space-y-2">
@@ -217,7 +217,7 @@ export default function FraudDashboard() {
 
 function StatCard({ icon: Icon, label, value, color }: { icon: ComponentType<{ className?: string }>; label: string; value: number; color: string }) {
   return (
-    <div className="rounded-xl border p-4 flex items-center gap-3">
+    <div className="rounded-md border p-4 flex items-center gap-3">
       <div className={`p-2 rounded-lg bg-accent/30 ${color}`}><Icon className="size-5" /></div>
       <div>
         <p className="text-xs text-muted-foreground">{label}</p>

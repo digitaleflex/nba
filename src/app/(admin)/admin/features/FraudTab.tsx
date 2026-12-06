@@ -255,7 +255,7 @@ export function FraudTab() {
                 events.slice(0, 20).map((e) => {
                   const acknowledged = !!(e.details as any)?.acknowledgedAt
                   return (
-                    <Card key={e.id} className={cn("border-border/60 bg-card shadow-sm", acknowledged && "opacity-60")}>
+                    <Card key={e.id} className={cn("border-border/60 bg-card", acknowledged && "opacity-60")}>
                       <CardContent className="p-4 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-sm font-semibold break-words">{e.type}</p>

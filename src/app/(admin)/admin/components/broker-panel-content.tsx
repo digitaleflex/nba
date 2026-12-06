@@ -55,11 +55,11 @@ export function BrokerPanelContent({ data, onAction }: BrokerPanelContentProps) 
       <div className="space-y-3">
         <h5 className="font-bold text-foreground">Vidéo justificative</h5>
         {data.videoUrl || data.videoFilePath ? (
-          <div className="border rounded-xl overflow-hidden bg-black aspect-video flex items-center justify-center">
+          <div className="border rounded-md overflow-hidden bg-black aspect-video flex items-center justify-center">
             <video src={data.videoUrl || data.videoFilePath} controls className="w-full h-full object-contain" />
           </div>
         ) : (
-          <div className="py-6 text-center border border-dashed rounded-xl text-muted-foreground">
+          <div className="py-6 text-center border border-dashed rounded-md text-muted-foreground">
             Aucune vidéo de preuve disponible.
           </div>
         )}

@@ -135,7 +135,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
                       onClick={() => setPlusOpen(false)}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors min-h-[44px]",
+                        "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors min-h-[44px]",
                         isActive
                           ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -152,7 +152,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
                     setPlusOpen(false)
                     openPalette()
                   }}
-                  className="flex w-full items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors min-h-[44px] text-muted-foreground hover:text-foreground hover:bg-muted"
+                  className="flex w-full items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors min-h-[44px] text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
                   <Search className="size-5 shrink-0" />
                   <span>Recherche</span>
@@ -168,7 +168,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
                       onConfirm: logout,
                     })
                   }}
-                  className="flex w-full items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors min-h-[44px] text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                  className="flex w-full items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors min-h-[44px] text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                 >
                   <LogOut className="size-5 shrink-0" />
                   <span>Quitter</span>

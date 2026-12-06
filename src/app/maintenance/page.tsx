@@ -164,7 +164,7 @@ export default function MaintenancePage() {
 
           {/* Status */}
           <div
-            className={`animate-slide-up stagger-5 mt-6 rounded-2xl border p-4 pb-3.5 text-left transition-colors ${done ? "border-emerald-500/20 bg-emerald-500/5" : "border-white/10 bg-white/[0.04]"}`}
+            className={`animate-slide-up stagger-5 mt-6 rounded-md border p-4 pb-3.5 text-left transition-colors ${done ? "border-emerald-500/20 bg-emerald-500/5" : "border-white/10 bg-white/[0.04]"}`}
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-200">
@@ -207,7 +207,7 @@ export default function MaintenancePage() {
           <div className="animate-slide-up stagger-6 mt-5 flex gap-2.5 max-[480px]:flex-col">
             <button
               onClick={handleManualRetry}
-              className="relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#2563EB_0%,#4F46E5_50%,#7C3AED_100%)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(37,99,235,0.35),0_1px_0_rgba(255,255,255,0.15)_inset] transition-all hover:-translate-y-px hover:brightness-[1.06] active:translate-y-0 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[480px]:w-full"
+              className="relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-md bg-[linear-gradient(135deg,#2563EB_0%,#4F46E5_50%,#7C3AED_100%)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(37,99,235,0.35),0_1px_0_rgba(255,255,255,0.15)_inset] transition-all hover:-translate-y-px hover:brightness-[1.06] active:translate-y-0 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[480px]:w-full"
             >
               <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),transparent)]" />
               <RefreshCw className="size-4" />
@@ -215,7 +215,7 @@ export default function MaintenancePage() {
             </button>
             <a
               href={`mailto:${SUPPORT_EMAIL}?subject=Maintenance%20en%20cours`}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur transition-all hover:-translate-y-px hover:border-white/15 hover:bg-white/10 active:translate-y-0 active:scale-[0.99] max-[480px]:w-full"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-5 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur transition-all hover:-translate-y-px hover:border-white/15 hover:bg-white/10 active:translate-y-0 active:scale-[0.99] max-[480px]:w-full"
             >
               <Mail className="size-4" />
               Support
@@ -244,7 +244,7 @@ export default function MaintenancePage() {
         </div>
 
         {/* Subtle reassurance */}
-        <div className="animate-slide-up stagger-8 mt-4 flex items-start gap-2.5 rounded-xl border border-indigo-500/10 bg-indigo-500/5 p-3 text-left backdrop-blur">
+        <div className="animate-slide-up stagger-8 mt-4 flex items-start gap-2.5 rounded-md border border-indigo-500/10 bg-indigo-500/5 p-3 text-left backdrop-blur">
           <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-indigo-500/15 bg-indigo-500/10 text-indigo-300">
             <Sparkles className="size-3.5" />
           </span>

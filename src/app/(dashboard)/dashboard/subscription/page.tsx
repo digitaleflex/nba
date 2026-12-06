@@ -134,7 +134,7 @@ export default function SubscriptionPage() {
           BANNIÈRE D'URGENCE — expiration ou inactivité
       ══════════════════════════════════════════════════════════════ */}
       {isCurrentExpired && (
-        <div className="rounded-xl border-2 border-destructive/30 bg-destructive/5 p-5 space-y-3">
+        <div className="rounded-md border-2 border-destructive/30 bg-destructive/5 p-5 space-y-3">
           <div className="flex items-start gap-3">
             <Clock className="size-5 text-destructive mt-0.5 shrink-0" />
             <div className="space-y-1">
@@ -167,7 +167,7 @@ export default function SubscriptionPage() {
 
       {/* Bannière "pas encore d'abonnement" */}
       {!hasAny && (
-        <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-5 space-y-3">
+        <div className="rounded-md border-2 border-primary/20 bg-primary/5 p-5 space-y-3">
           <div className="flex items-start gap-3">
             <Zap className="size-5 text-primary mt-0.5 shrink-0" />
             <div className="space-y-1">
@@ -182,7 +182,7 @@ export default function SubscriptionPage() {
 
       {/* Bannière "en attente" */}
       {pending.length > 0 && activeList.length === 0 && expiredList.length === 0 && (
-        <div className="rounded-xl border-2 border-amber-500/20 bg-amber-500/5 p-5 space-y-2">
+        <div className="rounded-md border-2 border-amber-500/20 bg-amber-500/5 p-5 space-y-2">
           <div className="flex items-start gap-3">
             <Clock className="size-5 text-amber-600 mt-0.5 shrink-0" />
             <div>
@@ -208,7 +208,7 @@ export default function SubscriptionPage() {
           </div>
 
           <Card className={cn(
-            "border-2 shadow-md",
+            "border-2",
             isCurrentExpired ? "border-destructive/30" : "border-success/20"
           )}>
             <CardContent className="p-6 space-y-5">

@@ -241,7 +241,7 @@ export default function AdminRedpillsPage() {
                     key={f.key}
                     type="button"
                     onClick={() => setForm((prev) => ({ ...prev, format: f.key }))}
-                    className={`rounded-xl border p-2.5 text-left transition-all ${
+                    className={`rounded-md border p-2.5 text-left transition-all ${
                       form.format === f.key
                         ? "border-primary bg-primary/10 ring-1 ring-primary/40"
                         : "border-border hover:border-primary/40"
@@ -306,7 +306,7 @@ export default function AdminRedpillsPage() {
                       key={t}
                       type="button"
                       onClick={() => setAudioTab(t)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${audioTab === t ? "bg-background shadow-xs text-foreground" : "text-muted-foreground"}`}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${audioTab === t ? "bg-background text-foreground" : "text-muted-foreground"}`}
                     >
                       {t === "record" ? "🎙️ Enregistrer" : "📁 Uploader"}
                     </button>
@@ -391,7 +391,7 @@ export default function AdminRedpillsPage() {
                       key={t}
                       type="button"
                       onClick={() => setVideoTab(t)}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${videoTab === t ? "bg-background shadow-xs text-foreground" : "text-muted-foreground"}`}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${videoTab === t ? "bg-background text-foreground" : "text-muted-foreground"}`}
                     >
                       {t === "record" ? "🎬 Filmer" : "📁 Uploader"}
                     </button>

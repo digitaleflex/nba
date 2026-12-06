@@ -45,7 +45,7 @@ function BottomSheetContent({
       <DialogPrimitive.Popup
         data-slot="bottom-sheet-content"
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-2xl border-t border-border bg-card text-card-foreground shadow-2xl",
+          "fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-md border-t border-border bg-card text-card-foreground shadow-lg",
           "duration-300 ease-out data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom",
           className
         )}

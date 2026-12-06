@@ -326,8 +326,8 @@ export default function AdminMessagesPage() {
     const el = document.getElementById(`msg-${messageId}`)
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" })
-      el.classList.add("ring-2", "ring-primary", "rounded-xl")
-      setTimeout(() => el.classList.remove("ring-2", "ring-primary", "rounded-xl"), 1500)
+      el.classList.add("ring-2", "ring-primary", "rounded-md")
+      setTimeout(() => el.classList.remove("ring-2", "ring-primary", "rounded-md"), 1500)
     }
   }, [])
 
@@ -714,7 +714,7 @@ export default function AdminMessagesPage() {
                   onChange={(e) => setNewText(e.target.value)}
                   rows={3}
                   placeholder="Votre message..."
-                  className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
+                  className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
                 />
                 <div className="flex justify-end gap-2">
                   <Button variant="outline" onClick={() => setPickerOpen(false)}>
@@ -745,7 +745,7 @@ export default function AdminMessagesPage() {
               <p className="text-sm text-muted-foreground text-center py-6">Aucun signalement en attente.</p>
             )}
             {reports.map((r) => (
-              <div key={r.id} className="rounded-xl border border-border p-3 space-y-2">
+              <div key={r.id} className="rounded-md border border-border p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium">{r.messageSenderName}</span>
                   <span className="text-muted-foreground">

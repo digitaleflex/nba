@@ -102,7 +102,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
         Retour au flux
       </Link>
 
-      <Card className="relative overflow-hidden border border-primary/20 shadow-md bg-card">
+      <Card className="relative overflow-hidden border border-primary/20 bg-card">
         <div className="absolute inset-y-0 left-0 w-1 bg-primary sm:w-1.5" />
         <CardContent className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* Header */}
@@ -169,7 +169,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Graphiques joints</h3>
               <div className="grid gap-4">
                 {(signal.imageUrls as string[]).map((url, idx) => (
-                  <div key={idx} className="relative overflow-hidden rounded-xl border bg-muted/10 h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] w-full">
+                  <div key={idx} className="relative overflow-hidden rounded-md border bg-muted/10 h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] w-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={`/api/files/${url}`}
@@ -184,7 +184,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
           ) : signal.imageUrl ? (
             <div className="space-y-4 pt-2">
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Graphique joint</h3>
-              <div className="relative overflow-hidden rounded-xl border bg-muted/10 h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] w-full">
+              <div className="relative overflow-hidden rounded-md border bg-muted/10 h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`/api/files/${signal.imageUrl}`}

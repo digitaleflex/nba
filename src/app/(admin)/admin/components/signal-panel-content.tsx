@@ -53,7 +53,7 @@ export function SignalPanelContent({ data, onZoomImage }: SignalPanelContentProp
 
       <div className="space-y-2">
         <span className="text-xs text-muted-foreground uppercase">Contenu du message</span>
-        <div className="p-4 rounded-xl bg-neutral-100/50 dark:bg-neutral-900/50 border whitespace-pre-wrap leading-relaxed text-xs">
+        <div className="p-4 rounded-md bg-neutral-100/50 dark:bg-neutral-900/50 border whitespace-pre-wrap leading-relaxed text-xs">
           {data.content}
         </div>
       </div>
@@ -68,7 +68,7 @@ export function SignalPanelContent({ data, onZoomImage }: SignalPanelContentProp
             imageList.length === 1 ? "grid-cols-1" : "grid-cols-2"
           )}>
             {imageList.map((url, idx) => (
-              <div key={idx} className="border rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+              <div key={idx} className="border rounded-md overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                 <img 
                   src={`/api/files/${url}`} 
                   alt={`Signal graphique ${idx + 1}`} 

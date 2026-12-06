@@ -95,7 +95,7 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
       </div>
 
       {securityError && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
           <span>Impossible de charger le centre de sécurité.</span>
           <Button size="sm" variant="outline" onClick={() => refresh()}>Réessayer</Button>
         </div>
@@ -108,7 +108,7 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Connexions récentes */}
-      <Card className="border-border/60 bg-card shadow-sm">
+      <Card className="border-border/60 bg-card">
         <CardContent className="p-5">
           <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground pb-3.5 border-b border-border/40">
             Sessions récentes
@@ -137,7 +137,7 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
           </Card>
 
           {/* Tentatives de force brute */}
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-5">
               <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground pb-3.5 border-b border-border/40">
                 Tentatives de connexion échouées
@@ -166,7 +166,7 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
       {/* Sessions récentes */}
       <DualRender
         desktop={
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-5">
               <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground pb-3.5 border-b border-border/40">
             Sessions récentes
@@ -230,7 +230,7 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
               <EmptyState icon={EyeOff} title="Aucune session enregistrée" description="L'historique des sessions récentes est vide." />
             ) : (
               sessions.map((s) => (
-                <Card key={s.id} className="border-border/60 bg-card shadow-sm">
+                <Card key={s.id} className="border-border/60 bg-card">
                   <CardContent className="p-4 space-y-2">
                     <div className="min-w-0">
                       <p className="font-semibold truncate">{s.user?.name || "—"}</p>

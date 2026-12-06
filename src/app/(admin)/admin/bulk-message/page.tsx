@@ -209,7 +209,7 @@ export default function BulkMessagePage() {
                 value={content}
                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setContent(e.target.value)}
                 rows={14}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 resize-y font-mono"
+                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 resize-y font-mono"
                 placeholder="Votre message..."
               />
 
@@ -228,7 +228,7 @@ export default function BulkMessagePage() {
                 <div className="space-y-3 pt-2 border-t border-border/50">
                   <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Aperçus</p>
                   {EXAMPLE_NAMES.map((name) => (
-                    <div key={name} className="rounded-xl bg-muted/40 border border-border/60 p-4 text-sm whitespace-pre-line">
+                    <div key={name} className="rounded-md bg-muted/40 border border-border/60 p-4 text-sm whitespace-pre-line">
                       {previewText(name)}
                     </div>
                   ))}

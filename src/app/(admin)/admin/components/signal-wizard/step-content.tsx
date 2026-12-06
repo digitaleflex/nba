@@ -72,7 +72,7 @@ export function StepContent({
     <div className="space-y-4">
       <div className="space-y-1">
         <label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Message du signal</label>
-        <div className="border rounded-xl bg-background overflow-hidden">
+        <div className="border rounded-md bg-background overflow-hidden">
           <div className="flex items-center gap-1.5 p-2 bg-muted/40 border-b">
             <Button type="button" variant="ghost" size="icon" className="p-0 rounded-lg hover:bg-muted text-muted-foreground" onClick={() => insertFormat("**", "**")} title="Gras" aria-label="Gras"><Bold className="size-4" /></Button>
             <Button type="button" variant="ghost" size="icon" className="p-0 rounded-lg hover:bg-muted text-muted-foreground" onClick={() => insertFormat("*", "*")} title="Italique" aria-label="Italique"><Italic className="size-4" /></Button>
@@ -99,7 +99,7 @@ export function StepContent({
         <input type="file" ref={fileInputRef} className="hidden" accept="image/*" multiple onChange={(e) => onFileInput(e.target.files)} />
         <div className="flex flex-wrap gap-2.5 items-center">
           {imageUrls.map((url, idx) => (
-            <div key={idx} className="relative group size-16 rounded-xl overflow-hidden border bg-muted shrink-0">
+            <div key={idx} className="relative group size-16 rounded-md overflow-hidden border bg-muted shrink-0">
               <img src={`/api/files/${url}`} alt="" className="h-full w-full object-cover" />
               <button
                 type="button"
@@ -117,7 +117,7 @@ export function StepContent({
               onDragLeave={() => setIsDragging(false)}
               onDrop={handleDrop}
               className={cn(
-                "size-16 rounded-xl border border-dashed flex flex-col items-center justify-center hover:border-primary hover:bg-primary/5 transition-all text-muted-foreground hover:text-primary cursor-pointer shrink-0",
+                "size-16 rounded-md border border-dashed flex flex-col items-center justify-center hover:border-primary hover:bg-primary/5 transition-all text-muted-foreground hover:text-primary cursor-pointer shrink-0",
                 isDragging && "border-primary bg-primary/5"
               )}
             >

@@ -70,7 +70,7 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
             <div
               key={suggestion.id}
               className={cn(
-                "rounded-xl border p-4 space-y-3 transition-all duration-300",
+                "rounded-md border p-4 space-y-3 transition-all duration-300",
                 styles.bg,
                 styles.border,
                 "animate-slide-up",

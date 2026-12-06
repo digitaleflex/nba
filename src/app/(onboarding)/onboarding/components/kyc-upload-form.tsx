@@ -31,14 +31,14 @@ function DocumentPreview({ file }: { file: File }) {
 
   if (isImage && previewUrl) {
     return (
-      <div className="relative w-full max-w-[120px] aspect-[4/3] rounded-lg overflow-hidden border border-border mx-auto shadow-sm animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-[120px] aspect-[4/3] rounded-lg overflow-hidden border border-border mx-auto animate-in zoom-in-95 duration-200">
         <img src={previewUrl} alt={file.name} className="w-full h-full object-cover" />
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col items-center gap-1 p-2 bg-muted/40 rounded-lg max-w-[160px] mx-auto border border-border/50 shadow-sm animate-in zoom-in-95 duration-200">
+    <div className="flex flex-col items-center gap-1 p-2 bg-muted/40 rounded-lg max-w-[160px] mx-auto border border-border/50 animate-in zoom-in-95 duration-200">
       <FileText className="size-6 text-muted-foreground" />
       <span className="text-xs font-medium text-foreground truncate max-w-[120px]">{file.name}</span>
       <span className="text-xs text-muted-foreground">{(file.size / 1024 / 1024).toFixed(1)} Mo</span>
@@ -115,7 +115,7 @@ export function KycUploadForm({
   return (
     <div className={animated ? "space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500" : "space-y-6"}>
       <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10 animate-float">
+        <div className="flex size-10 items-center justify-center rounded-md bg-primary/10 animate-float">
           <FileText className="size-5 text-primary" />
         </div>
         <div>

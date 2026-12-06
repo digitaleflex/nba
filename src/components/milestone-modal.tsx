@@ -50,7 +50,7 @@ export function MilestoneModal() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
             transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 200, damping: 15 }}
-            className="relative rounded-2xl border border-border bg-card p-8 text-center shadow-2xl max-w-xs w-full mx-4"
+            className="relative rounded-md border border-border bg-card p-8 text-center shadow-lg max-w-xs w-full mx-4"
           >
             <button
               onClick={() => setMilestone(null)}

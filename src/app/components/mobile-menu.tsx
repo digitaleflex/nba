@@ -51,7 +51,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
         variant="ghost"
         size="icon"
         onClick={() => setOpen(true)}
-        className="md:hidden size-10 rounded-xl"
+        className="md:hidden size-10 rounded-md"
         aria-label="Menu"
       >
         <Menu className="size-5" />
@@ -104,7 +104,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
                           onClick={() => setOpen(false)}
                           aria-current={isActive ? "page" : undefined}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                            "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
                             isActive
                               ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -129,7 +129,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
                     onClick={() => setOpen(false)}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                      "flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
                       isActive
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -146,7 +146,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors border border-dashed border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 mt-3 min-h-[44px]"
+                className="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors border border-dashed border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 mt-3 min-h-[44px]"
               >
                 <Shield className="size-5 shrink-0" />
                 <span>Accéder à l&apos;Admin</span>
@@ -157,7 +157,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
               <Link
                 href="/dashboard"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-xl transition-colors border border-dashed border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 mt-3 min-h-[44px]"
+                className="flex items-center gap-3 px-3 py-3 text-sm font-medium rounded-md transition-colors border border-dashed border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 mt-3 min-h-[44px]"
               >
                 <LayoutDashboard className="size-5 shrink-0" />
                 <span>Retour au Dashboard</span>
@@ -168,7 +168,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
               <ReportBugDialog
                 variant="ghost"
                 label="Signaler un bug"
-                className="w-full justify-start px-3 py-3 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted min-h-[44px]"
+                className="w-full justify-start px-3 py-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted min-h-[44px]"
                 onOpenChange={(open) => { if (open) setOpen(false) }}
               />
             </div>
@@ -188,7 +188,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
             <Button
               variant="ghost"
               onClick={logout}
-              className="w-full justify-start gap-3 px-3 py-3 text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl min-h-[44px]"
+              className="w-full justify-start gap-3 px-3 py-3 text-sm font-medium text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md min-h-[44px]"
             >
               <LogOut className="size-4" />
               <span>Déconnexion</span>

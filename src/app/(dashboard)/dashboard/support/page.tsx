@@ -80,7 +80,7 @@ export default function SupportPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   rows={6}
-                  className="w-full p-3 text-sm rounded-xl border bg-background border-border text-foreground outline-none focus:border-primary/50 resize-y min-h-32"
+                  className="w-full p-3 text-sm rounded-md border bg-background border-border text-foreground outline-none focus:border-primary/50 resize-y min-h-32"
                 />
               </div>
 

@@ -140,7 +140,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
       )}
 
       {/* Évolution du MRR */}
-      <Card className="border-border/60 bg-card shadow-sm">
+      <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/40">
             <SectionTitle>MRR ajouté & cumulé — 6 derniers mois</SectionTitle>
@@ -161,7 +161,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
       </Card>
 
       {/* Détail par plan */}
-      <Card className="border-border/60 bg-card shadow-sm">
+      <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <SectionTitle>Revenus par plan</SectionTitle>
           {data.breakdown.length > 0 ? (
@@ -207,12 +207,12 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
       {data.breakdown.length > 0 && (() => {
         const top = data.breakdown.reduce((a, b) => a.monthlyRevenue > b.monthlyRevenue ? a : b)
         return (
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-6">
               <SectionTitle>Plan le plus rentable</SectionTitle>
               <div className="pt-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-500/10">
+                  <div className="flex size-12 items-center justify-center rounded-md bg-emerald-500/10">
                     <ArrowUpRight className="size-5 text-success" />
                   </div>
                   <div>

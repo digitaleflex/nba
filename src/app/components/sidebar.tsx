@@ -95,7 +95,7 @@ export function Sidebar({ space, user }: SidebarProps) {
     >
       <button
         onClick={toggleCollapse}
-        className="absolute -right-3 top-7 z-50 flex size-6 items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground shadow-sm cursor-pointer hover:scale-110 active:scale-95 transition duration-200"
+        className="absolute -right-3 top-7 z-50 flex size-6 items-center justify-center rounded-full border bg-background text-muted-foreground hover:text-foreground cursor-pointer hover:scale-110 active:scale-95 transition duration-200"
         title={isCollapsed ? "Déplier la barre" : "Plier la barre"}
         aria-label={isCollapsed ? "Déplier la barre latérale" : "Plier la barre latérale"}
         aria-expanded={!isCollapsed}
@@ -134,10 +134,10 @@ export function Sidebar({ space, user }: SidebarProps) {
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center px-3 py-2 text-sm font-medium rounded-xl transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      "flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       isCollapsed ? "justify-center" : "gap-3.5",
                       isActive
-                        ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                        ? "bg-primary text-primary-foreground font-semibold"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     )}
                     title={isCollapsed ? link.label : undefined}
@@ -195,7 +195,7 @@ export function Sidebar({ space, user }: SidebarProps) {
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "flex items-center px-3 py-2 text-sm font-medium rounded-xl transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      "flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       isCollapsed ? "justify-center" : "gap-3.5",
                       isActive
                         ? "bg-warning/10 text-warning font-semibold"
@@ -222,7 +222,7 @@ export function Sidebar({ space, user }: SidebarProps) {
             <Link
               href="/admin"
               className={cn(
-                "flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition duration-200 group mt-4 border border-dashed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "flex items-center px-3 py-2.5 text-sm font-medium rounded-md transition duration-200 group mt-4 border border-dashed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 "border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5",
                 isCollapsed ? "justify-center" : "gap-3.5"
               )}
@@ -237,7 +237,7 @@ export function Sidebar({ space, user }: SidebarProps) {
             <Link
               href="/dashboard"
               className={cn(
-                "flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition duration-200 group mt-4 border border-dashed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "flex items-center px-3 py-2.5 text-sm font-medium rounded-md transition duration-200 group mt-4 border border-dashed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 "border-border text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5",
                 isCollapsed ? "justify-center" : "gap-3.5"
               )}
@@ -253,7 +253,7 @@ export function Sidebar({ space, user }: SidebarProps) {
       <div className="border-t border-border pt-4 shrink-0">
         <div
           className={cn(
-            "flex items-center justify-between rounded-2xl transition p-2",
+            "flex items-center justify-between rounded-md transition p-2",
             !isCollapsed && "bg-muted/50 border border-border",
             isCollapsed ? "flex-col gap-4" : "gap-3"
           )}
@@ -288,7 +288,7 @@ export function Sidebar({ space, user }: SidebarProps) {
             size="icon"
             onClick={logout}
             className={cn(
-              "rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 shrink-0 transition-colors duration-200",
+              "rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 shrink-0 transition-colors duration-200",
               isCollapsed ? "size-9" : "size-8"
             )}
             title="Déconnexion"

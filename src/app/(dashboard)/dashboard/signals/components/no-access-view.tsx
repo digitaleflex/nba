@@ -7,7 +7,7 @@ import Link from "next/link"
 export function NoAccessView() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 py-8">
-      <Card className="w-full max-w-lg bg-background/50 border border-border/80 backdrop-blur-xl shadow-2xl relative overflow-hidden rounded-2xl">
+      <Card className="w-full max-w-lg bg-background/50 border border-border/80 backdrop-blur-xl shadow-lg relative overflow-hidden rounded-md">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
 

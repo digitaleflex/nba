@@ -143,7 +143,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       </div>
 
       {/* CROISSANCE — graphique héro */}
-      <Card className="border-border/60 bg-card shadow-sm">
+      <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/40">
             <SectionTitle>Inscriptions — {data.growth.days} derniers jours</SectionTitle>
@@ -186,7 +186,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
 
       {/* MEMBRES (donut) + KYC (radial) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
             <SectionTitle>Répartition des membres par statut</SectionTitle>
             <div className="pt-2 relative h-[240px]">
@@ -224,7 +224,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
             <SectionTitle>Vérification KYC</SectionTitle>
             <div className="relative h-[160px] pt-2">
@@ -266,7 +266,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       </div>
 
       {/* ABONNEMENTS PAR PLAN */}
-      <Card className="border-border/60 bg-card shadow-sm">
+      <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <SectionTitle>Abonnements actifs par plan</SectionTitle>
           {data.plansBreakdown.length > 0 ? (
@@ -302,7 +302,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
 
       {/* MESSAGERIE + INFRA */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
             <SectionTitle>Messagerie</SectionTitle>
             <div className="pt-4 grid grid-cols-3 gap-3 text-center">
@@ -322,7 +322,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
             <SectionTitle>Infrastructure & sessions</SectionTitle>
             <div className="pt-4 grid grid-cols-2 gap-3 text-center">

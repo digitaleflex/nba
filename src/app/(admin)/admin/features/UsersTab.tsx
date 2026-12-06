@@ -83,7 +83,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
 
       <DualRender
         desktop={
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <div className="overflow-x-auto" role="region" aria-label="Liste des utilisateurs" tabIndex={0}>
           <table className="admin-table w-full min-w-[720px] text-xs text-left">
             <thead>
@@ -165,7 +165,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
               <EmptyState icon={Search} title="Aucun membre trouvé" description="Essayez de modifier votre recherche." />
             ) : (
               members.map((member) => (
-                <Card key={member.id} className="border-border/60 bg-card shadow-sm">
+                <Card key={member.id} className="border-border/60 bg-card">
                   <CardContent className="p-4 space-y-3">
                     <div className="flex items-center gap-3">
                       <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary shrink-0">

@@ -109,7 +109,7 @@ export default async function DashboardPage() {
             <Link key={action.label} href={action.href}>
               <Card className="border-border hover:border-primary/40 hover:bg-muted/40 transition-colors h-full">
                 <CardContent className="p-4 flex items-start gap-3">
-                  <div className="size-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                  <div className="size-9 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                     <action.icon className="size-4 text-primary" />
                   </div>
                   <div className="min-w-0">

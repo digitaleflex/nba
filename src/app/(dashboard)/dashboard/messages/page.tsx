@@ -322,8 +322,8 @@ export default function MessagesPage() {
     const el = document.getElementById(`msg-${messageId}`)
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" })
-      el.classList.add("ring-2", "ring-primary", "rounded-xl")
-      setTimeout(() => el.classList.remove("ring-2", "ring-primary", "rounded-xl"), 1500)
+      el.classList.add("ring-2", "ring-primary", "rounded-md")
+      setTimeout(() => el.classList.remove("ring-2", "ring-primary", "rounded-md"), 1500)
     }
   }, [])
 
@@ -714,7 +714,7 @@ export default function MessagesPage() {
                   onChange={(e) => setNewText(e.target.value)}
                   rows={3}
                   placeholder="Ton message..."
-                  className="w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
+                  className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
                 />
                 <div className="flex justify-end gap-2">
                   <Button variant="outline" onClick={() => setPickerOpen(false)}>

@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
         <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-primary)_0%,_transparent_50%)] opacity-[0.03] pointer-events-none" />
         <div className="w-full max-w-sm space-y-8">
           <div className="text-center space-y-3">
-            <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-success/10 ring-1 ring-success/20">
+            <div className="inline-flex size-14 items-center justify-center rounded-md bg-success/10 ring-1 ring-success/20">
               <CheckCircle className="size-7 text-success" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight">Email envoyé</h1>

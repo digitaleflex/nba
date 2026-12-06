@@ -92,7 +92,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         disabled={isTaking}
         onClick={toggleTaken}
         className={cn(
-          "h-9 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer font-semibold transition-colors",
+          "h-9 text-xs rounded-md flex items-center gap-1.5 cursor-pointer font-semibold transition-colors",
           taken ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "border-emerald-600/30 text-success hover:bg-emerald-50"
         )}
       >
@@ -109,7 +109,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         disabled={isLiking}
         onClick={toggleFavorite}
         className={cn(
-          "h-9 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors",
+          "h-9 text-xs rounded-md flex items-center gap-1.5 cursor-pointer transition-colors",
           favorited ? "text-amber-500 hover:text-amber-600 bg-amber-500/5" : "text-muted-foreground hover:text-foreground"
         )}
       >
@@ -127,7 +127,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         disabled={isArchiving}
         onClick={toggleArchive}
         className={cn(
-          "h-9 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors",
+          "h-9 text-xs rounded-md flex items-center gap-1.5 cursor-pointer transition-colors",
           archived ? "text-primary hover:text-primary/90 bg-primary/5 font-semibold" : "text-muted-foreground hover:text-foreground"
         )}
       >
@@ -143,7 +143,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         variant="ghost"
         size="sm"
         onClick={handleCopyContent}
-        className="h-9 text-xs rounded-xl text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
+        className="h-9 text-xs rounded-md text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
       >
         {contentCopied ? <Check className="size-4 text-success" /> : <Copy className="size-4" />}
         <span>{contentCopied ? "Copié !" : "Copier"}</span>
@@ -153,7 +153,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         variant="ghost"
         size="sm"
         onClick={handleShare}
-        className="h-9 text-xs rounded-xl text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
+        className="h-9 text-xs rounded-md text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
       >
         {copied ? <Check className="size-4 text-success" /> : <Share2 className="size-4" />}
         <span>{copied ? "Lien copié !" : "Partager"}</span>
@@ -163,7 +163,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         variant="ghost"
         size="sm"
         onClick={handlePrint}
-        className="h-9 text-xs rounded-xl text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
+        className="h-9 text-xs rounded-md text-muted-foreground hover:text-foreground flex items-center gap-1.5 cursor-pointer"
       >
         <Printer className="size-4" />
         <span>Imprimer</span>

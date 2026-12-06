@@ -205,7 +205,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
 
       {/* ═══ ÉDITEUR (collapsible) ═══ */}
       {editorOpen && (
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-5">
             <SignalEditor onSignalCreated={() => { invalidate(); fetchSignals() }} />
           </CardContent>
@@ -244,7 +244,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
                 const meta = STATUS_META[sig.status] ?? STATUS_META.DRAFT
                 const imageCount = sig.imageUrls?.length ?? 0
                 return (
-                  <Card key={sig.id} className="border-border/60 bg-card shadow-sm hover:border-border/80 transition-colors">
+                  <Card key={sig.id} className="border-border/60 bg-card hover:border-border/80 transition-colors">
                     <CardContent className="p-4 space-y-3">
                       {/* Row 1: badge + date + creator */}
                       <div className="flex items-center justify-between gap-2">

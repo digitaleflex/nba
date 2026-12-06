@@ -88,7 +88,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
         </div>
       </div>
 
-      <Card id="notif-compose" className="border-border/60 bg-card shadow-sm max-w-lg scroll-mt-6">
+      <Card id="notif-compose" className="border-border/60 bg-card max-w-lg scroll-mt-6">
         <CardContent className="p-6 space-y-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Rédiger une notification système</h3>
           <div className="space-y-3">
@@ -156,7 +156,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
         ) : notifHistory.length > 0 ? (
           <div className="space-y-2 max-h-[400px] overflow-y-auto" role="region" aria-label="Historique des notifications" tabIndex={0}>
             {notifHistory.map((notif) => (
-              <Card key={notif.id} className="border-border/60 bg-card shadow-sm">
+              <Card key={notif.id} className="border-border/60 bg-card">
                 <CardContent className="p-3">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-foreground">{notif.title}</span>

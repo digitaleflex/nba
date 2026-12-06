@@ -127,7 +127,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
           </div>
         </div>
 
-        <Card className="border-border/60 bg-card shadow-sm">
+        <Card className="border-border/60 bg-card">
           <CardContent className="p-6 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Configuration SMTP</h3>
             {loadingSettings ? (
@@ -168,7 +168,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
         ) : (
           <div className="space-y-2">
             {plans.map((plan) => (
-              <Card key={plan.id} className={cn("border-border/60 bg-card shadow-sm", !plan.isActive && "opacity-50")}>
+              <Card key={plan.id} className={cn("border-border/60 bg-card", !plan.isActive && "opacity-50")}>
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="min-w-0 flex-1 cursor-pointer" onClick={() => setEditingPlan({ ...plan })}>
                     <div className="flex items-center gap-2">
@@ -191,7 +191,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
 
       {/* ── Formulaire édition plan ── */}
       {editingPlan && (
-        <Card className="border-primary/30 bg-card shadow-sm">
+        <Card className="border-primary/30 bg-card">
           <CardContent className="p-6 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {editingPlan.id.startsWith("new-") ? "Nouveau plan" : "Modifier le plan"}

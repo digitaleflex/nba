@@ -123,7 +123,7 @@ export function AdminContextPanel({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          "h-full bg-card text-card-foreground border-l border-neutral-200/60 dark:border-neutral-800/60 shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-200",
+          "h-full bg-card text-card-foreground border-l border-neutral-200/60 dark:border-neutral-800/60 shadow-lg flex flex-col justify-between animate-in slide-in-from-right duration-200",
           isFullscreen ? "w-full max-w-full" : "w-full max-w-md"
         )}
       >
@@ -189,14 +189,14 @@ export function AdminContextPanel({
               href={zoomedImage}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-9 px-3 rounded-xl bg-neutral-900/80 border border-neutral-800 text-white flex items-center gap-1.5 text-xs font-bold hover:bg-neutral-850 transition-colors cursor-pointer"
+              className="h-9 px-3 rounded-md bg-neutral-900/80 border border-neutral-800 text-white flex items-center gap-1.5 text-xs font-bold hover:bg-neutral-850 transition-colors cursor-pointer"
             >
               <ExternalLink className="size-4" />
               Ouvrir dans un onglet
             </a>
             <button
               onClick={() => setZoomedImage(null)}
-              className="size-9 rounded-xl bg-neutral-900/80 border border-neutral-800 text-white flex items-center justify-center hover:bg-neutral-850 transition-colors cursor-pointer"
+              className="size-9 rounded-md bg-neutral-900/80 border border-neutral-800 text-white flex items-center justify-center hover:bg-neutral-850 transition-colors cursor-pointer"
             >
               <X className="size-5" />
             </button>
@@ -205,7 +205,7 @@ export function AdminContextPanel({
             <img
               src={zoomedImage}
               alt="Document KYC Zoom"
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-neutral-800 animate-in zoom-in-95 duration-200"
+              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-lg border border-neutral-800 animate-in zoom-in-95 duration-200"
             />
           </div>
         </div>

@@ -12,7 +12,7 @@ export default function DashboardLoading() {
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="rounded-xl border border-border bg-card p-4 space-y-3">
+          <div key={i} className="rounded-md border border-border bg-card p-4 space-y-3">
             <Skeleton variant="shimmer" className="h-4 w-20" />
             <Skeleton variant="shimmer" className="h-8 w-24" />
           </div>
@@ -20,8 +20,8 @@ export default function DashboardLoading() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="rounded-xl border border-border bg-card p-4 flex items-start gap-3">
-            <Skeleton variant="shimmer" className="size-9 rounded-xl shrink-0" />
+          <div key={i} className="rounded-md border border-border bg-card p-4 flex items-start gap-3">
+            <Skeleton variant="shimmer" className="size-9 rounded-md shrink-0" />
             <div className="space-y-1.5 flex-1">
               <Skeleton variant="shimmer" className="h-4 w-24" />
               <Skeleton variant="shimmer" className="h-3 w-32" />
@@ -30,12 +30,12 @@ export default function DashboardLoading() {
         ))}
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+        <div className="rounded-md border border-border bg-card p-4 space-y-3">
           <Skeleton variant="shimmer" className="h-5 w-36" />
           <Skeleton variant="shimmer" className="h-4 w-40" />
           <Skeleton variant="shimmer" className="h-9 w-24 rounded-lg" />
         </div>
-        <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+        <div className="rounded-md border border-border bg-card p-4 space-y-3">
           <Skeleton variant="shimmer" className="h-5 w-36" />
           <Skeleton variant="shimmer" className="h-4 w-full" />
           <Skeleton variant="shimmer" className="h-9 w-32 rounded-lg" />

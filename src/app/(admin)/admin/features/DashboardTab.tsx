@@ -154,7 +154,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
           )}
 
           {/* Courbe d'inscriptions 7 jours */}
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-6">
               <SectionTitle>Inscriptions — 7 derniers jours</SectionTitle>
               <div className="pt-4 h-[200px]">
@@ -185,7 +185,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
           </Card>
 
           {/* Signaux publiés par jour */}
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-6">
               <SectionTitle>Signaux publiés — 7 derniers jours</SectionTitle>
               <div className="pt-4 h-[180px]">
@@ -203,7 +203,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
           </Card>
 
           {/* Activités récentes */}
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-5">
               <SectionTitle>Activités récentes</SectionTitle>
               <div className="pt-3 space-y-3.5 max-h-56 overflow-y-auto" role="region" aria-label="Activités récentes" tabIndex={0}>
@@ -226,7 +226,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
           </Card>
 
           {/* Santé du Système — compact */}
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-5">
               <SectionTitle>Santé du système</SectionTitle>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 text-xs">
@@ -242,7 +242,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
 
         {/* Sidebar */}
         <aside className="lg:col-span-1 space-y-5">
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-4">
               <AdminRecents
                 onNavigate={(tab, search) => {
@@ -252,7 +252,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
               />
             </CardContent>
           </Card>
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <CardContent className="p-4">
               <SmartSuggestions
                 events={[

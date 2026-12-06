@@ -54,7 +54,7 @@ export function SignalTableClient({ rows }: { rows: SignalRow[] }) {
         })
 
         return (
-          <div key={r.id} className="rounded-xl border border-border overflow-hidden">
+          <div key={r.id} className="rounded-md border border-border overflow-hidden">
             {/* Main row - clickable header */}
             <button
               type="button"

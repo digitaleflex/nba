@@ -22,7 +22,7 @@ export function StepSchedule({ scheduled, setScheduled, scheduledAt, setSchedule
           type="button"
           onClick={() => setScheduled(false)}
           className={cn(
-            "flex flex-col items-center gap-2 p-4 rounded-xl border transition-all",
+            "flex flex-col items-center gap-2 p-4 rounded-md border transition-all",
             !scheduled
               ? "border-primary/30 bg-primary/5 text-foreground"
               : "border-border text-muted-foreground hover:bg-muted/30"
@@ -36,7 +36,7 @@ export function StepSchedule({ scheduled, setScheduled, scheduledAt, setSchedule
           type="button"
           onClick={() => setScheduled(true)}
           className={cn(
-            "flex flex-col items-center gap-2 p-4 rounded-xl border transition-all",
+            "flex flex-col items-center gap-2 p-4 rounded-md border transition-all",
             scheduled
               ? "border-primary/30 bg-primary/5 text-foreground"
               : "border-border text-muted-foreground hover:bg-muted/30"
@@ -58,7 +58,7 @@ export function StepSchedule({ scheduled, setScheduled, scheduledAt, setSchedule
               value={scheduledAt}
               min={nowIso}
               onChange={(e) => setScheduledAt(e.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs outline-none focus:border-primary/50"
+              className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs outline-none focus:border-primary/50"
             />
             {scheduledAt && new Date(scheduledAt).getTime() <= Date.now() && (
               <p className="text-xs text-amber-600">Choisissez une date future pour la planification.</p>

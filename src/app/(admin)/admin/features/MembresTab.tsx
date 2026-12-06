@@ -477,7 +477,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
       {/* Table (desktop) / Cards (mobile) */}
       <DualRender
         desktop={
-          <Card className="border-border/60 bg-card shadow-sm">
+          <Card className="border-border/60 bg-card">
             <div className="overflow-x-auto md:overflow-x-visible" role="region" aria-label="Tableau des membres" tabIndex={0}>
               <table className="admin-table w-full min-w-[780px] text-xs text-left">
                 <thead className="sticky top-0 z-10 bg-card shadow-[0_1px_0_0_hsl(var(--border))]">
@@ -518,7 +518,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                       </tr>
                     ))
                   ) : membres.length === 0 && loadError ? (
-                    <tr><td colSpan={10} className="py-12 text-center"><div className="flex items-center justify-center gap-3 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div></td></tr>
+                    <tr><td colSpan={10} className="py-12 text-center"><div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div></td></tr>
                   ) : membres.length === 0 ? (
                     <tr><td colSpan={10} className="py-12 text-center"><EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essayez de modifier vos filtres de recherche. Appuyez sur M pour réinitialiser." shortcut="M" action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} /></td></tr>
                   ) : (
@@ -740,7 +740,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                 </div>
               ))
             ) : membres.length === 0 && loadError ? (
-              <div className="flex items-center justify-center gap-3 rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div>
+              <div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div>
             ) : membres.length === 0 ? (
               <EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essayez de modifier vos filtres de recherche." action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} />
             ) : (
@@ -813,7 +813,7 @@ function MemberCard({
   const pushCount = m._count?.pushSubscriptions ?? 0
 
   return (
-    <div className="rounded-xl border border-border/60 bg-card shadow-sm p-4 space-y-3">
+    <div className="rounded-md border border-border/60 bg-card p-4 space-y-3">
       {confirmNode}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">

@@ -344,7 +344,7 @@ export default async function SignalTrackerPage({
                   <div
                     key={i}
                     className={cn(
-                      "rounded-xl border px-4 py-3 text-xs font-medium flex items-center gap-2",
+                      "rounded-md border px-4 py-3 text-xs font-medium flex items-center gap-2",
                       a.type === "error"
                         ? "border-destructive/30 bg-destructive/5 text-destructive"
                         : "border-amber-500/30 bg-amber-500/5 text-amber-600",
@@ -381,7 +381,7 @@ export default async function SignalTrackerPage({
 
             {/* Delivery funnel */}
             {totals.sent > 0 && (
-              <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+              <div className="rounded-md border border-border bg-card p-4 space-y-3">
                 <h3 className="text-sm font-semibold">Entonnoir de livraison</h3>
                 <div className="space-y-2">
                   <FunnelBar label="Emails envoyés" value={totals.sent} pct={100} color="bg-primary" />
@@ -394,7 +394,7 @@ export default async function SignalTrackerPage({
 
             {/* Per-plan summary */}
             {planStats.size > 0 && (
-              <div className="rounded-xl border border-border bg-card overflow-hidden">
+              <div className="rounded-md border border-border bg-card overflow-hidden">
                 <div className="px-4 py-3 border-b border-border bg-muted/20">
                   <h3 className="text-sm font-semibold">Délivrabilité par plan</h3>
                 </div>
@@ -536,7 +536,7 @@ function Kpi({ label, value, tone, suffix }: { label: string; value: number; ton
   const color =
     tone === "success" ? "text-success" : tone === "info" ? "text-info" : tone === "danger" ? "text-destructive" : "text-foreground"
   return (
-    <div className="rounded-xl border border-border bg-card p-3">
+    <div className="rounded-md border border-border bg-card p-3">
       <div className={`text-2xl font-bold tabular-nums ${color}`}>{value}{suffix ?? ""}</div>
       <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
     </div>
@@ -560,7 +560,7 @@ function FunnelBar({ label, value, pct, color }: { label: string; value: number;
 function WorkerKpi({ label, value }: { label: string; value: string }) {
   const ok = value === "actif"
   return (
-    <div className="rounded-xl border border-border bg-card px-3 py-2.5 flex items-center justify-between gap-2">
+    <div className="rounded-md border border-border bg-card px-3 py-2.5 flex items-center justify-between gap-2">
       <span className="text-xs text-muted-foreground">{label}</span>
       <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", ok ? "text-success" : "text-destructive")}>
         <span className={cn("h-2 w-2 rounded-full", ok ? "bg-success" : "bg-destructive")} />

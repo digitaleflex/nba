@@ -441,7 +441,7 @@ export default function ProfilePage() {
             aria-expanded={showPasswordSection}
           >
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-warning/10">
+              <div className="flex size-10 items-center justify-center rounded-md bg-warning/10">
                 <Lock className="size-5 text-warning" />
               </div>
               <div>
@@ -510,7 +510,7 @@ export default function ProfilePage() {
             aria-expanded={showEmailSection}
           >
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+              <div className="flex size-10 items-center justify-center rounded-md bg-primary/10">
                 <Mail className="size-5 text-primary" />
               </div>
               <div>
@@ -566,7 +566,7 @@ export default function ProfilePage() {
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-destructive/10">
+              <div className="flex size-10 items-center justify-center rounded-md bg-destructive/10">
                 <Trash2 className="size-5 text-destructive" />
               </div>
               <div>
