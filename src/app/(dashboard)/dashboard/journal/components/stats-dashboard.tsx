@@ -87,7 +87,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
         <TriangleAlert className="size-6 text-destructive" />
         <p className="text-sm text-muted-foreground">{error}</p>
         <Button variant="outline" size="sm" onClick={() => { setLoading(true); setError(null); setAttempt((a) => a + 1) }}>
-          <RefreshCw className="size-3.5" />
+          <RefreshCw className="size-4" />
           Réessayer
         </Button>
       </div>

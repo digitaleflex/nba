@@ -101,7 +101,7 @@ export function DashboardCustomizer({
                       : "bg-background text-muted-foreground border-border hover:bg-muted/50",
                   )}
                 >
-                  <Icon className="size-3.5" />
+                  <Icon className="size-4" />
                   {label}
                 </button>
               ))}

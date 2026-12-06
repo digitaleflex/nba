@@ -169,13 +169,13 @@ export default function MaintenancePage() {
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-200">
                 {done ? (
-                  <span className="flex size-3.5 items-center justify-center rounded-full bg-emerald-500 text-white">
+                  <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500 text-white">
                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12l5 5l10 -10" />
                     </svg>
                   </span>
                 ) : (
-                  <span className="size-3.5 animate-spin rounded-full border-2 border-white/15 border-t-blue-400" aria-hidden />
+                  <span className="size-4 animate-spin rounded-full border-2 border-white/15 border-t-blue-400" aria-hidden />
                 )}
                 {label}
               </div>
@@ -246,7 +246,7 @@ export default function MaintenancePage() {
         {/* Subtle reassurance */}
         <div className="animate-slide-up stagger-8 mt-4 flex items-start gap-2.5 rounded-xl border border-indigo-500/10 bg-indigo-500/5 p-3 text-left backdrop-blur">
           <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-indigo-500/15 bg-indigo-500/10 text-indigo-300">
-            <Sparkles className="size-3.5" />
+            <Sparkles className="size-4" />
           </span>
           <p className="text-xs leading-5 text-slate-300">
             Vos données sont en sécurité. La mise à jour est automatique —<br className="hidden sm:inline" />

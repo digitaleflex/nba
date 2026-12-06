@@ -115,7 +115,7 @@ export function CronsTab() {
           onClick={() => { setLoading(true); fetchCrons() }}
           className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
         >
-          <RefreshCw className="size-3.5" /> Actualiser
+          <RefreshCw className="size-4" /> Actualiser
         </button>
       </div>
 

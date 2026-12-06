@@ -273,7 +273,7 @@ export default function SubscriptionPage() {
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {features.map((f, i) => (
                       <li key={i} className="flex items-center gap-1.5 text-sm text-foreground">
-                        <Check className="size-3.5 text-success shrink-0" />
+                        <Check className="size-4 text-success shrink-0" />
                         {f}
                       </li>
                     ))}
@@ -368,7 +368,7 @@ export default function SubscriptionPage() {
             )}
             <Link href="/dashboard/messages">
               <Button variant="outline" size="sm" className="gap-1.5 cursor-pointer">
-                <MessageCircle className="size-3.5" />
+                <MessageCircle className="size-4" />
                 Contacter un administrateur
               </Button>
             </Link>

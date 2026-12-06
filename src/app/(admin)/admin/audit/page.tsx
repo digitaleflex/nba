@@ -526,7 +526,7 @@ export default function AuditCenterPage() {
               title="Rafraîchir"
               aria-label="Rafraîchir"
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw className="size-4" />
             </button>
             <button
               onClick={async () => {
@@ -560,7 +560,7 @@ export default function AuditCenterPage() {
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border/50 hover:bg-muted/50 transition-colors"
             >
-              <Download className="size-3.5" />
+              <Download className="size-4" />
               CSV
             </button>
             <button
@@ -576,7 +576,7 @@ export default function AuditCenterPage() {
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border/50 hover:bg-muted/50 transition-colors"
             >
-              <FileText className="size-3.5" />
+              <FileText className="size-4" />
               PDF
             </button>
           </div>
@@ -599,7 +599,7 @@ export default function AuditCenterPage() {
             <button onClick={() => setShowPurgeModal(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200/50 text-rose-600 hover:bg-rose-50/50 dark:border-rose-900/30 dark:text-rose-400 dark:hover:bg-rose-950/20 transition-colors"
             >
-              <Trash2 className="size-3.5" />
+              <Trash2 className="size-4" />
               <span className="hidden sm:inline">Purger</span>
             </button>
           </div>
@@ -647,7 +647,7 @@ export default function AuditCenterPage() {
             onClick={() => updateParams({ q: null, action: null, resourceType: null, resourceId: null, severity: null, startDate: null, endDate: null, page: null })}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-border/50 hover:bg-muted/50 text-muted-foreground transition-colors"
           >
-            <Filter className="size-3.5" />
+            <Filter className="size-4" />
             Réinitialiser
           </button>
         </div>
@@ -904,7 +904,7 @@ export default function AuditCenterPage() {
               disabled={page <= 1}
               className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-border/50 hover:bg-muted/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
-              <ChevronLeft className="size-3.5" /> Précédent
+              <ChevronLeft className="size-4" /> Précédent
             </button>
             {page > 3 && <span className="text-xs text-muted-foreground">...</span>}
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -931,7 +931,7 @@ export default function AuditCenterPage() {
               disabled={page >= totalPages}
               className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-border/50 hover:bg-muted/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
-              Suivant <ChevronRight className="size-3.5" />
+              Suivant <ChevronRight className="size-4" />
             </button>
           </div>
         </div>

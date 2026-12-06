@@ -49,7 +49,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           title="Modifier mon profil"
         >
           <div className="size-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-            <User className="size-3.5 text-primary" />
+            <User className="size-4 text-primary" />
           </div>
           <span className="text-sm font-medium text-foreground/80 group-hover:text-foreground transition-colors">{user.name}</span>
         </Link>
@@ -73,7 +73,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </Link>
         <Link id="profile-nav" href="/dashboard/profile" title="Modifier mon profil">
           <div className="size-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
-            <User className="size-3.5 text-primary" />
+            <User className="size-4 text-primary" />
           </div>
         </Link>
       </div>

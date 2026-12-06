@@ -95,7 +95,7 @@ export function DuplicatesPanel() {
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Comptes en double / suspect</h2>
         </div>
         <button onClick={() => refresh()} className="p-1.5 rounded-md hover:bg-accent cursor-pointer" title="Actualiser" aria-label="Actualiser la liste des doublons">
-          <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
         </button>
       </div>
 
@@ -183,7 +183,7 @@ export function DuplicatesPanel() {
                             title={`Garder ${a.email} et révoquer les autres comptes du groupe`}
                             aria-label={`Garder ${a.email} et révoquer les autres comptes du groupe`}
                           >
-                            <ShieldX className="size-3.5" aria-hidden="true" />
+                            <ShieldX className="size-4" aria-hidden="true" />
                           </button>
                         </div>
                       </div>

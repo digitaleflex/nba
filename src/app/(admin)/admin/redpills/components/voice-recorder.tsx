@@ -122,7 +122,7 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
           <p role="alert" className="text-xs text-destructive">{error}</p>
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={start} disabled={starting}>
-              {starting ? <Loader2 className="size-3.5 animate-spin mr-1" /> : <Mic className="size-3.5 mr-1" />}
+              {starting ? <Loader2 className="size-4 animate-spin mr-1" /> : <Mic className="size-4 mr-1" />}
               Réessayer
             </Button>
             <Button size="sm" variant="ghost" onClick={() => { stopAll(); onCancel() }}>
@@ -139,7 +139,7 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
           <span className="text-sm font-mono font-bold tabular-nums">{formatTime(seconds)}</span>
           <span className="text-xs text-muted-foreground flex-1">Enregistrement en cours… parle maintenant</span>
           <Button size="sm" onClick={stop} disabled={!recording}>
-            <Square className="size-3.5 mr-1" />
+            <Square className="size-4 mr-1" />
             Stopper
           </Button>
         </div>

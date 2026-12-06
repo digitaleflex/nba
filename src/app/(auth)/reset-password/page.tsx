@@ -158,7 +158,7 @@ export default function ResetPasswordPage({
                       href="/forgot-password"
                       className="text-sm font-medium text-primary hover:text-primary/80 transition-colors inline-flex items-center gap-1"
                     >
-                      <ArrowLeft className="size-3.5" />
+                      <ArrowLeft className="size-4" />
                       Demander un nouveau lien
                     </Link>
                   )}
@@ -176,7 +176,7 @@ export default function ResetPasswordPage({
             href="/login"
             className="font-medium text-primary hover:text-primary/80 transition-colors"
           >
-            <ArrowLeft className="size-3.5 inline mr-1" />
+            <ArrowLeft className="size-4 inline mr-1" />
             Retour à la connexion
           </Link>
         </p>

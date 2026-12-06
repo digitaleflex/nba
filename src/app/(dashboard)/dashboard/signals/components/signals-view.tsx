@@ -126,7 +126,7 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
         <CardContent className="p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <div className="flex items-center gap-2 font-mono tabular-nums">
-              <Clock className="size-3.5 shrink-0" />
+              <Clock className="size-4 shrink-0" />
               <span>{formatRelativeDate(signal.publishedAt || signal.createdAt)}</span>
               <span aria-hidden="true">·</span>
               <span>{formatTime(signal.publishedAt || signal.createdAt)}</span>
@@ -140,8 +140,8 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
                   Tradé ✓
                 </span>
               )}
-              {signal.favorited && <Star className="size-3.5 fill-amber-400 text-amber-400" />}
-              {signal.archived && <Archive className="size-3.5 text-primary" />}
+              {signal.favorited && <Star className="size-4 fill-amber-400 text-amber-400" />}
+              {signal.archived && <Archive className="size-4 text-primary" />}
             </div>
           </div>
 
@@ -212,7 +212,7 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
           {!signal.read && (
             <div className="flex items-center gap-1.5 text-xs font-medium text-primary animate-[fadeIn_0.5s_ease-in] group-hover:gap-2 transition-all">
               Voir le détail
-              <ArrowRight className="size-3.5" />
+              <ArrowRight className="size-4" />
             </div>
           )}
         </CardContent>

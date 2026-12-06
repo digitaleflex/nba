@@ -111,7 +111,7 @@ export default function CoachingPage() {
           onClick={() => setJournal(null)}
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
-          <ArrowLeft className="size-3.5" /> Tous les membres
+          <ArrowLeft className="size-4" /> Tous les membres
         </button>
 
         <div>
@@ -261,7 +261,7 @@ function TradeRow({ trade: t, expanded, onToggle }: { trade: AdminTrade; expande
     <>
       <tr onClick={onToggle} className="hover:bg-accent/30 cursor-pointer transition-colors">
         <td className="px-2 py-2 w-6 text-muted-foreground">
-          {expanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+          {expanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
         </td>
         <td className="px-2 py-2 text-muted-foreground">{new Date(t.tradedAt).toLocaleDateString("fr-FR")}</td>
         <td className="px-2 py-2 font-medium">{t.pair}</td>

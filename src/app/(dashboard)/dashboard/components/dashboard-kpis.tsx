@@ -59,7 +59,7 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
                   —
                   <Tooltip>
                     <TooltipTrigger>
-                      <HelpCircle className="size-3.5 text-muted-foreground" />
+                      <HelpCircle className="size-4 text-muted-foreground" />
                     </TooltipTrigger>
                     <TooltipContent>
                       Données momentanément inaccessibles — réessai automatique dans quelques secondes

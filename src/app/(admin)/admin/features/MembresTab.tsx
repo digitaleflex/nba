@@ -330,7 +330,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
             className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title="Exporter en Excel"
           >
-            <Download className="size-3.5" />
+            <Download className="size-4" />
             <span className="hidden sm:inline">Exporter</span>
           </button>
         )}
@@ -385,7 +385,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                 disabled={cleanupLoading || cleanupPreview.usersAffected === 0}
                 onClick={runCleanup}
               >
-                {cleanupLoading ? <Loader2 className="size-3.5 animate-spin" /> : "Révoquer les accès"}
+                {cleanupLoading ? <Loader2 className="size-4 animate-spin" /> : "Révoquer les accès"}
               </Button>
             </div>
           </CardContent>
@@ -395,7 +395,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
       {/* Search + Filters row */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[200px] max-w-xs">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <input
             value={searchQuery}
             onChange={(e) => { setSearchQuery(e.target.value); setPage(1) }}
@@ -404,7 +404,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           />
           {searchQuery && (
             <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Effacer la recherche" title="Effacer">
-              <X className="size-3.5" aria-hidden="true" />
+              <X className="size-4" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -415,7 +415,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           title="Vider le cache et recharger immédiatement"
           className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/60 bg-background text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors cursor-pointer disabled:opacity-50"
         >
-          {purgingCache ? <Loader2 className="size-3.5 animate-spin" /> : <RefreshCw className="size-3.5" />}
+          {purgingCache ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
           Vider le cache
         </button>
         <button
@@ -424,7 +424,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           title="Révoquer les accès des membres inactifs ou supprimés"
           className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-border/60 bg-background text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors cursor-pointer disabled:opacity-50"
         >
-          {cleanupLoading ? <Loader2 className="size-3.5 animate-spin" /> : <Eraser className="size-3.5" />}
+          {cleanupLoading ? <Loader2 className="size-4 animate-spin" /> : <Eraser className="size-4" />}
           Nettoyer accès fantômes
         </button>
         <Button
@@ -487,7 +487,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                         type="checkbox"
                         checked={membres.length > 0 && membres.every((m: any) => selectedIds.has(m.id))}
                         onChange={toggleSelectAll}
-                        className="size-3.5 rounded border-border accent-primary cursor-pointer"
+                        className="size-4 rounded border-border accent-primary cursor-pointer"
                         aria-label="Sélectionner tous les membres"
                       />
                     </th>
@@ -506,7 +506,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                   {loading ? (
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i} className="animate-pulse">
-                        <td className="px-2 py-3"><div className="size-3.5 rounded bg-muted/50" /></td>
+                        <td className="px-2 py-3"><div className="size-4 rounded bg-muted/50" /></td>
                         <td className="px-4 py-3"><div className="flex items-center gap-2"><div className="size-7 rounded-full bg-muted/50" /><div className="space-y-1"><div className="h-3 w-24 bg-muted/50 rounded" /><div className="h-2.5 w-16 bg-muted/30 rounded" /></div></div></td>
                         <td className="px-4 py-3 hidden md:table-cell"><div className="h-3 w-20 bg-muted/50 rounded" /></td>
                         <td className="px-4 py-3 hidden md:table-cell"><div className="h-3 w-32 bg-muted/50 rounded" /></td>
@@ -529,7 +529,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                             type="checkbox"
                             checked={selectedIds.has(m.id)}
                             onChange={() => toggleSelect(m.id)}
-                            className="size-3.5 rounded border-border accent-primary cursor-pointer"
+                            className="size-4 rounded border-border accent-primary cursor-pointer"
                             aria-label={`Sélectionner ${m.name || m.email}`}
                           />
                         </td>
@@ -549,11 +549,11 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                         <td className="px-4 py-3 hidden lg:table-cell">
                           {(m._count?.pushSubscriptions ?? 0) > 0 ? (
                             <StatusBadge tone="success" title={`${m._count.pushSubscriptions} appareil(s)`}>
-                              <Bell className="size-2.5" /> ON
+                              <Bell className="size-3" /> ON
                             </StatusBadge>
                           ) : (
                             <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-muted/50 text-muted-foreground">
-                              <BellOff className="size-2.5" /> OFF
+                              <BellOff className="size-3" /> OFF
                             </span>
                           )}
                         </td>
@@ -645,7 +645,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                                 title="Réinitialiser le statut d'email du membre (peux être nécessaire après le rebond de l'email)"
                                 aria-label="Réinitialiser le statut d'email pour réparation"
                               >
-                                <Mail className="size-3.5" />
+                                <Mail className="size-4" />
                               </button>
                             ) : null}
 
@@ -664,9 +664,9 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                               aria-label={`Bannir ${m.email} et blacklisted`}
                             >
                               {updating === m.email ? (
-                                <Loader2 className="size-3.5 animate-spin" />
+                                <Loader2 className="size-4 animate-spin" />
                               ) : (
-                                <Ban className="size-3.5" />
+                                <Ban className="size-4" />
                               )}
                             </button>
 
@@ -681,7 +681,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                                 title="Plus d'actions disponibles sur ce membre"
                                 aria-label="Plus d'actions pour le membre"
                               >
-                                <MoreHorizontal className="size-3.5" />
+                                <MoreHorizontal className="size-4" />
                               </button>
                               <div className="hidden absolute right-0 top-9 z-30 w-48 bg-card border border-border rounded-lg shadow-lg py-1">
                                 <button
@@ -869,7 +869,7 @@ function MemberCard({
               className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-amber-500 hover:text-amber-600 hover:bg-amber-500/10 transition-all cursor-pointer"
               aria-label="Réinitialiser le statut d'email"
             >
-              <Mail className="size-3.5" />
+              <Mail className="size-4" />
             </button>
           ) : null}
           <button
@@ -877,7 +877,7 @@ function MemberCard({
             className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
             aria-label={m.isActive ? "Désactiver" : "Activer"}
           >
-            {m.isActive ? <ToggleRight className="size-3.5" /> : <ToggleLeft className="size-3.5" />}
+            {m.isActive ? <ToggleRight className="size-4" /> : <ToggleLeft className="size-4" />}
           </button>
           <div className="relative">
             <button
@@ -885,7 +885,7 @@ function MemberCard({
               className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
               aria-label="Plus d'actions"
             >
-              <MoreHorizontal className="size-3.5" />
+              <MoreHorizontal className="size-4" />
             </button>
             {menuOpen && (
               <>

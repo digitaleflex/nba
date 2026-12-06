@@ -141,7 +141,7 @@ export default function AdminQueuesPage() {
                         )}
                       >
                         <span className="flex items-center gap-1.5">
-                          <AlertTriangle className="size-3.5" /> Échecs
+                          <AlertTriangle className="size-4" /> Échecs
                         </span>
                         <span className="font-semibold">{q.failed ?? 0}</span>
                       </div>

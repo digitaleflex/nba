@@ -151,7 +151,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
               "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
               trendPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
             )}>
-              {trendPositive ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />}
+              {trendPositive ? <TrendingUp className="size-4" /> : <TrendingDown className="size-4" />}
               {trendPositive ? "+" : ""}{data.growth.changePct}% vs période précédente
             </span>
           </div>

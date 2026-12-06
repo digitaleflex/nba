@@ -216,6 +216,21 @@ Strict 4px grid. **Values outside this grid are prohibited.**
 
 ---
 
+## Échelle d'icônes (REG-10, #411)
+
+4 tailles Lucide, pas d'intermédiaires (`size-2.5/3.5/4.5/5.5` interdits) :
+
+| Taille | Usage |
+|---|---|
+| `size-3` (12 px) | Marqueurs dans une puce, micro-texte |
+| `size-4` (16 px) | Boutons et texte courant |
+| `size-5` (20 px) | Navigation |
+| `size-6` (24 px) | États vides et en-têtes |
+
+Avatars et pastilles (hors icônes) ne comptent pas dans l'échelle.
+
+---
+
 ## Animation
 
 ### Duration

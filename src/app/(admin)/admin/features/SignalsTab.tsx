@@ -198,7 +198,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
           className="gap-1.5 cursor-pointer"
           onClick={() => setEditorOpen(!editorOpen)}
         >
-          {editorOpen ? <Pencil className="size-3.5" /> : <Plus className="size-3.5" />}
+          {editorOpen ? <Pencil className="size-4" /> : <Plus className="size-4" />}
           {editorOpen ? "Masquer l'éditeur" : "Nouveau signal"}
         </Button>
       </div>
@@ -225,7 +225,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
 
         {/* Search */}
         <div className="relative max-w-xs">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
           <Input
             placeholder="Rechercher un signal..."
             value={searchQuery}
@@ -347,7 +347,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
               onClick={executeConfirm}
               className={cn("gap-1.5", confirmAction?.type === "delete" && "bg-destructive text-destructive-foreground hover:bg-destructive/90")}
             >
-              {confirmLoading && <Loader2 className="size-3.5 animate-spin" />}
+              {confirmLoading && <Loader2 className="size-4 animate-spin" />}
               {confirmAction?.confirmLabel}
             </Button>
           </DialogFooter>

@@ -502,7 +502,7 @@ export default function MessagesPage() {
                     type="checkbox"
                     checked={unreadOnly}
                     onChange={(e) => setUnreadOnly(e.target.checked)}
-                    className="size-3.5 accent-primary"
+                    className="size-4 accent-primary"
                   />
                   Non lus uniquement
                 </label>

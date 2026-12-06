@@ -211,7 +211,7 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
                     disabled={saving}
                     onClick={() => handleStatusChange(s)}
                   >
-                    <Icon className="size-3.5 mr-1.5" />{cfg.label}
+                    <Icon className="size-4 mr-1.5" />{cfg.label}
                   </Button>
                 )
               })}

@@ -42,7 +42,7 @@ export function StepSecurity({ password, onChangePassword, confirmPassword, onCh
         tooltip={
           <Tooltip>
             <TooltipTrigger>
-              <HelpCircle className="size-3.5 text-muted-foreground hover:text-foreground cursor-help" />
+              <HelpCircle className="size-4 text-muted-foreground hover:text-foreground cursor-help" />
             </TooltipTrigger>
             <TooltipContent>
               Utilisez au moins {MIN_PASSWORD_LENGTH} caractères avec majuscule, minuscule, chiffre et caractère spécial pour sécuriser votre compte.
@@ -92,9 +92,9 @@ export function StepSecurity({ password, onChangePassword, confirmPassword, onCh
                   key={rule.label}
                   className="flex items-center gap-2 text-sm transition-all duration-300"
                 >
-                  <span className="size-3.5 shrink-0 flex items-center justify-center">
+                  <span className="size-4 shrink-0 flex items-center justify-center">
                     {valid ? (
-                      <Check className="size-3.5 text-success transition-all duration-300 scale-100" />
+                      <Check className="size-4 text-success transition-all duration-300 scale-100" />
                     ) : (
                       <AlertCircle className="size-3 text-muted-foreground transition-all duration-300" />
                     )}

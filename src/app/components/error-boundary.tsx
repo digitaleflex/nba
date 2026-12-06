@@ -54,7 +54,7 @@ export class ErrorBoundary extends Component<Props, State> {
               }}
               className="gap-1.5"
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw className="size-4" />
               Rafraîchir
             </Button>
             <a

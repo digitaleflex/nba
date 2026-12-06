@@ -231,7 +231,7 @@ export default function AdminSupportPage() {
                           <p className="font-semibold text-sm text-foreground truncate">
                             {d.subject as string || ticket.title}
                           </p>
-                          {hasResponse && <CheckCircle2 className="size-3.5 text-success shrink-0" />}
+                          {hasResponse && <CheckCircle2 className="size-4 text-success shrink-0" />}
                         </div>
                          <p className="text-xs text-muted-foreground truncate flex items-center gap-1.5">
                           <span className="font-medium">{ticket.user?.name || "Inconnu"}</span>

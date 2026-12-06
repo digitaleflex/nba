@@ -100,7 +100,7 @@ export function Sidebar({ space, user }: SidebarProps) {
         aria-label={isCollapsed ? "Déplier la barre latérale" : "Plier la barre latérale"}
         aria-expanded={!isCollapsed}
       >
-        {isCollapsed ? <ChevronRight className="size-3.5" /> : <ChevronLeft className="size-3.5" />}
+        {isCollapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
       </button>
 
       <div className="flex flex-col min-h-0 flex-1 space-y-7 overflow-y-auto" role="region" aria-label="Panneau de navigation" tabIndex={0}>

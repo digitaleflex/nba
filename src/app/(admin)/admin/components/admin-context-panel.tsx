@@ -140,7 +140,7 @@ export function AdminContextPanel({
                 onClick={onClose}
                 className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer mb-0.5"
               >
-                <ChevronLeft className="size-3.5" />
+                <ChevronLeft className="size-4" />
                 {breadcrumb}
               </button>
             )}
@@ -154,7 +154,7 @@ export function AdminContextPanel({
             className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer shrink-0"
             aria-label="Fermer le panneau"
           >
-            <X className="size-4.5" />
+            <X className="size-4" />
           </button>
         </div>
 

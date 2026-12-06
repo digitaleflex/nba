@@ -152,7 +152,7 @@ export default function CacheStatusPage() {
       {error && (
         <Card className="border-rose-500/30 bg-rose-500/5">
           <CardContent className="p-3 text-xs text-rose-700 flex items-center gap-2">
-            <AlertTriangle className="size-3.5" /> {error}
+            <AlertTriangle className="size-4" /> {error}
           </CardContent>
         </Card>
       )}
@@ -207,17 +207,17 @@ export default function CacheStatusPage() {
         <Card className="border-border bg-card/30">
           <CardContent className="p-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pb-3 border-b border-border flex items-center gap-2">
-              <Cpu className="size-3.5" /> Métriques Redis
+              <Cpu className="size-4" /> Métriques Redis
             </h2>
             <div className="pt-3 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-              <Metric label="Uptime" value={`${Math.floor((redis.uptime || 0) / 3600)}h ${Math.floor(((redis.uptime || 0) % 3600) / 60)}min`} icon={<Clock className="size-3.5" />} />
-              <Metric label="Mémoire utilisée" value={redis.usedMemory || "?"} icon={<HardDrive className="size-3.5" />} />
-              <Metric label="Clients connectés" value={redis.connectedClients ?? "?"} icon={<Users className="size-3.5" />} />
-              <Metric label="Clés totales" value={redis.totalKeys ?? "?"} icon={<Database className="size-3.5" />} />
-              <Metric label="Cache hit ratio" value={redis.hitRatio || "N/A"} icon={<Zap className="size-3.5" />} />
-              <Metric label="Total connexions" value={redis.totalConnectionsReceived ?? "?"} icon={<Activity className="size-3.5" />} />
-              <Metric label="OS" value={redis.os || "?"} icon={<Cpu className="size-3.5" />} />
-              <Metric label="PID" value={redis.processId ?? "?"} icon={<Activity className="size-3.5" />} />
+              <Metric label="Uptime" value={`${Math.floor((redis.uptime || 0) / 3600)}h ${Math.floor(((redis.uptime || 0) % 3600) / 60)}min`} icon={<Clock className="size-4" />} />
+              <Metric label="Mémoire utilisée" value={redis.usedMemory || "?"} icon={<HardDrive className="size-4" />} />
+              <Metric label="Clients connectés" value={redis.connectedClients ?? "?"} icon={<Users className="size-4" />} />
+              <Metric label="Clés totales" value={redis.totalKeys ?? "?"} icon={<Database className="size-4" />} />
+              <Metric label="Cache hit ratio" value={redis.hitRatio || "N/A"} icon={<Zap className="size-4" />} />
+              <Metric label="Total connexions" value={redis.totalConnectionsReceived ?? "?"} icon={<Activity className="size-4" />} />
+              <Metric label="OS" value={redis.os || "?"} icon={<Cpu className="size-4" />} />
+              <Metric label="PID" value={redis.processId ?? "?"} icon={<Activity className="size-4" />} />
             </div>
           </CardContent>
         </Card>
@@ -229,7 +229,7 @@ export default function CacheStatusPage() {
         <Card className="border-border bg-card/30">
           <CardContent className="p-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pb-3 border-b border-border flex items-center gap-2">
-              <Zap className="size-3.5" /> Cache applicatif
+              <Zap className="size-4" /> Cache applicatif
             </h2>
             <div className="pt-3 space-y-3 text-xs">
               <div className="flex items-center justify-between">
@@ -262,7 +262,7 @@ export default function CacheStatusPage() {
         <Card className="border-border bg-card/30">
           <CardContent className="p-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pb-3 border-b border-border flex items-center gap-2">
-              <Activity className="size-3.5" /> Files BullMQ
+              <Activity className="size-4" /> Files BullMQ
             </h2>
             <div className="pt-3 space-y-3">
               {queues.length === 0 && (
@@ -297,7 +297,7 @@ export default function CacheStatusPage() {
         <CardContent className="p-5">
           <div className="flex items-center justify-between pb-3 border-b border-border">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-              <Radio className="size-3.5" /> WebSocket
+              <Radio className="size-4" /> WebSocket
             </h2>
             <Badge
               variant="outline"
@@ -334,7 +334,7 @@ export default function CacheStatusPage() {
             <div className="pt-3 max-h-[300px] overflow-y-auto space-y-2" role="region" aria-label="Problèmes de livraison" tabIndex={0}>
               {issues.recentFailedDeliveries.map((d: any) => (
                 <div key={d.id} className="flex items-start gap-2 text-xs p-2 rounded bg-background/50">
-                  <XCircle className="size-3.5 text-rose-500 mt-0.5 shrink-0" />
+                  <XCircle className="size-4 text-rose-500 mt-0.5 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <span className="font-medium text-foreground">
                       {d.channel === "EMAIL" ? "Email" : d.channel}

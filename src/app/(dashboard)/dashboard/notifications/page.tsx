@@ -427,7 +427,7 @@ export default function NotificationsPage() {
                   onClick={saveSound}
                   disabled={soundSaved}
                 >
-                  <Save className="size-3.5 mr-1.5" />
+                  <Save className="size-4 mr-1.5" />
                   {soundSaved ? "Enregistré" : "Enregistrer"}
                 </Button>
               </div>
@@ -488,7 +488,7 @@ export default function NotificationsPage() {
                         : "border-border text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                     }`}
                   >
-                    <Volume2 className="size-3.5 shrink-0" />
+                    <Volume2 className="size-4 shrink-0" />
                     <div className="min-w-0">
                       <div className="font-semibold">{s.label}</div>
                       <div className="text-xs opacity-70 truncate">{s.desc}</div>
@@ -542,7 +542,7 @@ export default function NotificationsPage() {
                   onClick={savePrefs}
                   disabled={prefsSaving}
                 >
-                  <Save className="size-3.5 mr-1.5" />
+                  <Save className="size-4 mr-1.5" />
                   {prefsSaving ? "..." : "Enregistrer"}
                 </Button>
               </div>
@@ -710,9 +710,9 @@ export default function NotificationsPage() {
                 disabled={loadingMore}
               >
                 {loadingMore ? (
-                  <><Loader2 className="size-3.5 mr-1.5 animate-spin" /> Chargement...</>
+                  <><Loader2 className="size-4 mr-1.5 animate-spin" /> Chargement...</>
                 ) : (
-                  <><ChevronDown className="size-3.5 mr-1.5" /> Voir plus</>
+                  <><ChevronDown className="size-4 mr-1.5" /> Voir plus</>
                 )}
               </Button>
             </div>

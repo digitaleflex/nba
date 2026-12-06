@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
             href="/login"
             className="font-medium text-primary hover:text-primary/80 transition-colors"
           >
-            <ArrowLeft className="size-3.5 inline mr-1" />
+            <ArrowLeft className="size-4 inline mr-1" />
             Retour à la connexion
           </Link>
         </p>

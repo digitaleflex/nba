@@ -73,7 +73,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
             <div className="mt-0.5">
               {data._count?.pushSubscriptions ? (
                 <Badge variant="outline" className="bg-emerald-500/10 text-success border-emerald-500/20 inline-flex items-center gap-1">
-                  <Bell className="size-2.5" /> {data._count.pushSubscriptions} appareil{data._count.pushSubscriptions > 1 ? "s" : ""}
+                  <Bell className="size-3" /> {data._count.pushSubscriptions} appareil{data._count.pushSubscriptions > 1 ? "s" : ""}
                 </Badge>
               ) : (
                 <span className="text-xs font-semibold text-muted-foreground">Non activé</span>
@@ -114,7 +114,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                     className="w-full gap-1.5"
                     onClick={() => onAction("suspend", { id: data.id })}
                   >
-                    <Ban className="size-3.5" /> Suspendre
+                    <Ban className="size-4" /> Suspendre
                   </Button>
                 ) : (
                   <Button
@@ -123,7 +123,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                     className="w-full gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
                     onClick={() => onAction("reactivate", { id: data.id })}
                   >
-                    <Check className="size-3.5" /> Réactiver
+                    <Check className="size-4" /> Réactiver
                   </Button>
                 )}
                 {isSuperAdmin && data.onboardingStatus !== "ACTIVE" && (
@@ -133,7 +133,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                     className="w-full gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-success hover:bg-emerald-500/20"
                     onClick={() => onAction("force_onboarding", { id: data.id })}
                   >
-                    <Check className="size-3.5" /> Forcer ACTIVE
+                    <Check className="size-4" /> Forcer ACTIVE
                   </Button>
                 )}
               </div>
@@ -144,7 +144,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   className="w-full gap-1.5 border-amber-500/30 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20"
                   onClick={() => onAction("reset_email", { id: data.id })}
                 >
-                  <Mail className="size-3.5" /> Réinitialiser l'email
+                  <Mail className="size-4" /> Réinitialiser l'email
                 </Button>
               )}
             </div>
@@ -197,7 +197,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   onConfirm: () => onAction?.("revoke_sessions", { id: data.id }),
                 })}
               >
-                <Ban className="size-3.5" /> Révoquer toutes les sessions
+                <Ban className="size-4" /> Révoquer toutes les sessions
               </Button>
               <Button
                 variant="outline"
@@ -205,7 +205,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                 className="w-full gap-1.5 justify-start"
                 onClick={() => onAction("reset_realtime", { id: data.id })}
               >
-                <Zap className="size-3.5" /> Forcer la déconnexion (déconnecter l'utilisateur de tous ses appareils)
+                <Zap className="size-4" /> Forcer la déconnexion (déconnecter l'utilisateur de tous ses appareils)
               </Button>
               <Button
                 variant="outline"
@@ -213,7 +213,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                 className="w-full gap-1.5 justify-start"
                 onClick={() => onAction("mark_messages_read", { id: data.id })}
               >
-                <Check className="size-3.5" /> Marquer tous les messages comme lus
+                <Check className="size-4" /> Marquer tous les messages comme lus
               </Button>
             </div>
           </div>
@@ -426,13 +426,13 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                 onClick={() => onAction("change_role", { id: data.id, roleName: role.name, prevRoleName: data.role?.name ?? "USER" })}
                 disabled={data.role?.name === role.name}
               >
-                <Shield className="size-3.5 shrink-0" />
+                <Shield className="size-4 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold">{role.label}</p>
                   <p className="text-xs text-muted-foreground truncate">{role.description}</p>
                 </div>
                 {data.role?.name === role.name && (
-                  <Check className="size-3.5 text-primary shrink-0" />
+                  <Check className="size-4 text-primary shrink-0" />
                 )}
               </button>
             ))}
@@ -453,7 +453,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                 onConfirm: () => onAction("ban_user", { id: data.id, email: data.email }),
               })}
             >
-              <Ban className="size-3.5" /> Bannir & blacklister
+              <Ban className="size-4" /> Bannir & blacklister
             </Button>
 
             <Button
@@ -467,7 +467,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                 onConfirm: () => onAction("delete_user", { id: data.id }),
               })}
             >
-              <Trash2 className="size-3.5" /> Supprimer le compte
+              <Trash2 className="size-4" /> Supprimer le compte
             </Button>
           </div>
           </>}
@@ -555,7 +555,7 @@ function MiniTimeline({ data }: { data: any }) {
                 ev.status === "REJECTED" ? "bg-rose-500/20 text-rose-600" :
                 "bg-muted text-muted-foreground"
               )}>
-                <Icon className="size-2.5" />
+                <Icon className="size-3" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-medium text-foreground/80">{ev.label}</p>

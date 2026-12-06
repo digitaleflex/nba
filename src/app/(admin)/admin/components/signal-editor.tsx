@@ -271,10 +271,10 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
       {isLast ? (
         <div className="flex gap-2">
           <Button variant="outline" size="sm" disabled={isSubmitting !== null} onClick={() => openConfirmation("DRAFT")}>
-            <Save className="size-3.5" /> Brouillon
+            <Save className="size-4" /> Brouillon
           </Button>
           <Button size="sm" disabled={isSubmitting !== null} onClick={() => openConfirmation("PUBLISHED")}>
-            <Send className="size-3.5" /> Publier
+            <Send className="size-4" /> Publier
           </Button>
         </div>
       ) : (
@@ -334,7 +334,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
               <div className="flex justify-end gap-2 border-t pt-3">
                 <Button variant="outline" size="sm" onClick={() => setShowConfirm(false)}>Annuler</Button>
                 <Button size="sm" disabled={isSubmitting !== null} onClick={submit}>
-                  {isSubmitting ? <><Loader2 className="size-3.5 animate-spin" /> Envoi...</> : <><Check className="size-3.5" /> Confirmer</>}
+                  {isSubmitting ? <><Loader2 className="size-4 animate-spin" /> Envoi...</> : <><Check className="size-4" /> Confirmer</>}
                 </Button>
               </div>
             </div>
@@ -416,7 +416,7 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
             <div className="flex justify-end gap-2 border-t pt-3">
               <Button variant="outline" size="sm" onClick={() => setShowConfirm(false)}>Annuler</Button>
               <Button size="sm" disabled={isSubmitting !== null} onClick={submit}>
-                {isSubmitting ? <><Loader2 className="size-3.5 animate-spin" /> Envoi...</> : <><Check className="size-3.5" /> Confirmer</>}
+                {isSubmitting ? <><Loader2 className="size-4 animate-spin" /> Envoi...</> : <><Check className="size-4" /> Confirmer</>}
               </Button>
             </div>
           </div>
