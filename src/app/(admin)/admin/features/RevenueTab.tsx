@@ -15,7 +15,7 @@ import {
   LabelList,
 } from "recharts"
 import { AlertTriangle, ArrowUpRight } from "lucide-react"
-import { Card, CardContent, EmptyState } from "@nba/design-system"
+import { Card, CardContent, EmptyState, Page, PageHeader } from "@nba/design-system"
 import type { CachedGet } from "./types"
 import { formatMoney } from "@nba/lib/format/money"
 import { StatCard, SectionTitle, TabLoading, DANGER_BOX } from "./ui"
@@ -89,13 +89,12 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
 
 
   return (
-    <div className="space-y-6">
-      <div className="border-b border-border/40 pb-5">
-        <h1 className="text-xl font-bold tracking-tight text-foreground">Revenus</h1>
-        <p className="text-xs text-muted-foreground mt-1">
-          Vue d&rsquo;ensemble des revenus générés par les abonnements membres.
-        </p>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Revenus"
+        description="Vue d'ensemble des revenus générés par les abonnements membres."
+      />
 
       {/* Cartes récapitulatives */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -230,6 +229,6 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
           </Card>
         )
       })()}
-    </div>
+    </Page>
   )
 }

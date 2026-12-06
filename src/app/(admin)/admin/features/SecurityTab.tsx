@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { Loader2, EyeOff, ShieldCheck } from "lucide-react"
 import { toast } from "sonner"
-import { Card, CardContent, Button, DualRender } from "@nba/design-system"
+import { Card, CardContent, Button, DualRender, Page, PageHeader } from "@nba/design-system"
 import { EmptyState } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { CachedGet } from "./types"
@@ -81,18 +81,17 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Centre de sécurité</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Surveillez les connexions récentes et détectez d&apos;éventuelles tentatives d&apos;intrusion.
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={() => refresh()} className="shrink-0">
-          Actualiser
-        </Button>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Centre de sécurité"
+        description="Surveillez les connexions récentes et détectez d'éventuelles tentatives d'intrusion."
+        actions={
+          <Button variant="outline" size="sm" onClick={() => refresh()} className="shrink-0">
+            Actualiser
+          </Button>
+        }
+      />
 
       {securityError && (
         <div className="flex items-center justify-between gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive" role="alert">
@@ -256,6 +255,6 @@ export function SecurityTab({ cachedGet, invalidate }: SecurityTabProps) {
         }
       />
       {node}
-    </div>
+    </Page>
   )
 }
