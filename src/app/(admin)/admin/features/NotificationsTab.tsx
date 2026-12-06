@@ -5,7 +5,7 @@ import { toast } from "sonner"
 import { Loader2, MailQuestion } from "lucide-react"
 import { authClient } from "@nba/lib/auth-client"
 import { useNotificationSound } from "@nba/lib/hooks/use-notification-sound"
-import { Card, CardContent, Input, Button, EmptyState } from "@nba/design-system"
+import { Card, CardContent, Input, Button, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { useAdminFetch } from "../components/use-admin-fetch"
 import { CachedGet } from "./types"
 
@@ -78,15 +78,12 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Notifications</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Gérez l&apos;envoi de messages d&apos;information internes.
-          </p>
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Notifications"
+        description="Gérez l'envoi de messages d'information internes."
+      />
 
       <Card id="notif-compose" className="border-border/60 bg-card max-w-lg scroll-mt-6">
         <CardContent className="p-6 space-y-4">
@@ -179,6 +176,6 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
           />
         )}
       </div>
-    </div>
+    </Page>
   )
 }

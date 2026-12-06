@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Shield, Trash2, Ban, RefreshCw, UserX, AlertTriangle } from "lucide-react"
-import { Card, CardContent, Button, Input, Badge, cn, EmptyState } from "@nba/design-system"
+import { Card, CardContent, Button, Input, Badge, Page, PageHeader, cn, EmptyState } from "@nba/design-system"
 
 export function ModerationTab() {
   const [bans, setBans] = useState<any[]>([])
@@ -59,15 +59,12 @@ export function ModerationTab() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Shield className="size-5 text-amber-500" /> Modération
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">Bannir les fraudeurs, blacklister les emails</p>
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Modération"
+        description="Bannir les fraudeurs, blacklister les emails"
+      />
 
       {/* Bannir un utilisateur */}
       <Card className="border-rose-500/20 bg-card">
@@ -141,6 +138,6 @@ export function ModerationTab() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </Page>
   )
 }

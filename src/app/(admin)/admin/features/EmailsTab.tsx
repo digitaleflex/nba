@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Loader2, MailQuestion } from "lucide-react"
-import { Card, CardContent, Badge, cn, EmptyState, DualRender } from "@nba/design-system"
+import { Card, CardContent, Badge, Page, PageHeader, cn, EmptyState, DualRender } from "@nba/design-system"
 import { useAdminFetch } from "../components/use-admin-fetch"
 import { FilterPills } from "../components/filter-pills"
 import { CachedGet } from "./types"
@@ -29,15 +29,12 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
   const emails = emailsData ?? []
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Suivi des e-mails</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Consultez l&apos;état de livraison des notifications envoyées aux utilisateurs.
-          </p>
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Suivi des e-mails"
+        description="Consultez l'état de livraison des notifications envoyées aux utilisateurs."
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="border-border/60 bg-card">
@@ -166,6 +163,6 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
           action={emailStatusFilter !== "ALL" ? { label: "Tous les e-mails", onClick: () => setEmailStatusFilter("ALL") } : undefined}
         />
       )}
-    </div>
+    </Page>
   )
 }

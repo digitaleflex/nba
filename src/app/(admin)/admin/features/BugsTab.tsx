@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { Card, CardContent, Button, Badge, cn } from "@nba/design-system"
+import { Card, CardContent, Button, Badge, Page, PageHeader, cn } from "@nba/design-system"
 import { Bug, ChevronLeft, Loader2, AlertCircle, Circle, Clock, CheckCircle2, XCircle, Send } from "lucide-react"
 import { toast } from "sonner"
 import type { CachedGet } from "./types"
@@ -241,23 +241,22 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Bugs</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            {counts.open} bug{counts.open !== 1 ? "s" : ""} ouvert{counts.open !== 1 ? "s" : ""} sur {counts.total} — signalés par les membres et admins.
-          </p>
-        </div>
-        <FilterPills
-          options={[
-            { value: "ALL", label: "Tous" },
-            ...STATUS_ORDER.map((st) => ({ value: st, label: STATUS_CONFIG[st].label })),
-          ]}
-          active={filter}
-          onChange={setFilter}
-        />
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Bugs"
+        description={`${counts.open} bug${counts.open !== 1 ? "s" : ""} ouvert${counts.open !== 1 ? "s" : ""} sur ${counts.total} — signalés par les membres et admins.`}
+        actions={
+          <FilterPills
+            options={[
+              { value: "ALL", label: "Tous" },
+              ...STATUS_ORDER.map((st) => ({ value: st, label: STATUS_CONFIG[st].label })),
+            ]}
+            active={filter}
+            onChange={setFilter}
+          />
+        }
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-20"><Loader2 className="size-6 animate-spin text-primary" /></div>
@@ -315,6 +314,6 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
           })}
         </div>
       )}
-    </div>
+    </Page>
   )
 }
