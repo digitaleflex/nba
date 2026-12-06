@@ -109,7 +109,7 @@ export function DuplicatesPanel() {
         <div className="flex items-center justify-center py-8"><Loader2 className="size-5 animate-spin" /></div>
       ) : groups.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-8 text-muted-foreground">
-          <CheckCircle2 className="size-6 text-emerald-500" />
+          <CheckCircle2 className="size-6 text-success" />
           <p className="text-sm">Aucun compte en double détecté</p>
         </div>
       ) : (
@@ -149,7 +149,7 @@ export function DuplicatesPanel() {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {g.totalPaid > 0 && (
-                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-emerald-600">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-success">
                         {g.totalPaid.toLocaleString("fr-FR")} F
                       </span>
                     )}
@@ -172,7 +172,7 @@ export function DuplicatesPanel() {
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           {a.isActive ? (
-                            <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-600">Actif</span>
+                            <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-success">Actif</span>
                           ) : (
                             <span className="px-2 py-0.5 rounded text-xs font-medium bg-muted/50 text-muted-foreground">Inactif</span>
                           )}

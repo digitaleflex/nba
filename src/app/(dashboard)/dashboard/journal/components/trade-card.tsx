@@ -29,7 +29,7 @@ interface Trade {
 }
 
 const RESULT_COLORS: Record<string, { dot: string; border: string; pnl: string }> = {
-  WIN: { dot: "bg-emerald-500", border: "border-l-emerald-500", pnl: "text-emerald-400" },
+  WIN: { dot: "bg-emerald-500", border: "border-l-emerald-500", pnl: "text-success" },
   LOSS: { dot: "bg-rose-500", border: "border-l-rose-500", pnl: "text-rose-400" },
   BREAKEVEN: { dot: "bg-amber-500", border: "border-l-amber-500", pnl: "text-amber-400" },
 }
@@ -90,7 +90,7 @@ export function TradeCard({ trade, onDelete }: { trade: Trade; onDelete: () => v
             <span>E {trade.entryPrice}</span>
             <span>S {trade.exitPrice}</span>
             {hasSL && <span className="text-rose-400/70">SL {trade.stopLoss}</span>}
-            {hasTP && <span className="text-emerald-400/70">TP {trade.takeProfit}</span>}
+            {hasTP && <span className="text-success">TP {trade.takeProfit}</span>}
             <span>Lot {trade.lotSize}</span>
             {trade.rrRatio != null && <span>R:R {trade.rrRatio.toFixed(1)}</span>}
             {Number(trade.spread) > 0 && <span>Spread {trade.spread}€</span>}

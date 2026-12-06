@@ -59,7 +59,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Ce qui va se passer</p>
             <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-emerald-500/10">
-                <CheckCircle2 className="size-3.5 text-emerald-500" />
+                <CheckCircle2 className="size-3.5 text-success" />
               </div>
               <div className="text-left">
                 <p className="text-sm font-semibold text-foreground">Validation de ton dossier</p>

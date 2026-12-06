@@ -129,7 +129,7 @@ export default function BulkMessagePage() {
       {result && (
         <Card className="border-emerald-500/30 bg-emerald-500/5">
           <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-            <CheckCircle2 className="size-10 text-emerald-500" />
+            <CheckCircle2 className="size-10 text-success" />
             <p className="font-semibold text-lg">Envoi terminé</p>
             <p className="text-sm text-muted-foreground">
               {result.succeeded} message{result.succeeded > 1 ? "s" : ""} envoyé{result.succeeded > 1 ? "s" : ""}
@@ -295,7 +295,7 @@ export default function BulkMessagePage() {
             ) : (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="size-4 text-emerald-500" />
+                  <CheckCircle2 className="size-4 text-success" />
                   <span>{result.succeeded} message{result.succeeded > 1 ? "s" : ""} envoyé{result.succeeded > 1 ? "s" : ""}</span>
                 </div>
                 {result.failed > 0 && (

@@ -15,7 +15,7 @@ export function PushStatusChip() {
     state === "denied" ? "Alertes bloquées" :
     "Activer les alertes"
   const Icon = state === "active" ? Bell : state === "denied" ? BellOff : AlertTriangle
-  const color = state === "active" ? "text-emerald-600" : state === "denied" ? "text-destructive" : "text-amber-600"
+  const color = state === "active" ? "text-success" : state === "denied" ? "text-destructive" : "text-amber-600"
 
   return (
     <div className="relative">

@@ -213,7 +213,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
               <div className="pt-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-500/10">
-                    <ArrowUpRight className="size-5 text-emerald-600" />
+                    <ArrowUpRight className="size-5 text-success" />
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">{top.planName}</p>
@@ -222,7 +222,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
                     </p>
                   </div>
                 </div>
-                <p className="text-lg font-bold text-emerald-600">
+                <p className="text-lg font-bold text-success">
                   {formatMoney(top.monthlyRevenue, top.currency)}
                 </p>
               </div>

@@ -57,7 +57,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
           <div>
             <span className="text-xs text-muted-foreground uppercase">Compte Actif</span>
             <div className="mt-0.5">
-              <Badge variant="outline" className={cn(data.isActive ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-rose-500/10 text-rose-400 border-rose-500/20")}>
+              <Badge variant="outline" className={cn(data.isActive ? "bg-emerald-500/10 text-success border-emerald-500/20" : "bg-rose-500/10 text-rose-400 border-rose-500/20")}>
                 {data.isActive ? "Actif" : "Suspendu"}
               </Badge>
             </div>
@@ -72,7 +72,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
             <span className="text-xs text-muted-foreground uppercase">Notifications Push</span>
             <div className="mt-0.5">
               {data._count?.pushSubscriptions ? (
-                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 inline-flex items-center gap-1">
+                <Badge variant="outline" className="bg-emerald-500/10 text-success border-emerald-500/20 inline-flex items-center gap-1">
                   <Bell className="size-2.5" /> {data._count.pushSubscriptions} appareil{data._count.pushSubscriptions > 1 ? "s" : ""}
                 </Badge>
               ) : (
@@ -130,7 +130,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20"
+                    className="w-full gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-success hover:bg-emerald-500/20"
                     onClick={() => onAction("force_onboarding", { id: data.id })}
                   >
                     <Check className="size-3.5" /> Forcer ACTIVE
@@ -274,7 +274,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   variant="outline"
                   className={cn(
                     "text-xs uppercase",
-                    data.kycDocuments[0].status === "APPROVED" && "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+                    data.kycDocuments[0].status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
                     data.kycDocuments[0].status === "REJECTED" && "bg-rose-500/10 text-rose-600 border-rose-500/20",
                     data.kycDocuments[0].status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20"
                   )}
@@ -352,7 +352,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   variant="outline"
                   className={cn(
                     "text-xs uppercase",
-                    data.brokerVerifications[0].status === "APPROVED" && "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+                    data.brokerVerifications[0].status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
                     data.brokerVerifications[0].status === "REJECTED" && "bg-rose-500/10 text-rose-600 border-rose-500/20",
                     data.brokerVerifications[0].status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20"
                   )}
@@ -480,7 +480,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
 
 function EmailStatusBadge({ status }: { status: string | null | undefined }) {
   if (!status || status === "OK") {
-    return <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-emerald-500/10 text-emerald-600">OK</span>
+    return <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-emerald-500/10 text-success">OK</span>
   }
   const config: Record<string, { label: string; class: string }> = {
     BOUNCED: { label: "BOUNCED", class: "bg-amber-500/10 text-amber-600" },
@@ -551,7 +551,7 @@ function MiniTimeline({ data }: { data: any }) {
             <div key={i} className="relative flex items-start gap-3">
               <div className={cn(
                 "absolute -left-[13px] p-0.5 rounded-full ring-2 ring-card",
-                ev.status === "APPROVED" ? "bg-emerald-500/20 text-emerald-600" :
+                ev.status === "APPROVED" ? "bg-emerald-500/20 text-success" :
                 ev.status === "REJECTED" ? "bg-rose-500/20 text-rose-600" :
                 "bg-muted text-muted-foreground"
               )}>

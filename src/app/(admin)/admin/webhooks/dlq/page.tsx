@@ -102,7 +102,7 @@ export default function DlqPage() {
               <p className="text-xs uppercase font-bold text-muted-foreground tracking-wider">
                 Rejoues
               </p>
-              <p className="text-2xl font-bold text-emerald-600 mt-1">{stats.replayed}</p>
+              <p className="text-2xl font-bold text-success mt-1">{stats.replayed}</p>
             </CardContent>
           </Card>
           <Card className="border-border bg-card/30">
@@ -145,7 +145,7 @@ export default function DlqPage() {
       ) : items.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-muted-foreground">
-            <CheckCircle2 className="size-8 text-emerald-500" />
+            <CheckCircle2 className="size-8 text-success" />
             <p className="text-sm">Aucune entree {filter.toLowerCase()}.</p>
           </CardContent>
         </Card>
@@ -161,7 +161,7 @@ export default function DlqPage() {
                       className={cn(
                         "text-xs",
                         it.status === "PENDING" && "text-amber-600 border-amber-500/30",
-                        it.status === "REPLAYED" && "text-emerald-600 border-emerald-500/30",
+                        it.status === "REPLAYED" && "text-success border-emerald-500/30",
                         it.status === "ABANDONED" && "text-rose-600 border-rose-500/30",
                       )}
                     >

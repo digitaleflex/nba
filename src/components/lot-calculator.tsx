@@ -201,7 +201,7 @@ export function LotCalculator({
       </div>
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground">
-          {result.gainIfTp > 0 ? <>Gain TP : <span className="text-emerald-500 font-mono">+{result.gainIfTp.toFixed(2)}{currency}</span> · </> : null}
+          {result.gainIfTp > 0 ? <>Gain TP : <span className="text-success font-mono">+{result.gainIfTp.toFixed(2)}{currency}</span> · </> : null}
           Lot suggéré
         </span>
         <span className="font-mono font-bold text-primary">→ {result.lot.toFixed(2)}</span>
@@ -255,7 +255,7 @@ export function LotCalculatorFull({
             className={cn(
               "flex-1 py-2.5 rounded-lg text-sm font-medium border transition-colors",
               direction === d
-                ? d === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500" : "bg-rose-500/10 border-rose-500/30 text-rose-500"
+                ? d === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-success" : "bg-rose-500/10 border-rose-500/30 text-rose-500"
                 : "border-border text-muted-foreground"
             )}
           >

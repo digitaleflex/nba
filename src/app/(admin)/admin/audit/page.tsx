@@ -512,7 +512,7 @@ export default function AuditCenterPage() {
           {/* Live indicator */}
           {newEventCount > 0 && (
             <button onClick={acceptLiveEvents}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-900/30 hover:bg-emerald-500/20 transition-colors animate-pulse"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/10 text-success border border-emerald-200/50 dark:border-emerald-900/30 hover:bg-emerald-500/20 transition-colors animate-pulse"
             >
               <span className="size-1.5 rounded-full bg-emerald-500" />
               {newEventCount} nouveau{newEventCount > 1 ? "x" : ""}
@@ -587,7 +587,7 @@ export default function AuditCenterPage() {
               <button onClick={fetchIntegrity} disabled={integrityLoading}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                   integrity.verified
-                    ? "border-emerald-200/50 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/10"
+                    ? "border-emerald-200/50 dark:border-emerald-900/30 text-success bg-emerald-50/50 dark:bg-emerald-950/10"
                     : "border-amber-200/50 dark:border-amber-900/30 text-amber-600 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-950/10"
                 }`}
                 title={integrity.verified ? "Chaîne d'intégrité vérifiée" : "Problème d'intégrité détecté"}

@@ -31,7 +31,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
             <Badge
               variant="outline"
               className={cn(
-                data.status === "APPROVED" && "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+                data.status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
                 data.status === "REJECTED" && "bg-rose-500/10 text-rose-400 border-rose-500/20",
                 data.status === "PENDING" && "bg-amber-500/10 text-amber-400 border-amber-500/20"
               )}

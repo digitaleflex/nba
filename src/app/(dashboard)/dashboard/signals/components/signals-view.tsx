@@ -136,7 +136,7 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
             </div>
             <div className="flex items-center gap-1.5">
               {signal.taken && (
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-100 rounded-full px-2 py-0.5">
+                <span className="text-xs font-bold text-success bg-emerald-100 rounded-full px-2 py-0.5">
                   Tradé ✓
                 </span>
               )}

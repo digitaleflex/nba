@@ -118,7 +118,7 @@ export default function VerificationPage() {
                 variant="outline"
                 className={
                   allStepsDone
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                    ? "bg-emerald-500/10 text-success border-emerald-500/20"
                     : "bg-amber-500/10 text-amber-400 border-amber-500/20"
                 }
               >
@@ -162,7 +162,7 @@ export default function VerificationPage() {
               <Badge
                 className={
                   isKycApproved
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                    ? "bg-emerald-500/10 text-success border-emerald-500/20"
                     : isKycPending
                       ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
                       : isKycRejected
@@ -184,7 +184,7 @@ export default function VerificationPage() {
 
             {/* Visual indicator of success or submission form trigger */}
             {isKycApproved ? (
-              <div className="flex items-center gap-2 text-xs text-emerald-500 font-medium bg-emerald-500/5 p-3 rounded-lg border border-emerald-500/10 animate-in fade-in duration-200">
+              <div className="flex items-center gap-2 text-xs text-success font-medium bg-emerald-500/5 p-3 rounded-lg border border-emerald-500/10 animate-in fade-in duration-200">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>Tes documents d'identité ont été approuvés par nos services.</span>
               </div>
@@ -234,7 +234,7 @@ export default function VerificationPage() {
               <Badge
                 className={
                   isBrokerApproved
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                    ? "bg-emerald-500/10 text-success border-emerald-500/20"
                     : isBrokerPending
                       ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
                       : isBrokerRejected
@@ -256,7 +256,7 @@ export default function VerificationPage() {
 
             {/* Broker status / submission */}
             {isBrokerApproved ? (
-              <div className="flex items-center gap-2 text-xs text-emerald-500 font-medium bg-emerald-500/5 p-3 rounded-lg border border-emerald-500/10 animate-in fade-in duration-200">
+              <div className="flex items-center gap-2 text-xs text-success font-medium bg-emerald-500/5 p-3 rounded-lg border border-emerald-500/10 animate-in fade-in duration-200">
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>Ton compte Broker a été connecté et validé avec succès.</span>
               </div>
