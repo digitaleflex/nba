@@ -2,8 +2,9 @@
 
 import { useEffect } from "react"
 import Link from "next/link"
-import { TrendingUp, RefreshCw, Shield } from "lucide-react"
+import { RefreshCw, Shield } from "lucide-react"
 import { AutoRetryCountdown } from "@nba/components/auto-retry-countdown"
+import { BrandMark } from "@nba/app/components/brand-mark"
 export default function AdminError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => { if (process.env.NODE_ENV === "development") console.error(error) }, [error])
 
@@ -13,10 +14,14 @@ export default function AdminError({ error, reset }: { error: Error & { digest?:
         <div className="inline-flex size-16 items-center justify-center rounded-md bg-destructive/10 ring-1 ring-destructive/20">
           <Shield className="size-8 text-destructive" />
         </div>
+        <div className="flex items-center justify-center gap-2">
+          <BrandMark className="size-5" />
+          <p className="label-mono text-muted-foreground">SignauxX</p>
+        </div>
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">Une erreur est survenue</h1>
-          <p className="text-sm text-muted-foreground">
-            Une erreur est survenue sur l&rsquo;interface d&rsquo;administration. Pas d&rsquo;inquiétude, rien n&rsquo;a été perdu. Nous rétablissons l&rsquo;accès automatiquement.
+          <p className="text-sm text-muted-foreground voice-serif">
+            Une erreur est survenue sur l&rsquo;interface d&rsquo;administration. Rassure-toi, rien n&rsquo;est perdu. Nous rétablissons ton accès automatiquement.
           </p>
           {error.digest && (
             <p className="text-xs text-muted-foreground mt-3 font-mono">

@@ -2,7 +2,8 @@
 
 import { useEffect } from "react"
 import Link from "next/link"
-import { TrendingUp, RefreshCw, ArrowRight } from "lucide-react"
+import { TriangleAlert, RefreshCw, ArrowRight } from "lucide-react"
+import { BrandMark } from "@nba/app/components/brand-mark"
 export default function OnboardingError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => { if (process.env.NODE_ENV === "development") console.error(error) }, [error])
 
@@ -10,12 +11,16 @@ export default function OnboardingError({ error, reset }: { error: Error & { dig
     <div className="flex min-h-[60vh] items-center justify-center p-4">
       <div className="w-full max-w-sm text-center space-y-8">
         <div className="inline-flex size-16 items-center justify-center rounded-md bg-destructive/10 ring-1 ring-destructive/20">
-          <TrendingUp className="size-8 text-destructive" />
+          <TriangleAlert className="size-8 text-destructive" />
+        </div>
+        <div className="flex items-center justify-center gap-2">
+          <BrandMark className="size-5" />
+          <p className="label-mono text-muted-foreground">SignauxX</p>
         </div>
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">Configuration interrompue</h1>
-          <p className="text-sm text-muted-foreground">
-            Une erreur est survenue lors de la configuration de ton compte.
+          <p className="text-sm text-muted-foreground voice-serif">
+            Un souci est survenu pendant la configuration de ton compte. Reprends où tu t&rsquo;étais arrêté.
           </p>
           {error.digest && (
             <p className="text-xs text-muted-foreground mt-3 font-mono">

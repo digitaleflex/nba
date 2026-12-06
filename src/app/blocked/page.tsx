@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ShieldX, Mail, ArrowLeft } from "lucide-react"
+import { BrandMark } from "@nba/app/components/brand-mark"
 
 interface BlockedPageProps {
   searchParams: Promise<{ reason?: string; status?: string; at?: string }>
@@ -9,17 +10,17 @@ const STATUS_COPY: Record<string, { title: string; message: string }> = {
   banned: {
     title: "Compte suspendu",
     message:
-      "Votre compte a été suspendu suite à un manquement aux conditions d'utilisation. Cette décision peut être contestée auprès de notre équipe.",
+      "Ton compte a été suspendu suite à un manquement aux conditions d'utilisation. Tu peux contester cette décision auprès de notre équipe.",
   },
   inactive: {
     title: "Compte désactivé",
     message:
-      "Votre compte est actuellement désactivé. Contactez notre équipe pour réactiver votre accès.",
+      "Ton compte est actuellement désactivé. Contacte notre équipe pour réactiver ton accès.",
   },
   deleted: {
     title: "Compte supprimé",
     message:
-      "Votre compte a bien été supprimé. Si vous souhaitez recréer un compte, vous devrez attendre 72h après la suppression.",
+      "Ton compte a bien été supprimé. Si tu souhaites recréer un compte, tu devras attendre 72h après la suppression.",
   },
 }
 
@@ -39,7 +40,7 @@ export default async function BlockedPage({ searchParams }: BlockedPageProps) {
   const copy = STATUS_COPY[status ?? ""] ?? {
     title: "Accès temporairement indisponible",
     message:
-      "Votre compte ne peut pas se connecter pour le moment. Notre équipe peut vous aider à résoudre la situation.",
+      "Ton compte ne peut pas se connecter pour le moment. Notre équipe peut t'aider à résoudre la situation.",
   }
   const timestamp = formatTimestamp(at)
 
@@ -50,9 +51,13 @@ export default async function BlockedPage({ searchParams }: BlockedPageProps) {
         <div className="inline-flex size-16 items-center justify-center rounded-md bg-warning/10 ring-1 ring-warning/20">
           <ShieldX className="size-8 text-warning" />
         </div>
+        <div className="flex items-center justify-center gap-2">
+          <BrandMark className="size-5" />
+          <p className="label-mono text-muted-foreground">SignauxX</p>
+        </div>
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">{copy.title}</h1>
-          <p className="text-sm text-muted-foreground">{copy.message}</p>
+          <p className="text-sm text-muted-foreground voice-serif">{copy.message}</p>
           {timestamp && (
             <p className="text-xs text-muted-foreground mt-2 rounded-lg bg-muted/40 px-3 py-2">
               Intervention effectuée le {timestamp}
