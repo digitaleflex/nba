@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic"
 import { BookOpen, TrendingUp, PenLine, Play, Square, Loader2, Clock } from "lucide-react"
 import {cn, Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, Page, PageHeader} from "@nba/design-system"
 import { toast } from "sonner"
+import { formatPnl } from "@nba/lib/format-currency"
 
 import { TradeList } from "./components/trade-list"
 import { StatsDashboard } from "./components/stats-dashboard"
@@ -81,7 +82,7 @@ function SessionBanner() {
       const res = await fetch(`/api/dashboard/journal/sessions/${session.id}`, { method: "POST" })
       if (res.ok) {
         const data = await res.json()
-        toast.success(`Session fermée — ${data.summary.tradeCount} trades, ${data.summary.totalPnl?.toFixed(0)}€`)
+        toast.success(`Session fermée — ${data.summary.tradeCount} trades, ${formatPnl(data.summary.totalPnl ?? 0)}`)
         setSession(null)
         setStopConfirmOpen(false)
       }

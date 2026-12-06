@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Trash2, Tag } from "lucide-react"
 import { cn } from "@nba/design-system"
 import { toast } from "sonner"
+import { formatPnl, formatSignedPnl } from "@nba/lib/format-currency"
 
 interface Trade {
   id: string
@@ -49,7 +50,7 @@ function formatDate(iso: string) {
     d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
 }
 
-export function TradeCard({ trade, onDelete }: { trade: Trade; onDelete: () => void }) {
+export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelete: () => void; currency?: string }) {
   const colors = RESULT_COLORS[trade.result] ?? RESULT_COLORS.BREAKEVEN
   const pnl = Number(trade.pnl) || 0
   const hasSL = trade.stopLoss && Number(trade.stopLoss) > 0
@@ -82,7 +83,7 @@ export function TradeCard({ trade, onDelete }: { trade: Trade; onDelete: () => v
               {trade.direction} {trade.pair}
             </span>
             <span className={cn("ml-auto text-sm font-mono font-bold tabular-nums shrink-0", colors.pnl)}>
-              {pnl >= 0 ? "+" : ""}{pnl.toFixed(2)}€
+              {formatSignedPnl(pnl, currency, 2)}
             </span>
           </div>
 
@@ -93,7 +94,7 @@ export function TradeCard({ trade, onDelete }: { trade: Trade; onDelete: () => v
             {hasTP && <span className="text-success">TP {trade.takeProfit}</span>}
             <span>Lot {trade.lotSize}</span>
             {trade.rrRatio != null && <span>R:R {trade.rrRatio.toFixed(1)}</span>}
-            {Number(trade.spread) > 0 && <span>Spread {trade.spread}€</span>}
+            {Number(trade.spread) > 0 && <span>Spread {formatPnl(trade.spread, currency, 2)}</span>}
           </div>
 
           <div className="flex items-center gap-2 text-xs flex-wrap">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { Loader2, TrendingUp, TrendingDown, BarChart3, Star, Calendar, ArrowLeft, ChevronDown, ChevronUp, type LucideIcon } from "lucide-react"
 import { Card, CardContent, Input, Page, PageHeader } from "@nba/design-system"
+import { formatPnl } from "@nba/lib/format-currency"
 
 interface OverviewMember {
   id: string
@@ -123,7 +124,7 @@ export default function CoachingPage() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <StatCard icon={BarChart3} label="Total trades" value={journal.stats.totalTrades} />
-          <StatCard icon={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? TrendingUp : TrendingDown} label="PnL total" value={`${journal.stats.totalPnl ? Number(journal.stats.totalPnl).toFixed(2) : "0"} €`} color={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? "text-success" : "text-red-500"} />
+          <StatCard icon={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? TrendingUp : TrendingDown} label="PnL total" value={journal.stats.totalPnl ? formatPnl(journal.stats.totalPnl, undefined, 2) : "0"} color={journal.stats.totalPnl && journal.stats.totalPnl >= 0 ? "text-success" : "text-red-500"} />
           <StatCard icon={Star} label="Win rate" value={`${journal.stats.winRate}%`} />
           <StatCard icon={Calendar} label="Sessions" value={journal.sessions.length} />
         </div>
@@ -236,7 +237,7 @@ export default function CoachingPage() {
                   </td>
                   <td className="px-2 py-3 font-mono">{m.totalTrades}</td>
                   <td className={`px-2 py-3 font-mono font-bold ${Number(m.totalPnl) >= 0 ? "text-success" : "text-red-500"}`}>
-                    {Number(m.totalPnl ?? 0).toFixed(2)} €
+                    {formatPnl(Number(m.totalPnl ?? 0), undefined, 2)}
                   </td>
                   <td className="px-2 py-3 font-mono">{m.winRate}%</td>
                   <td className="px-2 py-3 text-muted-foreground">

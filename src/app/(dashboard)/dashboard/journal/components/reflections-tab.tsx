@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Loader2, Star, PenLine } from "lucide-react"
 import { Button, cn, EmptyState } from "@nba/design-system"
 import { toast } from "sonner"
+import { formatSignedPnl } from "@nba/lib/format-currency"
 
 const MOODS = [
   { value: "CONFIDENT", emoji: "😊", label: "Confiant" },
@@ -27,7 +28,7 @@ interface Reflection {
   note: string | null
 }
 
-export function ReflectionsTab() {
+export function ReflectionsTab({ currency }: { currency?: string } = {}) {
   const [reflections, setReflections] = useState<Reflection[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -157,7 +158,7 @@ export function ReflectionsTab() {
               {r.note && <p className="text-xs text-muted-foreground line-clamp-3">{r.note}</p>}
               <div className="flex gap-3 text-xs text-muted-foreground mt-1">
                 <span>{r.wins}W {r.losses}L</span>
-                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-success" : "text-rose-400"}>{Number(r.totalPnl) >= 0 ? "+" : ""}{Number(r.totalPnl).toFixed(0)}€</span>}
+                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-success" : "text-rose-400"}>{formatSignedPnl(r.totalPnl, currency)}</span>}
               </div>
             </div>
           ))}

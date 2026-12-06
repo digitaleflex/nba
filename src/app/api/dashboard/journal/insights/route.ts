@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
 import { prisma } from "@nba/lib/db"
 import { getServerSession } from "@nba/lib/get-session"
+import { formatPnl, formatSignedPnl } from "@nba/lib/format-currency"
 
 // Seuil minimum de trades pour qu'une agrégation (paire, setup, humeur) soit
 // considérée comme fiable. Partagé par tous les insights (cf. TECH-16).
@@ -129,15 +130,15 @@ export async function GET(req: NextRequest) {
     const warnings: string[] = []
     if (winRate >= 55) strengths.push(`Win rate solide : ${winRate}% sur ${n} trades.`)
     if (noSlRate <= 10) strengths.push(`Discipline SL : ${100 - noSlRate}% des trades protégés.`)
-    if (bestPair && bestPair.pnl > 0) strengths.push(`Edge détecté sur ${bestPair.pair} : +${bestPair.pnl.toFixed(2)}€ (${bestPair.count} trades).`)
-    if (bestSetup) strengths.push(`Ton meilleur setup : ${bestSetup} (+${bestSetupPnl.toFixed(2)}€).`)
+    if (bestPair && bestPair.pnl > 0) strengths.push(`Edge détecté sur ${bestPair.pair} : ${formatSignedPnl(bestPair.pnl, undefined, 2)} (${bestPair.count} trades).`)
+    if (bestSetup) strengths.push(`Ton meilleur setup : ${bestSetup} (${formatSignedPnl(bestSetupPnl, undefined, 2)}).`)
 
     if (noSlRate > 30) warnings.push(`${noSlRate}% de trades sans stop loss — c'est là que partent les grosses pertes.`)
     else if (noSlRate > 10) warnings.push(`${noSlRate}% de trades sans stop loss. Objectif : sous 10%.`)
     if (lossStreak >= 3) warnings.push(`${lossStreak} pertes d'affilée — fais une pause, pas de revenge trade.`)
     if (bigLots > 0) warnings.push(`${bigLots} trade(s) à plus d'1 lot — vérifie ton risque par trade.`)
-    if (worstMood && worstMood.pnl < 0) warnings.push(`Sous ${worstMood.mood}, tu perds ${worstMood.pnl.toFixed(2)}€ en ${worstMood.count} trades — repère ce déclencheur.`)
-    if (worstPair && worstPair.pnl < 0 && worstPair.count >= MIN_RELIABLE_TRADES) warnings.push(`${worstPair.pair} te coûte ${worstPair.pnl.toFixed(2)}€ (${worstPair.count} trades) — réduis ou mets en pause cette paire.`)
+    if (worstMood && worstMood.pnl < 0) warnings.push(`Sous ${worstMood.mood}, tu perds ${formatPnl(worstMood.pnl, undefined, 2)} en ${worstMood.count} trades — repère ce déclencheur.`)
+    if (worstPair && worstPair.pnl < 0 && worstPair.count >= MIN_RELIABLE_TRADES) warnings.push(`${worstPair.pair} te coûte ${formatPnl(worstPair.pnl, undefined, 2)} (${worstPair.count} trades) — réduis ou mets en pause cette paire.`)
 
     // Une action concrète : le pire levier d'abord
     let action: string
@@ -147,7 +148,7 @@ export async function GET(req: NextRequest) {
     else if (worstMood && worstMood.pnl < 0) action = "Quand tu ressens cet état, note-le et divise ton lot par 2."
     else action = "Continue : garde le même process, il est rentable. Revois dans 7 jours."
 
-    const summary = `${n} trades · ${winRate}% win rate · ${totalPnl >= 0 ? "+" : ""}${totalPnl.toFixed(2)}€ · score process ${processScore}/100.`
+    const summary = `${n} trades · ${winRate}% win rate · ${formatSignedPnl(totalPnl, undefined, 2)} · score process ${processScore}/100.`
 
     return NextResponse.json({
       days, count: n, summary, strengths, warnings, action, processScore,
