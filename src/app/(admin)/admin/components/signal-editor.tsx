@@ -270,10 +270,10 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
 
       {isLast ? (
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" className="text-xs h-8" disabled={isSubmitting !== null} onClick={() => openConfirmation("DRAFT")}>
+          <Button variant="outline" size="sm" disabled={isSubmitting !== null} onClick={() => openConfirmation("DRAFT")}>
             <Save className="size-3.5" /> Brouillon
           </Button>
-          <Button size="sm" className="text-xs h-8" disabled={isSubmitting !== null} onClick={() => openConfirmation("PUBLISHED")}>
+          <Button size="sm" disabled={isSubmitting !== null} onClick={() => openConfirmation("PUBLISHED")}>
             <Send className="size-3.5" /> Publier
           </Button>
         </div>

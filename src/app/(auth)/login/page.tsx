@@ -132,7 +132,7 @@ export default function LoginPage() {
                   {error}
                 </p>
               )}
-              <Button type="submit" className="w-full h-9 bg-gradient-primary border-0 shadow-primary" loading={loading}>
+              <Button type="submit" className="w-full bg-gradient-primary border-0 shadow-primary" loading={loading}>
                 {loading ? "Connexion…" : "Se connecter"}
               </Button>
               <div className="text-center">

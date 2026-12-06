@@ -38,7 +38,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <header className="hidden md:flex items-center justify-between border-b bg-card/50 backdrop-blur-xl sticky top-0 z-40 px-6 py-2.5">
       <div className="flex-1" />
       <div className="flex items-center gap-1">
-        <ReportBugDialog variant="ghost" size="icon-sm" />
+        <ReportBugDialog variant="ghost" size="icon" />
         <MessageBadge />
         <NotificationBell />
         <PushStatusChip />

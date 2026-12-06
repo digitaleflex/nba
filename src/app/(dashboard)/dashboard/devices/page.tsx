@@ -212,7 +212,7 @@ export default function DevicesPage() {
                         autoFocus
                       />
                       <Button
-                        size="icon-sm"
+                        size="icon"
                         onClick={() => saveRename(device.id)}
                         disabled={busy}
                         aria-label="Enregistrer"
@@ -221,7 +221,7 @@ export default function DevicesPage() {
                       </Button>
                       <Button
                         variant="ghost"
-                        size="icon-sm"
+                        size="icon"
                         onClick={cancelRename}
                         disabled={busy}
                         aria-label="Annuler"
