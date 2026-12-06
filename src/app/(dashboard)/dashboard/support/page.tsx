@@ -63,7 +63,7 @@ export default function SupportPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">Sujet</label>
                 <Input
-                  placeholder="Ex: Problème de connexion, question abonnement..."
+                  placeholder="Ex : problème de connexion"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   required
@@ -92,7 +92,7 @@ export default function SupportPage() {
                 <p role="alert" className="text-sm text-destructive">{error}</p>
               )}
 
-              <Button type="submit" disabled={sending || !subject.trim() || !message.trim()} className="w-full gap-2">
+              <Button type="submit" disabled={sending || !subject.trim() || !message.trim()} className="w-full gap-2 disabled:bg-muted disabled:text-foreground disabled:opacity-80">
                 {sending ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : (

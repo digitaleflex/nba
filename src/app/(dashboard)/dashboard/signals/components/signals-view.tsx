@@ -222,6 +222,52 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
   )
 }
 
+function ScrollableRow({ label, children }: { label: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  // N'affiche le fondu de droite que si le contenu déborde encore vers la droite
+  // (indice de défilement sur mobile ; masqué sur sm+ où les puces passent à la ligne).
+  const [canScrollRight, setCanScrollRight] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () => {
+      setCanScrollRight(el.scrollWidth > el.clientWidth + 4 && el.scrollLeft + el.clientWidth < el.scrollWidth - 8)
+    }
+    // Mesure initiale différée : pas de setState synchrone dans l'effet
+    // (règle react-hooks/set-state-in-effect).
+    const raf = requestAnimationFrame(update)
+    el.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    return () => {
+      cancelAnimationFrame(raf)
+      el.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      ro?.disconnect()
+    }
+  }, [])
+
+  return (
+    <div className="relative sm:static">
+      <div
+        ref={ref}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-2 scroll-px-6 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+      >
+        {children}
+      </div>
+      {canScrollRight && (
+        <div aria-hidden="true" className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
+      )}
+    </div>
+  )
+}
+
 export function SignalsView() {
   const [signals, setSignals] = useState<SignalData[]>([])
   const [pagination, setPagination] = useState<Pagination | null>(null)
@@ -474,11 +520,10 @@ export function SignalsView() {
       </div>
 
       {activePlans.length > 1 && (
-        <div className="relative sm:static">
-          <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Plans de signaux" tabIndex={0}>
+        <ScrollableRow label="Filtres par plan">
             <button
               onClick={() => setActivePlanId("all")}
-              className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
+              className={`shrink-0 snap-start px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                 activePlanId === "all"
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
@@ -490,7 +535,7 @@ export function SignalsView() {
               <button
                 key={p.id}
                 onClick={() => setActivePlanId(p.id)}
-                className={`shrink-0 snap-center px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
+                className={`shrink-0 snap-start px-4 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                   activePlanId === p.id
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
@@ -499,17 +544,15 @@ export function SignalsView() {
                 {p.name}
               </button>
             ))}
-          </div>
-        </div>
+        </ScrollableRow>
       )}
 
-      <div className="relative sm:static">
-        <div className="flex gap-2 overflow-x-auto -mx-6 px-6 pb-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }} role="region" aria-label="Filtres des signaux" tabIndex={0}>
+      <ScrollableRow label="Filtres des signaux">
           {availableFilters.map((f) => (
             <button
               key={f.key}
               onClick={() => setActiveFilter(f.key)}
-              className={`shrink-0 snap-center px-3 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
+              className={`shrink-0 snap-start px-3 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
                 activeFilter === f.key
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
@@ -518,9 +561,7 @@ export function SignalsView() {
               {f.label}
             </button>
           ))}
-        </div>
-        <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
-      </div>
+      </ScrollableRow>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">

@@ -112,6 +112,13 @@ const dashboardMobile: NavItem[] = [
     isActive: (pathname) => pathname.startsWith("/dashboard/redpills"),
   },
   {
+    id: "support",
+    href: "/dashboard/support",
+    label: "Support",
+    icon: MessageCircle,
+    isActive: (pathname) => pathname === "/dashboard/support",
+  },
+  {
     id: "profile",
     href: "/dashboard/profile",
     label: "Profil",
