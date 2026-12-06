@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Loader2, RefreshCw, TriangleAlert } from "lucide-react"
 import { Button, Chart } from "@nba/design-system"
 import { formatDayLabel } from "@nba/lib/format-date"
+import { formatPnl, formatSignedPnl } from "@nba/lib/format-currency"
 import { EvolutionChart, type EvolutionSeries } from "./evolution-chart"
 
 interface EvolutionData {
@@ -45,7 +46,7 @@ const PERIODS = [
   { value: "7d", label: "7j" },
 ]
 
-export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
+export function StatsDashboard({ refreshKey = 0, currency }: { refreshKey?: number; currency?: string }) {
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -152,7 +153,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <KPI label="Win Rate" value={`${stats.winRate}%`} color="emerald" />
         <KPI label="Trades" value={String(stats.totalTrades)} sub={`${stats.wins}W ${stats.losses}L`} />
-        <KPI label="PnL" value={`${stats.totalPnl >= 0 ? "+" : ""}${stats.totalPnl.toFixed(0)}€`} color={stats.totalPnl >= 0 ? "emerald" : "rose"} />
+        <KPI label="PnL" value={formatSignedPnl(stats.totalPnl, currency)} color={stats.totalPnl >= 0 ? "emerald" : "rose"} />
         <KPI label="Streak" value={`🔥 ${stats.streaks.currentWinStreak}`} sub={`Record: ${stats.streaks.bestWinStreak}`} />
       </div>
 
@@ -160,11 +161,11 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
       <div className="rounded-lg border bg-card p-4">
         <h3 className="text-sm font-semibold mb-3">📐 Métriques de risque</h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          <RiskMetric label="Drawdown max" value={`${stats.riskMetrics.maxDrawdown.toFixed(0)}€`} tone={Number.isFinite(stats.riskMetrics.maxDrawdown) && stats.riskMetrics.maxDrawdown > 0 ? "rose" : "neutral"} />
+          <RiskMetric label="Drawdown max" value={formatPnl(stats.riskMetrics.maxDrawdown, currency)} tone={Number.isFinite(stats.riskMetrics.maxDrawdown) && stats.riskMetrics.maxDrawdown > 0 ? "rose" : "neutral"} />
           <RiskMetric label="Expectancy" value={`${stats.riskMetrics.expectancy.toFixed(2)}R`} tone={stats.riskMetrics.expectancy >= 0 ? "emerald" : "rose"} />
           <RiskMetric label="Profit factor" value={stats.riskMetrics.profitFactor === Infinity ? "∞" : stats.riskMetrics.profitFactor.toFixed(2)} tone={stats.riskMetrics.profitFactor >= 1 ? "emerald" : "rose"} />
-          <RiskMetric label="Gain moyen" value={`${stats.riskMetrics.avgWinner.toFixed(0)}€`} tone="emerald" />
-          <RiskMetric label="Perte moyenne" value={`${stats.riskMetrics.avgLoser.toFixed(0)}€`} tone="rose" />
+          <RiskMetric label="Gain moyen" value={formatPnl(stats.riskMetrics.avgWinner, currency)} tone="emerald" />
+          <RiskMetric label="Perte moyenne" value={formatPnl(stats.riskMetrics.avgLoser, currency)} tone="rose" />
           <RiskMetric label="R:R moyen" value={`1:${stats.riskMetrics.riskRewardRatio.toFixed(2)}`} tone="neutral" />
         </div>
       </div>
@@ -228,7 +229,7 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
                   </div>
                   <span className="w-10 text-right text-xs tabular-nums shrink-0">{p.winRate}%</span>
                   <span className={`w-14 sm:w-16 text-right text-xs font-mono tabular-nums shrink-0 ${p.pnl >= 0 ? "text-success" : "text-rose-400"}`}>
-                    {p.pnl >= 0 ? "+" : ""}{p.pnl.toFixed(0)}€
+                    {formatSignedPnl(p.pnl, currency)}
                   </span>
                 </div>
               ))}
@@ -259,14 +260,14 @@ export function StatsDashboard({ refreshKey = 0 }: { refreshKey?: number }) {
         {stats.bestTrade && (
           <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
             <span className="text-xs text-muted-foreground">Meilleur trade</span>
-            <p className="font-mono font-bold text-success">+{stats.bestTrade.pnl.toFixed(2)}€</p>
+            <p className="font-mono font-bold text-success">{formatSignedPnl(stats.bestTrade.pnl, currency, 2)}</p>
             <p className="text-xs text-muted-foreground">{stats.bestTrade.pair}</p>
           </div>
         )}
         {stats.worstTrade && (
           <div className="rounded-lg border border-rose-500/20 bg-rose-500/5 p-3">
             <span className="text-xs text-muted-foreground">Pire trade</span>
-            <p className="font-mono font-bold text-rose-400">{stats.worstTrade.pnl.toFixed(2)}€</p>
+            <p className="font-mono font-bold text-rose-400">{formatPnl(stats.worstTrade.pnl, currency, 2)}</p>
             <p className="text-xs text-muted-foreground">{stats.worstTrade.pair}</p>
           </div>
         )}

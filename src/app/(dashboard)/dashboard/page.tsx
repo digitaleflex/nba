@@ -2,6 +2,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { getServerSession } from "@nba/lib/get-session"
 import { prisma } from "@nba/lib/db"
+import { formatSignedPnl } from "@nba/lib/format-currency"
 import {Card, CardContent, Button, cn, Page, PageHeader} from "@nba/design-system"
 import { DashboardKpis } from "./components/dashboard-kpis"
 import { PushAlertsCard } from "@nba/components/push-alerts-card"
@@ -57,7 +58,7 @@ export default async function DashboardPage() {
   const kpis = [
     {
       label: "PnL total",
-      value: `${totalPnl >= 0 ? "+" : ""}${totalPnl.toFixed(0)} €`,
+      value: formatSignedPnl(totalPnl),
       iconName: "TrendingUp",
       tone: totalPnl >= 0 ? "text-success" : "text-destructive",
     },

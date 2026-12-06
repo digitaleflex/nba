@@ -11,6 +11,7 @@ import { checkMissions } from "@nba/hooks/use-user-level"
 import { Confetti } from "@nba/components/confetti"
 import { AnalyticsEvents } from "@nba/lib/analytics"
 import { LotCalculator } from "@nba/components/lot-calculator"
+import { formatSignedPnl } from "@nba/lib/format-currency"
 
 const MOODS = [
   { value: "CONFIDENT", emoji: "😊", label: "Confiant", color: "bg-emerald-500/20 hover:bg-emerald-500/30" },
@@ -38,9 +39,10 @@ interface TradeFormProps {
   signalId: string | null
   onClose: () => void
   onSaved: () => void
+  currency?: string
 }
 
-export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
+export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormProps) {
   const [pair, setPair] = useState(() => getDraft<{ pair: string }>("trade")?.pair ?? "")
   const [direction, setDirection] = useState<"BUY" | "SELL">(() => {
     const d = getDraft<{ direction: "BUY" | "SELL" }>("trade")
@@ -606,7 +608,7 @@ export function TradeForm({ signalId, onClose, onSaved }: TradeFormProps) {
           <div className="flex flex-col items-center justify-center rounded-lg bg-muted/30 p-2">
             <span className="text-xs text-muted-foreground uppercase">PnL net</span>
             <span className={cn("text-sm font-mono font-bold", pnl >= 0 ? "text-success" : "text-rose-400")}>
-              {pnl.toFixed(2)}€
+              {formatSignedPnl(pnl, currency, 2)}
             </span>
           </div>
           <div className="flex flex-col items-center justify-center rounded-lg bg-muted/30 p-2">

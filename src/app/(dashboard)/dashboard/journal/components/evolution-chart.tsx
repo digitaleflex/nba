@@ -24,14 +24,34 @@ const COLORS = ["#19c37d", "#5f7597", "#ffb547", "#c9b98f", "#9aa8bb"]
 
 const UNIT_TITLES: Record<string, string> = {
   "€": "Montants (€)",
+  "XOF": "Montants (F CFA)",
+  "EUR": "Montants (€)",
+  "USD": "Montants ($)",
   "%": "Taux (%)",
   "/5": "Confiance (sur 5)",
 }
 
+const CURRENCY_SHORT: Record<string, string> = {
+  "€": "€",
+  "XOF": "F CFA",
+  "EUR": "€",
+  "USD": "$",
+}
+
+function isMoneyUnit(unit?: string): boolean {
+  return unit != null && unit !== "%" && unit !== "/5"
+}
+
+function unitSuffix(unit?: string): string {
+  if (unit == null || unit === "") return ""
+  if (unit === "%" || unit === "/5" || unit === "€") return unit
+  return ` ${CURRENCY_SHORT[unit] ?? unit}`
+}
+
 function formatValue(value: number, unit?: string): string {
   const rounded = Math.round(value * 100) / 100
-  const sign = unit === "€" && rounded > 0 ? "+" : ""
-  return `${sign}${rounded}${unit ?? ""}`
+  const sign = isMoneyUnit(unit) && rounded > 0 ? "+" : ""
+  return `${sign}${rounded}${unitSuffix(unit)}`
 }
 
 export function EvolutionChart({ labels, series, height = 220 }: EvolutionChartProps) {
@@ -53,7 +73,7 @@ export function EvolutionChart({ labels, series, height = 220 }: EvolutionChartP
     )
   }
 
-  // Une unité = une échelle = un panneau. Deux unités différentes (% et €)
+  // Une unité = une échelle = un panneau. Deux unités différentes (% et devise)
   // ne partagent donc plus la même hauteur visuelle (cf. TECH-04).
   const groups = groupSeriesByUnit(visible)
 

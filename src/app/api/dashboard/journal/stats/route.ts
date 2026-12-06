@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "@nba/lib/get-session"
 import { prisma } from "@nba/lib/db"
 import { handleAuthError } from "@nba/lib/auth-utils"
+import { DEFAULT_PNL_CURRENCY } from "@nba/lib/format-currency"
 
 function computeByDay(trades: Array<{ result: string; pnl: unknown; tradedAt: Date; confidence: number | null }>) {
   const map = new Map<string, { count: number; wins: number; pnl: number; confidenceSum: number; confidenceCount: number }>()
@@ -44,7 +45,7 @@ function buildEvolution(byDay: Array<{ date: string; pnl: number; winRate: numbe
   return {
     labels,
     series: [
-      { key: "pnlCum", label: "PnL cumulé", color: "#19c37d", unit: "€", values: pnlCum },
+      { key: "pnlCum", label: "PnL cumulé", color: "#19c37d", unit: DEFAULT_PNL_CURRENCY, values: pnlCum },
       { key: "winRate", label: "Win rate %", color: "#5f7597", unit: "%", values: chronological.map((d) => d.winRate) },
       { key: "confidence", label: "Confiance moy.", color: "#ffb547", unit: "/5", values: chronological.map((d) => d.avgConfidence) },
     ],

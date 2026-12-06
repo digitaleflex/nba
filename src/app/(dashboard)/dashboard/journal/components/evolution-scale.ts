@@ -7,7 +7,7 @@ export interface Scale {
 
 /**
  * Échelle d'un panneau : uniquement les séries de **même unité**. Deux unités
- * différentes (%, €, /5) ne doivent jamais partager une échelle (cf. TECH-04).
+ * différentes (%, devise, /5) ne doivent jamais partager une échelle (cf. TECH-04).
  */
 export function groupSeriesByUnit(series: EvolutionSeries[]): Map<string, EvolutionSeries[]> {
   const groups = new Map<string, EvolutionSeries[]>()
