@@ -163,7 +163,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
                     setPlusOpen(false)
                     confirm({
                       title: "Voulez-vous vous déconnecter ?",
-                      description: "Vous devrez vous reconnecter pour accéder à votre compte.",
+                      description: "Tu devras te reconnecter pour accéder à ton compte.",
                       confirmLabel: "Se déconnecter",
                       onConfirm: logout,
                     })
@@ -192,7 +192,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
               onClick={() =>
                 confirm({
                   title: "Voulez-vous vous déconnecter ?",
-                  description: "Vous devrez vous reconnecter pour accéder à votre compte.",
+                  description: "Tu devras te reconnecter pour accéder à ton compte.",
                   confirmLabel: "Se déconnecter",
                   onConfirm: logout,
                 })

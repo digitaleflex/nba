@@ -17,7 +17,7 @@ export default function NotFoundPage() {
           <p className="text-lg font-semibold">Page introuvable</p>
           <p className="text-sm text-muted-foreground">
             La page que vous recherchez n&rsquo;existe pas ou a été déplacée.
-            Vérifiez l&rsquo;URL ou retournez à l&rsquo;accueil.
+            Vérifie l&rsquo;URL ou retourne à l&rsquo;accueil.
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">

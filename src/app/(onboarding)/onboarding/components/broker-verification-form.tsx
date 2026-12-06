@@ -5,8 +5,8 @@ import { Button, Card, CardContent, Input } from "@nba/design-system"
 import { Video, Upload, ArrowRight, Loader2 } from "lucide-react"
 
 const VIDEO_GUIDELINES = [
-  "Montrez votre visage clairement face caméra",
-  "Énoncez distinctement votre nom et le numéro de compte broker",
+  "Montre ton visage clairement face caméra",
+  "Énonce distinctement ton nom et le numéro de compte broker",
   "Durée recommandée : entre 5 et 15 secondes",
   "Vidéo de bonne qualité, nette et bien éclairée",
 ]
@@ -48,7 +48,7 @@ export function BrokerVerificationForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!videoFile) {
-      setError("Veuillez sélectionner une vidéo")
+      setError("Sélectionne une vidéo")
       return
     }
 
@@ -80,7 +80,7 @@ export function BrokerVerificationForm({
         <div>
           <h2 className="text-lg font-semibold">Vérification Broker</h2>
           <p className="text-sm text-muted-foreground">
-            Fournissez les informations de votre compte de trading
+            Fournis les informations de ton compte de trading
           </p>
         </div>
       </div>
@@ -98,7 +98,7 @@ export function BrokerVerificationForm({
                 required
                 className="h-9 w-full rounded-lg border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 text-foreground transition-all duration-200"
               >
-                <option value="" disabled className="text-muted-foreground">Sélectionnez votre broker</option>
+                <option value="" disabled className="text-muted-foreground">Sélectionne ton broker</option>
                 <option value="Deriv">Deriv (Indices)</option>
                 <option value="Exness">Exness</option>
               </select>
@@ -107,7 +107,7 @@ export function BrokerVerificationForm({
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-foreground">Numéro de compte</label>
               <Input
-                placeholder="Votre identifiant de compte"
+                placeholder="Ton identifiant de compte"
                 value={accountId}
                 onChange={(e) => setAccountId(e.target.value)}
                 required

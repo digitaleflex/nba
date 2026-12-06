@@ -20,7 +20,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <h1 className="text-2xl font-bold tracking-tight">500</h1>
           <p className="text-lg font-semibold">Erreur serveur</p>
           <p className="text-sm text-muted-foreground">
-            Une erreur inattendue est survenue de notre côté. Pas d&rsquo;inquiétude, vos données sont en sécurité. Nous rétablissons l&rsquo;accès automatiquement.
+            Une erreur inattendue est survenue de notre côté. Pas d&rsquo;inquiétude, tes données sont en sécurité. Nous rétablissons l&rsquo;accès automatiquement.
           </p>
           {error.digest && (
             <p className="text-xs text-muted-foreground mt-3 font-mono">

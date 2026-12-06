@@ -40,7 +40,7 @@ export function ModerationTab() {
       } else {
         toast.error("Erreur lors du bannissement")
       }
-    } catch { toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.") }
+    } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") }
     finally { setBanning(false) }
   }
 
@@ -55,7 +55,7 @@ export function ModerationTab() {
       })
       if (res.ok) { toast.success(`${email} réhabilité`); fetchBans() }
       else toast.error("Échec de l'action. Réessayez.")
-    } catch { toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.") }
+    } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") }
   }
 
   return (

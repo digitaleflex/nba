@@ -118,7 +118,7 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
                           const result = await action.onClick()
                           if (result !== false) dismiss(suggestion.id)
                         } catch {
-                          toast.error("Action impossible. Vérifiez votre connexion.")
+                          toast.error("Action impossible. Vérifie ta connexion.")
                         }
                       }}
                       className={cn(

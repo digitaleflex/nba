@@ -202,7 +202,7 @@ export default function MessagesPage() {
         loadConversations()
       } else {
         setMessages((prev) => prev.map((m) => (m.id === tempId ? { ...m, sendFailed: true } : m)))
-        toast.error("Échec de l'envoi du message. Cliquez sur Réessayer.")
+        toast.error("Échec de l'envoi du message. Clique sur Réessayer.")
       }
     },
     [selectedId, sending, myId, emit, appendMessage, loadConversations, quoted],
@@ -224,7 +224,7 @@ export default function MessagesPage() {
         loadConversations()
       } else {
         setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, sendFailed: true } : m)))
-        toast.error("Échec de l'envoi. Veuillez réessayer.")
+        toast.error("Échec de l'envoi. Réessaie.")
       }
     },
     [setSending, loadConversations],

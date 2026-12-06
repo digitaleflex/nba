@@ -249,8 +249,8 @@ export default function MaintenancePage() {
             <Sparkles className="size-4" />
           </span>
           <p className="text-xs leading-5 text-slate-300">
-            Vos données sont en sécurité. La mise à jour est automatique —<br className="hidden sm:inline" />
-            <span className="text-slate-400">aucune action n’est requise de votre part.</span>
+            Tes données sont en sécurité. La mise à jour est automatique —<br className="hidden sm:inline" />
+            <span className="text-slate-400">aucune action n’est requise de ta part.</span>
           </p>
         </div>
       </div>

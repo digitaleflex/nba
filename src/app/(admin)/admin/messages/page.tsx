@@ -204,7 +204,7 @@ export default function AdminMessagesPage() {
         loadConversations()
       } else {
         setMessages((prev) => prev.map((m) => (m.id === tempId ? { ...m, sendFailed: true } : m)))
-        toast.error("Échec de l'envoi du message. Cliquez sur Réessayer.")
+        toast.error("Échec de l'envoi du message. Clique sur Réessayer.")
       }
     },
     // eslint-disable-next-line react-hooks/preserve-manual-memoization
@@ -227,7 +227,7 @@ export default function AdminMessagesPage() {
         loadConversations()
       } else {
         setMessages((prev) => prev.map((m) => (m.id === msg.id ? { ...m, sendFailed: true } : m)))
-        toast.error("Échec de l'envoi. Veuillez réessayer.")
+        toast.error("Échec de l'envoi. Réessaie.")
       }
     },
     [setSending, loadConversations],
@@ -713,7 +713,7 @@ export default function AdminMessagesPage() {
                   value={newText}
                   onChange={(e) => setNewText(e.target.value)}
                   rows={3}
-                  placeholder="Votre message..."
+                  placeholder="Ton message..."
                   className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
                 />
                 <div className="flex justify-end gap-2">

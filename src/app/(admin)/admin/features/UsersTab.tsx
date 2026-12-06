@@ -144,7 +144,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center"><EmptyState icon={Search} title="Aucun membre trouvé" description="Essayez de modifier votre recherche." /></td>
+                  <td colSpan={6} className="py-12 text-center"><EmptyState icon={Search} title="Aucun membre trouvé" description="Essaie de modifier ta recherche." /></td>
                 </tr>
               )}
             </tbody>
@@ -159,7 +159,7 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
             ) : membersError ? (
               <p role="alert" className="text-xs text-rose-600 text-center py-8">Erreur de chargement. <button className="underline cursor-pointer min-h-[44px] px-2" onClick={fetchMembers}>Réessayer</button></p>
             ) : members.length === 0 ? (
-              <EmptyState icon={Search} title="Aucun membre trouvé" description="Essayez de modifier votre recherche." />
+              <EmptyState icon={Search} title="Aucun membre trouvé" description="Essaie de modifier ta recherche." />
             ) : (
               members.map((member) => (
                 <Card key={member.id} className="border-border/60 bg-card">

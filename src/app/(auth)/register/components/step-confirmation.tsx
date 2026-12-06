@@ -51,7 +51,7 @@ export function StepConfirmation({
     <form onSubmit={handleSubmit}>
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground text-center">
-          Verifiez vos informations avant de finaliser
+          Vérifie tes informations avant de finaliser
         </p>
         <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-3 text-sm">
           <div className="flex items-center gap-2">
@@ -100,7 +100,7 @@ export function StepConfirmation({
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          En creant votre compte, vous acceptez nos{" "}
+          En créant ton compte, tu acceptes nos{" "}
           <Link href="/cgu" className="text-primary hover:text-primary/80">Conditions Generales</Link>{" "}
           et notre{" "}
           <Link href="/privacy" className="text-primary hover:text-primary/80">Politique de confidentialite</Link>.

@@ -81,7 +81,7 @@ export function EmailVerificationStep({
           Bienvenue
         </h1>
         <p className="text-sm text-muted-foreground">
-          Vérifiez votre email pour activer votre compte.
+          Vérifie ton email pour activer ton compte.
         </p>
       </div>
 

@@ -57,7 +57,7 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
     <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       <PageHeader
         title="Vérifications Broker"
-        description="Vérifiez la liaison de compte broker des utilisateurs avec les vidéos fournies."
+        description="Vérifie la liaison de compte broker des utilisateurs avec les vidéos fournies."
         actions={
         <FilterPills
           options={[

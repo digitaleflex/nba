@@ -155,7 +155,7 @@ export default function AdminSupportPage() {
                 </p>
                 <textarea
                   className="min-h-28 w-full rounded-lg border border-border bg-background p-3 text-sm text-foreground resize-y focus:outline-none focus:border-primary/50"
-                  placeholder="Votre réponse sera envoyée par email au membre..."
+                  placeholder="Ta réponse sera envoyée par email au membre..."
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                 />

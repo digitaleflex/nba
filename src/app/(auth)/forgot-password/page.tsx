@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
     e.preventDefault()
     setError("")
     if (!isValidEmail(email)) {
-      setError("Veuillez saisir une adresse email valide.")
+      setError("Saisis une adresse email valide.")
       return
     }
     setLoading(true)
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
             <CardContent className="pt-6 text-center">
               <p className="text-sm text-muted-foreground mb-4">
-                Vérifiez votre boîte de réception et suivez les instructions.
+                Vérifie ta boîte de réception et suis les instructions.
               </p>
               <Link
                 href="/login"

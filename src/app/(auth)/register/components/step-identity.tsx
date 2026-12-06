@@ -24,7 +24,7 @@ export function StepIdentity({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground text-center">Commençons par votre identité</p>
+      <p className="text-sm text-muted-foreground text-center">Commençons par ton identité</p>
       <div className="space-y-1.5">
         <label htmlFor="firstName" className="text-sm font-medium text-foreground">Prénom</label>
         <Input
@@ -59,7 +59,7 @@ export function StepIdentity({
       </div>
       {!isValid && (
         <p className="text-xs text-muted-foreground text-center">
-          Indiquez votre prénom et votre nom (2 caractères minimum) pour continuer.
+          Indique ton prénom et ton nom (2 caractères minimum) pour continuer.
         </p>
       )}
     </div>

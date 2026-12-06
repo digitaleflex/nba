@@ -91,7 +91,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
         const err = await res.json()
         toast.error(err.error ?? "Erreur")
       }
-    } catch { toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.") } finally { setSavingPlan(false) }
+    } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") } finally { setSavingPlan(false) }
   }
 
   const handleDeletePlan = (id: string) => {
@@ -104,7 +104,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
           const res = await fetch(`/api/admin/plans/${id}`, { method: "DELETE" })
           if (res.ok) { toast.success("Plan supprimé"); fetchPlans() }
           else toast.error("Échec de l'action. Réessayez.")
-        } catch { toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.") }
+        } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") }
       },
     })
   }
@@ -141,7 +141,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
                 <div className="space-y-1.5"><label className="text-xs text-muted-foreground uppercase font-bold">Utilisateur</label><Input placeholder="user@exemple.com" className="bg-background border-border text-xs text-foreground" value={settings.smtpUser} onChange={(e) => setSettings((s) => ({ ...s, smtpUser: e.target.value }))} /></div>
                 <div className="space-y-1.5"><label className="text-xs text-muted-foreground uppercase font-bold">Mot de passe</label><Input type="password" placeholder="Laissé vide = inchangé" className="bg-background border-border text-xs text-foreground" value={settings.smtpPass} onChange={(e) => setSettings((s) => ({ ...s, smtpPass: e.target.value }))} /></div>
                 <div className="space-y-1.5"><label className="text-xs text-muted-foreground uppercase font-bold">E-mail expéditeur</label><Input placeholder="noreply@exemple.com" className="bg-background border-border text-xs text-foreground" value={settings.smtpFrom} onChange={(e) => setSettings((s) => ({ ...s, smtpFrom: e.target.value }))} /></div>
-                <Button variant="default" size="sm" className="cursor-pointer" disabled={savingSettings} onClick={async () => { setSavingSettings(true); try { const payload: Record<string, string> = { ...settings }; if (!payload.smtpPass) delete payload.smtpPass; const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); if (res.ok) toast.success("Paramètres SMTP enregistrés."); else toast.error("Erreur.") } catch { toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.") } finally { setSavingSettings(false) } }}>
+                <Button variant="default" size="sm" className="cursor-pointer" disabled={savingSettings} onClick={async () => { setSavingSettings(true); try { const payload: Record<string, string> = { ...settings }; if (!payload.smtpPass) delete payload.smtpPass; const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); if (res.ok) toast.success("Paramètres SMTP enregistrés."); else toast.error("Erreur.") } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") } finally { setSavingSettings(false) } }}>
                   {savingSettings ? <><Loader2 className="size-4 mr-2 animate-spin" />Enregistrement...</> : "Enregistrer"}
                 </Button>
               </>
@@ -165,7 +165,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
         {loadingPlans ? (
           <div className="py-10 flex justify-center"><Loader2 className="animate-spin text-primary" /></div>
         ) : plans.length === 0 ? (
-          <EmptyState icon={Package} title="Aucun plan d'abonnement" description="Créez votre premier plan pour proposer des abonnements." action={{ label: "Ajouter un plan", onClick: () => setEditingPlan(newPlan()) }} />
+          <EmptyState icon={Package} title="Aucun plan d'abonnement" description="Crée ton premier plan pour proposer des abonnements." action={{ label: "Ajouter un plan", onClick: () => setEditingPlan(newPlan()) }} />
         ) : (
           <div className="space-y-2">
             {plans.map((plan) => (

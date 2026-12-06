@@ -242,7 +242,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
   async function confirmReject() {
     if (!rejectTarget) return
     if (!rejectReason) {
-      toast.error("Veuillez sélectionner un motif de refus.")
+      toast.error("Sélectionne un motif de refus.")
       return
     }
     invalidate()

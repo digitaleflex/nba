@@ -45,7 +45,7 @@ export function StepSecurity({ password, onChangePassword, confirmPassword, onCh
               <HelpCircle className="size-4 text-muted-foreground hover:text-foreground cursor-help" />
             </TooltipTrigger>
             <TooltipContent>
-              Utilisez au moins {MIN_PASSWORD_LENGTH} caractères avec majuscule, minuscule, chiffre et caractère spécial pour sécuriser votre compte.
+              Utilise au moins {MIN_PASSWORD_LENGTH} caractères avec majuscule, minuscule, chiffre et caractère spécial pour sécuriser ton compte.
             </TooltipContent>
           </Tooltip>
         }
@@ -53,7 +53,7 @@ export function StepSecurity({ password, onChangePassword, confirmPassword, onCh
 
       <PasswordField
         label="Confirmer le mot de passe"
-        placeholder="Retapez votre mot de passe"
+        placeholder="Retape ton mot de passe"
         value={confirmPassword}
         onChange={(e) => onChangeConfirmPassword(e.target.value)}
         autoComplete="new-password"

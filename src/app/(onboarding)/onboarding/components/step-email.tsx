@@ -101,7 +101,7 @@ export function StepEmail({ onNext }: StepEmailProps) {
         </div>
         <div>
           <h2 className="text-lg font-semibold">Vérification de l'email</h2>
-          <p className="text-sm text-muted-foreground">Sécurisez votre compte en validant votre adresse</p>
+          <p className="text-sm text-muted-foreground">Sécurise ton compte en validant ton adresse</p>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export function StepEmail({ onNext }: StepEmailProps) {
           ) : (
             <div className="space-y-4">
               <div className="rounded-lg bg-primary/5 p-4 text-sm border border-primary/20">
-                Code envoyé ! Veuillez vérifier votre boîte de réception (et vos spams).
+                Code envoyé ! Vérifie ta boîte de réception (et tes spams).
               </div>
               
               <div className="space-y-2">

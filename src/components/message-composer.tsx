@@ -158,7 +158,7 @@ export function MessageComposer({
     e.target.value = ""
     if (!file) return
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      setError("Format non supporté. Utilisez JPEG, PNG, WebP, GIF, MP4 ou WebM.")
+      setError("Format non supporté. Utilise JPEG, PNG, WebP, GIF, MP4 ou WebM.")
       return
     }
     setError(null)

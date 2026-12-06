@@ -18,8 +18,8 @@ export default function LoginPage() {
   const [touched, setTouched] = useState<Record<string, boolean>>({})
 
   const errors: Record<string, string> = {}
-  if (!email.trim()) errors.email = "Veuillez saisir votre email."
-  if (!password) errors.password = "Veuillez saisir votre mot de passe."
+  if (!email.trim()) errors.email = "Saisis ton email."
+  if (!password) errors.password = "Saisis ton mot de passe."
 
   function handleBlur(field: string) {
     setTouched((prev) => ({ ...prev, [field]: true }))
@@ -75,7 +75,7 @@ export default function LoginPage() {
       // le middleware lit le nouveau cookie.
       window.location.href = "/dashboard"
     } catch (e) {
-      setError("Impossible de contacter le serveur. Vérifiez votre connexion internet.")
+      setError("Impossible de contacter le serveur. Vérifie ta connexion internet.")
       setLoading(false)
     }
   }
@@ -89,7 +89,7 @@ export default function LoginPage() {
             <span className="text-primary">Never</span>BrokeAgain
           </h1>
           <p className="text-sm text-muted-foreground">
-            Connectez-vous à votre tableau de bord
+            Connecte-toi à ton tableau de bord
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function LoginPage() {
                   >
                     Mot de passe oublié ? <HelpCircle className="size-3" />
                   </TooltipTrigger>
-                  <TooltipContent>Recevez un lien de réinitialisation par email.</TooltipContent>
+                  <TooltipContent>Reçois un lien de réinitialisation par email.</TooltipContent>
                 </Tooltip>
               </div>
             </CardContent>

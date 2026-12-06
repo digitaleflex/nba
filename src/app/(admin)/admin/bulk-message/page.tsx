@@ -9,21 +9,21 @@ const PLACEHOLDER_MESSAGE = `Bonjour {prenom}, 👋
 
 J'ai une très bonne nouvelle pour vous.
 
-À partir d'aujourd'hui, vous avez un canal de communication direct avec l'équipe d'administration, directement dans votre espace membre.
+À partir d'aujourd'hui, tu as un canal de communication direct avec l'équipe d'administration, directement dans ton espace membre.
 
 Ce que ça change :
 
 🚀 Plus besoin de tickets.
-Plus de formulaires, plus d'attente. Vous écrivez, on répond.
+Plus de formulaires, plus d'attente. Tu écris, on répond.
 
 ⚡ Des réponses plus rapides.
 Une question sur un signal ? Un souci technique ? Un conseil ? Écrivez-nous.
 
 🔒 100% privé.
-Vos échanges sont strictement confidentiels. Seul vous et l'admin les voyez.
+Tes échanges sont strictement confidentiels. Seuls toi et l'admin les voient.
 
 Comment ça marche ?
-Cliquez sur 📩 Messages dans votre menu. La conversation est déjà ouverte. Vous n'avez qu'à écrire.
+Clique sur 📩 Messages dans ton menu. La conversation est déjà ouverte. Tu n'as qu'à écrire.
 
 Ce canal est réservé aux membres de nos groupes — vous faites partie de la famille NBA, et on tient à chaque membre.
 
@@ -122,7 +122,7 @@ export default function BulkMessagePage() {
     <Page className="max-w-3xl mx-auto py-6 px-4" gap={6}>
       <PageHeader
         title="Messagerie groupée"
-        description="Envoyez un message privé individuel à tous les membres approuvés de vos groupes."
+        description="Envoyez un message privé individuel à tous les membres approuvés de tes groupes."
       />
 
       {/* Result screen */}
@@ -210,7 +210,7 @@ export default function BulkMessagePage() {
                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setContent(e.target.value)}
                 rows={14}
                 className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 resize-y font-mono"
-                placeholder="Votre message..."
+                placeholder="Ton message..."
               />
 
               <div className="flex items-center gap-2">

@@ -1,23 +1,23 @@
 # Glossaire, voix et ton
 
-> **Décision actée (11 nov. 2026) : vouvoiement partout côté membre.** L'espace admin suit la même règle.
+> **Décision actée (#415, déc. 2026) : tutoiement partout** (membre comme admin). Restent au vouvoiement : mentions légales (CGU, confidentialité, cookies, risques) et modèles d'e-mails (issue séparée).
 > Un seul nom par fonctionnalité : **le libellé du menu = le titre de la page = le titre mobile = le fil d'Ariane**.
 
 ## 1. Voix et ton
 
 | Règle | Exemple |
 |---|---|
-| Phrases : **vous**, jamais **tu** | « Votre journal est vide. » |
-| Boutons et descriptions d'action : **infinitif** | « Enregistrer une entrée », « Noter votre état d'esprit » |
-| Impératif seulement au **vous** | « Essayez d'autres termes de recherche. » |
-| Messages d'erreur : ce qui s'est passé + ce qu'il faut faire | « Impossible de charger vos statistiques. Réessayez dans un instant. » |
+| Phrases : **tu**, jamais **vous** | « Ton journal est vide. » |
+| Boutons et descriptions d'action : **infinitif** | « Enregistrer une entrée », « Noter ton état d'esprit » |
+| Impératif seulement au **tu** | « Essaie d'autres termes de recherche. » |
+| Messages d'erreur : ce qui s'est passé + ce qu'il faut faire | « Impossible de charger tes statistiques. Réessaie dans un instant. » |
 | Pas de jargon technique ni d'identifiant brut | « Paiement en attente », pas `PAYMENT_PENDING` |
 | Accents obligatoires, y compris en majuscules | « ÉVÉNEMENTS », pas « EVENEMENTS » |
 | Pas d'anglicisme quand un mot français existe | « Risque (%) », pas « Risk (%) » |
 
-### Réécritures à appliquer (chaînes réelles au 11 nov. 2026)
+### Réécritures appliquées (#415, déc. 2026 — inversion du vouvoiement)
 
-| Fichier | Avant | Après |
+| Fichier | Avant (vouvoiement) | Après (tutoiement) |
 |---|---|---|
 | `dashboard/journal/components/trade-list.tsx:116` | Essaie d'autres termes de recherche. / Enregistre ton premier trade… | Essayez d'autres termes de recherche. / Enregistrez votre premier trade… |
 | `dashboard/journal/components/stats-dashboard.tsx:73` | Impossible de charger tes statistiques. | Impossible de charger vos statistiques. |

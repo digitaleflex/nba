@@ -447,7 +447,7 @@ export default function NotificationsPage() {
 
               <p className="text-xs text-muted-foreground leading-relaxed">
                 🔊 Ce son joue <strong>quand l'application est ouverte</strong>. En arrière-plan ou écran verrouillé,
-                votre téléphone utilise <strong>sa sonnerie ou sa vibration par défaut</strong>.
+                ton téléphone utilise <strong>sa sonnerie ou sa vibration par défaut</strong>.
               </p>
 
               {/* Volume slider */}
@@ -612,7 +612,7 @@ export default function NotificationsPage() {
                     Respecter mes heures de silence aussi pour les signaux
                     <span className="block text-xs text-muted-foreground">
                       Décoché par défaut : un signal vous alerte toujours, même la nuit, pour ne pas manquer une opportunité.
-                      Les autres notifications respectent la plage choisie (heure de votre profil).
+                      Les autres notifications respectent la plage choisie (heure de ton profil).
                     </span>
                   </span>
                 </label>

@@ -14,7 +14,7 @@ export default function VerifyDevicePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!code.trim()) {
-      toast.error("Veuillez saisir un code")
+      toast.error("Saisis un code")
       return
     }
     setSubmitting(true)
