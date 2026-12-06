@@ -73,7 +73,7 @@ export function JournalInsights() {
             }}
             className="ml-auto"
           >
-            <RefreshCw className="size-3.5" />
+            <RefreshCw className="size-4" />
             Réessayer
           </Button>
         </CardContent>
@@ -104,7 +104,7 @@ export function JournalInsights() {
           <ul className="space-y-1">
             {data.strengths.map((s, i) => (
               <li key={i} className="flex items-start gap-1.5 text-xs text-success">
-                <TrendingUp className="size-3.5 shrink-0 mt-0.5" />
+                <TrendingUp className="size-4 shrink-0 mt-0.5" />
                 {s}
               </li>
             ))}
@@ -115,7 +115,7 @@ export function JournalInsights() {
           <ul className="space-y-1">
             {data.warnings.map((w, i) => (
               <li key={i} className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
-                <TriangleAlert className="size-3.5 shrink-0 mt-0.5" />
+                <TriangleAlert className="size-4 shrink-0 mt-0.5" />
                 {w}
               </li>
             ))}

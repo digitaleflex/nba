@@ -57,7 +57,7 @@ export function DeveloperConsole() {
         </div>
         <div className="flex items-center gap-2">
           {isDegraded && <Badge className="text-xs bg-red-500/10 text-red-500 border-red-500/20">⚠ Circuits dégradés</Badge>}
-          <Button size="sm" variant="outline" onClick={loadAll}><RefreshCw className="size-3.5 mr-1" /> Rafraîchir</Button>
+          <Button size="sm" variant="outline" onClick={loadAll}><RefreshCw className="size-4 mr-1" /> Rafraîchir</Button>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export function DeveloperConsole() {
           { id: "api", label: "API & Circuits", icon: Activity },
         ].map(t => (
           <button key={t.id} onClick={() => setTab(t.id as any)} className={`px-4 py-2 text-xs rounded-t-lg border-b-2 transition-colors cursor-pointer ${tab === t.id ? "border-primary text-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-            <t.icon className="size-3.5 inline mr-1.5" />{t.label}
+            <t.icon className="size-4 inline mr-1.5" />{t.label}
           </button>
         ))}
       </div>

@@ -62,10 +62,10 @@ export default function DevicesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Button size="sm" variant="outline" onClick={() => void test()}>
-                    <Send className="size-3.5 mr-1.5" /> Tester
+                    <Send className="size-4 mr-1.5" /> Tester
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => void remove(d.id)}>
-                    <Trash2 className="size-3.5" />
+                    <Trash2 className="size-4" />
                   </Button>
                 </div>
               </CardContent>

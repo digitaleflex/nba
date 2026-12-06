@@ -94,7 +94,7 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
             Autorisez les notifications dans les réglages de votre navigateur/OS, puis revenez ici.
           </p>
           <Button size="sm" variant="outline" onClick={() => void recheck()}>
-            <RefreshCw className="size-3.5 mr-1.5" /> J'ai changé le réglage
+            <RefreshCw className="size-4 mr-1.5" /> J'ai changé le réglage
           </Button>
         </CardContent>
       </Card>
@@ -132,14 +132,14 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
           <>
             <div className="flex items-center gap-2">
               <Button size="sm" variant="outline" onClick={() => void handleTest()} disabled={testing}>
-                {testing ? <Loader2 className="size-3.5 animate-spin mr-1.5" /> : <Send className="size-3.5 mr-1.5" />}
+                {testing ? <Loader2 className="size-4 animate-spin mr-1.5" /> : <Send className="size-4 mr-1.5" />}
                 Envoyer une alerte de test
               </Button>
               {testResult && <span className="text-xs text-muted-foreground">{testResult}</span>}
             </div>
             {testResult === "Rien reçu" || testResult?.startsWith("Rien reçu") ? (
               <div className="space-y-1 text-xs text-muted-foreground">
-                <p className="font-medium flex items-center gap-1.5"><AlertTriangle className="size-3.5 text-amber-500" /> Vérifications :</p>
+                <p className="font-medium flex items-center gap-1.5"><AlertTriangle className="size-4 text-amber-500" /> Vérifications :</p>
                 <ul className="list-disc pl-5 space-y-0.5">
                   <li>Permission de notification accordée</li>
                   <li>Abonnement serveur présent (statut)</li>

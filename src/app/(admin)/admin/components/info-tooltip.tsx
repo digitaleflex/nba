@@ -38,7 +38,7 @@ export function InfoTooltip({
             />
           }
         >
-          <Icon className="size-3.5" />
+          <Icon className="size-4" />
         </TooltipTrigger>
         <TooltipContent side={side} className="max-w-[260px] leading-relaxed text-left">
           {content}

@@ -146,7 +146,7 @@ export default async function DashboardPage() {
                 </div>
                 <Link href="/dashboard/journal">
                   <Button variant="outline" size="sm" className="gap-1.5">
-                    Ouvrir <ArrowRight className="size-3.5" />
+                    Ouvrir <ArrowRight className="size-4" />
                   </Button>
                 </Link>
               </div>

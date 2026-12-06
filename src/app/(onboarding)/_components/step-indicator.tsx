@@ -38,7 +38,7 @@ export function StepIndicator({
                   isUpcoming && "bg-muted text-muted-foreground",
                 )}
               >
-                {isCompleted ? <Check className="size-3.5" /> : i + 1}
+                {isCompleted ? <Check className="size-4" /> : i + 1}
               </div>
               <span
                 className={cn(

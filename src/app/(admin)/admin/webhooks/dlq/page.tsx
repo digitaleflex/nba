@@ -73,7 +73,7 @@ export default function DlqPage() {
         description="Events Resend qui ont echoue dans le traitement. A rejouer ou abandonner."
         actions={
           <Button variant="outline" size="sm" onClick={fetchDlq} disabled={loading} className="gap-1.5">
-            <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
+            <RefreshCw className={cn("size-4", loading && "animate-spin")} />
             Rafraichir
           </Button>
         }
@@ -196,9 +196,9 @@ export default function DlqPage() {
                     className="gap-1.5"
                   >
                     {replaying === it.id ? (
-                      <Loader2 className="size-3.5 animate-spin" />
+                      <Loader2 className="size-4 animate-spin" />
                     ) : (
-                      <RotateCcw className="size-3.5" />
+                      <RotateCcw className="size-4" />
                     )}
                     Rejouer
                   </Button>

@@ -73,7 +73,7 @@ export function SignalTableClient({ rows }: { rows: SignalRow[] }) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm">{r.title}</span>
-                  {r.hasImages && <Image className="size-3.5 text-muted-foreground" aria-hidden="true" />}
+                  {r.hasImages && <Image className="size-4 text-muted-foreground" aria-hidden="true" />}
                 </div>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5 flex-wrap">
                   <span>{r.publishedAt ? new Date(r.publishedAt).toLocaleString("fr-FR") : "—"}</span>

@@ -16,11 +16,11 @@ import {
 import type { InboxCategory, InboxItem } from "@nba/lib/services/admin-inbox"
 
 const ACTION_META: Record<InboxItem["actions"][number], { label: string; icon: React.ReactNode; variant?: string }> = {
-  approve: { label: "Approuver", icon: <CheckIcon className="size-3.5" />, variant: "emerald" },
-  reject: { label: "Rejeter", icon: <XIcon className="size-3.5" />, variant: "rose" },
-  snooze: { label: "Snooze", icon: <ClockIcon className="size-3.5" /> },
-  investigate: { label: "Investiguer", icon: <SearchIcon className="size-3.5" /> },
-  dismiss: { label: "Ignorer", icon: <XIcon className="size-3.5" /> },
+  approve: { label: "Approuver", icon: <CheckIcon className="size-4" />, variant: "emerald" },
+  reject: { label: "Rejeter", icon: <XIcon className="size-4" />, variant: "rose" },
+  snooze: { label: "Snooze", icon: <ClockIcon className="size-4" /> },
+  investigate: { label: "Investiguer", icon: <SearchIcon className="size-4" /> },
+  dismiss: { label: "Ignorer", icon: <XIcon className="size-4" /> },
 }
 
 function ItemRow({ item, onAct }: { item: InboxItem; onAct: (item: InboxItem, action: InboxItem["actions"][number]) => void }) {

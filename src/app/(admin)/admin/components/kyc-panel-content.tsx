@@ -123,7 +123,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
               className="w-full gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
               onClick={() => onAction("kyc_approve", { id: data.id, notes })}
             >
-              <Check className="size-3.5" /> Approuver le KYC
+              <Check className="size-4" /> Approuver le KYC
             </Button>
             <Button
               variant="destructive"
@@ -132,7 +132,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
               disabled={!notes.trim()}
               onClick={() => onAction("kyc_reject", { id: data.id, notes: notes || "Refusé" })}
             >
-              <Ban className="size-3.5" /> Refuser
+              <Ban className="size-4" /> Refuser
             </Button>
           </div>
         </div>

@@ -92,7 +92,7 @@ function PaletteContent({
           className="border-0 bg-transparent shadow-none h-8 px-0 text-sm focus-visible:ring-0"
           aria-label="Recherche"
         />
-        {loading && <Loader2 className="size-3.5 animate-spin text-muted-foreground" />}
+        {loading && <Loader2 className="size-4 animate-spin text-muted-foreground" />}
         <kbd className="hidden md:inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-xs text-muted-foreground">
           <span className="text-xs">esc</span>
         </kbd>
@@ -160,7 +160,7 @@ function PaletteContent({
                         }`}
                       >
                         <div className="size-7 rounded bg-accent/10 text-accent flex items-center justify-center shrink-0">
-                          <Megaphone className="size-3.5" />
+                          <Megaphone className="size-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium truncate">{s.title}</p>
@@ -193,7 +193,7 @@ function PaletteContent({
                         }`}
                       >
                         <div className="size-7 rounded bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                          <Zap className="size-3.5" />
+                          <Zap className="size-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium truncate">{a.title}</p>

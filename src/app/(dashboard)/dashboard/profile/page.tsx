@@ -382,7 +382,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label htmlFor="country" className="text-sm font-medium flex items-center gap-1.5">
-                  <MapPin className="size-3.5" /> Pays
+                  <MapPin className="size-4" /> Pays
                 </label>
                 <select
                   id="country"
@@ -399,7 +399,7 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <label htmlFor="language" className="text-sm font-medium flex items-center gap-1.5">
-                  <Languages className="size-3.5" /> Langue
+                  <Languages className="size-4" /> Langue
                 </label>
                 <select
                   id="language"
@@ -418,7 +418,7 @@ export default function ProfilePage() {
               <div className="flex items-center gap-3">
                 {saved && (
                   <span className="flex items-center gap-1 text-xs text-success">
-                    <Check className="size-3.5" />
+                    <Check className="size-4" />
                     Enregistré
                   </span>
                 )}
@@ -488,7 +488,7 @@ export default function ProfilePage() {
               )}
               {passwordSaved && (
                 <p className="text-xs text-success font-medium flex items-center gap-1">
-                  <Check className="size-3.5" /> Mot de passe modifié avec succès
+                  <Check className="size-4" /> Mot de passe modifié avec succès
                 </p>
               )}
 
@@ -549,7 +549,7 @@ export default function ProfilePage() {
               )}
               {emailSaved && (
                 <p className="text-xs text-success font-medium flex items-center gap-1">
-                  <Check className="size-3.5" /> Email modifié avec succès
+                  <Check className="size-4" /> Email modifié avec succès
                 </p>
               )}
 

@@ -157,7 +157,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
             <p className="text-xs text-muted-foreground mt-0.5">Gérez les offres visibles par les membres.</p>
           </div>
           <Button variant="outline" size="sm" className="cursor-pointer" onClick={() => setEditingPlan(newPlan())}>
-            <Plus className="size-3.5 mr-1" />Ajouter
+            <Plus className="size-4 mr-1" />Ajouter
           </Button>
         </div>
 

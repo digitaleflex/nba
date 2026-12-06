@@ -42,7 +42,7 @@ export function StepService({ plans, selectedPlan, onSelectPlan, onNext }: StepS
                   {plan.description && (
                     <Tooltip>
                       <TooltipTrigger>
-                        <HelpCircle className="size-3.5 text-muted-foreground hover:text-foreground" />
+                        <HelpCircle className="size-4 text-muted-foreground hover:text-foreground" />
                       </TooltipTrigger>
                       <TooltipContent>{plan.description}</TooltipContent>
                     </Tooltip>
@@ -54,13 +54,13 @@ export function StepService({ plans, selectedPlan, onSelectPlan, onNext }: StepS
         </Select>
         {loading && (
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" /> Chargement des services…
+            <Loader2 className="size-4 animate-spin" /> Chargement des services…
           </p>
         )}
         {selectedPlan && currentPlan && (
           <div className="flex items-center gap-2 rounded-lg bg-primary/5 px-3 py-2.5 text-sm ring-1 ring-primary/10">
             <div className="flex size-7 items-center justify-center rounded-md bg-primary/10">
-              <TrendingUp className="size-3.5 text-primary" />
+              <TrendingUp className="size-4 text-primary" />
             </div>
             <div className="flex-1">
               <p className="text-xs text-muted-foreground">Service sélectionné</p>

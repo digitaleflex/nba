@@ -110,7 +110,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1">
-                  <Calendar className="size-3.5" />
+                  <Calendar className="size-4" />
                   {signal.publishedAt ? new Date(signal.publishedAt).toLocaleString("fr-FR", {
                     day: "numeric",
                     month: "long",
@@ -121,7 +121,7 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1">
-                  <User className="size-3.5" />
+                  <User className="size-4" />
                   Par : Never Broke Again
                 </span>
               </div>

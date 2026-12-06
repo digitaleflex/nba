@@ -59,7 +59,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold mb-1">Ce qui va se passer</p>
             <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-emerald-500/10">
-                <CheckCircle2 className="size-3.5 text-success" />
+                <CheckCircle2 className="size-4 text-success" />
               </div>
               <div className="text-left">
                 <p className="text-sm font-semibold text-foreground">Validation de ton dossier</p>
@@ -68,7 +68,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
             </div>
             <div className="flex items-start gap-3 p-3 rounded-xl bg-primary/5 border border-primary/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-primary/10">
-                <MessageCircle className="size-3.5 text-primary" />
+                <MessageCircle className="size-4 text-primary" />
               </div>
               <div className="text-left">
                 <p className="text-sm font-semibold text-foreground">Message privé dans ta messagerie</p>
@@ -77,7 +77,7 @@ export function PendingApprovalView({ planName, requestedAt }: PendingApprovalVi
             </div>
             <div className="flex items-start gap-3 p-3 rounded-xl bg-sky-500/5 border border-sky-500/10">
               <div className="flex items-center justify-center size-7 shrink-0 rounded-full bg-sky-500/10">
-                <Mail className="size-3.5 text-sky-500" />
+                <Mail className="size-4 text-sky-500" />
               </div>
               <div className="text-left">
                 <p className="text-sm font-semibold text-foreground">Email de confirmation</p>

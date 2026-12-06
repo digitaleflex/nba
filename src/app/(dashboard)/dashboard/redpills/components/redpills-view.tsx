@@ -48,7 +48,7 @@ function RedpillCard({ pill, onRead }: { pill: RedpillData; onRead: (id: string)
       )}
       <CardContent className="p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
-          <Flame className="size-3.5 text-orange-500 shrink-0" />
+          <Flame className="size-4 text-orange-500 shrink-0" />
           <span className="font-semibold text-foreground">{pill.title}</span>
           {pill.format && FORMAT_LABEL[pill.format] && (
             <Badge variant="outline" className="text-xs">{FORMAT_LABEL[pill.format]}</Badge>
@@ -60,7 +60,7 @@ function RedpillCard({ pill, onRead }: { pill: RedpillData; onRead: (id: string)
           )}
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Clock className="size-3.5 shrink-0" />
+          <Clock className="size-4 shrink-0" />
           <span>
             {new Date(pill.publishedAt).toLocaleDateString("fr-FR", {
               day: "numeric",
@@ -91,7 +91,7 @@ function RedpillCard({ pill, onRead }: { pill: RedpillData; onRead: (id: string)
         {pill.audioUrl && (
           <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Volume2 className="size-3.5" />
+              <Volume2 className="size-4" />
               Note vocale d&apos;Emerson
             </div>
             <audio

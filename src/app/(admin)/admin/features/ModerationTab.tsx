@@ -98,7 +98,7 @@ export function ModerationTab() {
               className="bg-rose-600 hover:bg-rose-700 text-white shrink-0"
               size="sm"
             >
-              {banning ? <RefreshCw className="size-3.5 animate-spin" /> : <UserX className="size-3.5" />}
+              {banning ? <RefreshCw className="size-4 animate-spin" /> : <UserX className="size-4" />}
               Bannir
             </Button>
           </div>

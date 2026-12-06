@@ -120,7 +120,7 @@ export function TradeCard({ trade, onDelete }: { trade: Trade; onDelete: () => v
               <span className="flex items-center gap-1">
                 {trade.tags.slice(0, 3).map(t => (
                   <span key={t} className="inline-flex items-center gap-0.5 rounded-full bg-primary/5 px-1.5 py-0.5 text-xs text-primary/70">
-                    <Tag className="size-2.5" />
+                    <Tag className="size-3" />
                     {t}
                   </span>
                 ))}

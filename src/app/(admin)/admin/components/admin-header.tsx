@@ -123,7 +123,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-2.5 px-3 py-1.5 w-64 text-left text-xs text-muted-foreground rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/50 hover:border-border transition-all select-none cursor-pointer"
         >
-          <Search className="size-3.5 text-muted-foreground" />
+          <Search className="size-4 text-muted-foreground" />
           <span>Rechercher...</span>
           <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-background px-1.5 font-mono text-xs font-medium text-muted-foreground shadow-sm">
             <span className="text-xs">⌘</span>K
@@ -149,7 +149,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
               {user.image ? (
                 <img src={user.image} alt={user.name} loading="lazy" decoding="async" className="size-full rounded-full object-cover" />
               ) : (
-                <User className="size-3.5 text-primary" />
+                <User className="size-4 text-primary" />
               )}
             </div>
             <span className="text-xs font-semibold text-foreground select-none">{user.name}</span>
@@ -167,7 +167,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
             className="w-full max-w-lg rounded-2xl border bg-card text-card-foreground shadow-2xl overflow-hidden border-border/60 shadow-black/10 animate-in zoom-in-95 duration-150"
           >
             <div className="flex items-center gap-3 px-4 border-b border-border/60">
-              <Search className="size-4.5 text-muted-foreground shrink-0" />
+              <Search className="size-4 text-muted-foreground shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -182,7 +182,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                 aria-autocomplete="list"
                 aria-activedescendant={focusedIndex >= 0 ? `search-option-${focusedIndex}` : undefined}
               />
-              {loading && <Loader2 className="size-4.5 text-muted-foreground animate-spin shrink-0" />}
+              {loading && <Loader2 className="size-4 text-muted-foreground animate-spin shrink-0" />}
             </div>
 
             <div id="search-results" className="max-h-[350px] overflow-y-auto p-2" role="listbox" aria-label="Résultats de recherche" tabIndex={0}>
@@ -202,7 +202,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                               <p className="font-semibold">{u.name}</p>
                               <p className="text-xs text-muted-foreground">{u.email}</p>
                             </div>
-                            <ArrowRight className="size-3.5 text-muted-foreground" />
+                            <ArrowRight className="size-4 text-muted-foreground" />
                           </button>
                         ))}
                       </div>
@@ -235,7 +235,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                               <p className="font-semibold">{k.user.name}</p>
                               <p className="text-xs text-muted-foreground">{k.documentType} • {k.status}</p>
                             </div>
-                            <ArrowRight className="size-3.5 text-muted-foreground" />
+                            <ArrowRight className="size-4 text-muted-foreground" />
                           </button>)
                         })}
                       </div>

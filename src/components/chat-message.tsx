@@ -281,7 +281,7 @@ export function ChatMessage({
               title="Réagir"
               className="flex size-9 md:size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-foreground"
             >
-              <Smile className="size-3.5" />
+              <Smile className="size-4" />
             </button>
             {showEmoji && (
               <div className="absolute bottom-8 z-10 flex gap-1 rounded-full border border-border bg-background p-1 shadow-md">
@@ -302,7 +302,7 @@ export function ChatMessage({
             title="Citer"
             className="flex size-9 md:size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-foreground"
           >
-            <Quote className="size-3.5" />
+            <Quote className="size-4" />
           </button>
           {onReport && (
             <button
@@ -310,7 +310,7 @@ export function ChatMessage({
               title="Signaler"
               className="flex size-9 md:size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-destructive"
             >
-              <Flag className="size-3.5" />
+              <Flag className="size-4" />
             </button>
           )}
           {isMine && (
@@ -322,7 +322,7 @@ export function ChatMessage({
               title="Modifier"
               className="flex size-9 md:size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-foreground"
             >
-              <Pencil className="size-3.5" />
+              <Pencil className="size-4" />
             </button>
           )}
           <button
@@ -330,7 +330,7 @@ export function ChatMessage({
             title="Supprimer"
             className="flex size-9 md:size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground hover:text-destructive"
           >
-            <Trash2 className="size-3.5" />
+            <Trash2 className="size-4" />
           </button>
         </div>
       )}

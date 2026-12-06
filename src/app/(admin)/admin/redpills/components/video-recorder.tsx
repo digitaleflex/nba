@@ -158,12 +158,12 @@ export function VideoRecorder({ onDone, onCancel }: VideoRecorderProps) {
           <div className="flex gap-2">
             {!recording ? (
               <Button size="sm" onClick={startRec} disabled={starting}>
-                {starting ? <Loader2 className="size-3.5 animate-spin mr-1" /> : <Video className="size-3.5 mr-1" />}
+                {starting ? <Loader2 className="size-4 animate-spin mr-1" /> : <Video className="size-4 mr-1" />}
                 {starting ? "Caméra…" : "Enregistrer"}
               </Button>
             ) : (
               <Button size="sm" onClick={stopRec}>
-                <Square className="size-3.5 mr-1" />
+                <Square className="size-4 mr-1" />
                 Stopper ({formatTime(seconds)})
               </Button>
             )}

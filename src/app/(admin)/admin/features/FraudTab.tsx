@@ -151,7 +151,7 @@ export function FraudTab() {
           <h1 className="text-xl font-bold tracking-tight">Anti-Fraude</h1>
           <p className="text-xs text-muted-foreground mt-1">Lutte contre la fraude et les abus</p>
         </div>
-        <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-3.5 mr-1" /> Actualiser</Button>
+        <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-4 mr-1" /> Actualiser</Button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -182,7 +182,7 @@ export function FraudTab() {
               const { id } = await search.json()
               await reactivateUser(id)
               setReactivateEmail("")
-            }}><RefreshCw className="size-3.5 mr-1" /> Reactiver</Button>
+            }}><RefreshCw className="size-4 mr-1" /> Reactiver</Button>
           </div>
         </CardContent></Card>
 
@@ -190,14 +190,14 @@ export function FraudTab() {
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Appliquer un protocole de sécurité</h3>
           <div className="flex gap-2">
             <input className="flex-1 px-3 py-2 text-sm rounded-lg border bg-background" placeholder="Email" value={searchEmail} onChange={e => setSearchEmail(e.target.value)} />
-            <Button size="sm" variant="outline" onClick={searchUserFn} aria-label="Rechercher"><Search className="size-3.5" /></Button>
+            <Button size="sm" variant="outline" onClick={searchUserFn} aria-label="Rechercher"><Search className="size-4" /></Button>
           </div>
           <div className="flex gap-2">
             <select aria-label="Playbook" className="flex-1 px-3 py-2 text-sm rounded-lg border bg-background" value={selectedPlaybook} onChange={e => setSelectedPlaybook(e.target.value)}>
               <option value="">Playbook...</option>
               {playbooks.map(p => <option key={p.id} value={p.detectType}>{p.name} ({p.severity})</option>)}
             </select>
-            <Button size="sm" onClick={executePlaybook} aria-label="Exécuter"><Play className="size-3.5" /></Button>
+            <Button size="sm" onClick={executePlaybook} aria-label="Exécuter"><Play className="size-4" /></Button>
           </div>
         </CardContent></Card>
       </div>
@@ -223,7 +223,7 @@ export function FraudTab() {
                   <td className="px-3 py-2 text-muted-foreground font-mono text-xs">{e.ipAddress || "—"}</td>
                   <td className="px-3 py-2 text-right">
                     {acknowledged ? (
-                      <CheckCircle2 className="size-3.5 text-success inline" />
+                      <CheckCircle2 className="size-4 text-success inline" />
                     ) : (
                       <button
                         onClick={async () => {
@@ -266,7 +266,7 @@ export function FraudTab() {
                           <p className="truncate">{e.user ? e.user.email : "—"}{e.ipAddress ? ` · ${e.ipAddress}` : ""}</p>
                         </div>
                         {acknowledged ? (
-                          <p className="flex items-center gap-1.5 text-xs text-success"><CheckCircle2 className="size-3.5" /> Traité</p>
+                          <p className="flex items-center gap-1.5 text-xs text-success"><CheckCircle2 className="size-4" /> Traité</p>
                         ) : (
                           <Button
                             variant="outline"

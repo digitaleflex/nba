@@ -106,7 +106,7 @@ export function StepContent({
                 onClick={() => setImageUrls(imageUrls.filter((_, i) => i !== idx))}
                 className="absolute top-1 right-1 size-4 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black transition-colors"
               >
-                <X className="size-2.5" />
+                <X className="size-3" />
               </button>
             </div>
           ))}

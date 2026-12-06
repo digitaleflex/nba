@@ -82,7 +82,7 @@ export function BrokerPanelContent({ data, onAction }: BrokerPanelContentProps) 
               className="w-full gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
               onClick={() => onAction("broker_approve", { id: data.id, notes })}
             >
-              <Check className="size-3.5" /> Valider le Broker
+              <Check className="size-4" /> Valider le Broker
             </Button>
             <Button
               variant="destructive"
@@ -91,7 +91,7 @@ export function BrokerPanelContent({ data, onAction }: BrokerPanelContentProps) 
               disabled={!notes.trim()}
               onClick={() => onAction("broker_reject", { id: data.id, notes: notes || "Refusé" })}
             >
-              <Ban className="size-3.5" /> Refuser
+              <Ban className="size-4" /> Refuser
             </Button>
           </div>
         </div>

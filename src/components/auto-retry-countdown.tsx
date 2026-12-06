@@ -42,7 +42,7 @@ export function AutoRetryCountdown({
 
   return (
     <p className="text-xs text-muted-foreground inline-flex items-center gap-1.5">
-      <RefreshCw className="size-3.5 animate-spin" />
+      <RefreshCw className="size-4 animate-spin" />
       {label} automatique dans {remaining}s…
     </p>
   )

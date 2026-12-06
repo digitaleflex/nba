@@ -175,7 +175,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-success hover:bg-emerald-500/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Activer les membres sélectionnés"
             >
-              {loading === "activate" ? <Loader2 className="size-3.5 animate-spin" /> : <CheckCheck className="size-3.5" />}
+              {loading === "activate" ? <Loader2 className="size-4 animate-spin" /> : <CheckCheck className="size-4" />}
               <span className="hidden sm:inline">Activer</span>
             </button>
 
@@ -185,7 +185,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-amber-600 hover:bg-amber-500/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Suspendre les membres sélectionnés"
             >
-              {loading === "suspend" ? <Loader2 className="size-3.5 animate-spin" /> : <Ban className="size-3.5" />}
+              {loading === "suspend" ? <Loader2 className="size-4 animate-spin" /> : <Ban className="size-4" />}
               <span className="hidden sm:inline">Suspendre</span>
             </button>
 
@@ -195,7 +195,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-500/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Forcer l'onboarding des membres sélectionnés"
             >
-              {loading === "force_onboarding" ? <Loader2 className="size-3.5 animate-spin" /> : <RotateCw className="size-3.5" />}
+              {loading === "force_onboarding" ? <Loader2 className="size-4 animate-spin" /> : <RotateCw className="size-4" />}
               <span className="hidden sm:inline">Onboarding</span>
             </button>
 
@@ -218,7 +218,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
                   className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-violet-600 hover:bg-violet-500/10 transition-colors disabled:opacity-50 cursor-pointer"
                   title="Assigner les membres sélectionnés à un plan"
                 >
-                  {loading === "assign_plan" ? <Loader2 className="size-3.5 animate-spin" /> : <UserPlus className="size-3.5" />}
+                  {loading === "assign_plan" ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
                   <span className="hidden sm:inline">Ajouter</span>
                 </button>
               </div>
@@ -230,7 +230,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Supprimer les membres inactifs sélectionnés"
             >
-              {loading === "delete" ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
+              {loading === "delete" ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
               <span className="hidden sm:inline">Supprimer</span>
             </button>
 
@@ -243,7 +243,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors disabled:opacity-50 cursor-pointer"
               title="Désélectionner tout"
             >
-              <X className="size-3.5" />
+              <X className="size-4" />
             </button>
           </div>
         </div>

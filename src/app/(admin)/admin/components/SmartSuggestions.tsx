@@ -94,7 +94,7 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
                     className="p-1 rounded-md hover:bg-muted/50 transition-colors shrink-0 cursor-pointer"
                     aria-label="Ignorer"
                   >
-                    <X className="size-3.5 text-muted-foreground" />
+                    <X className="size-4 text-muted-foreground" />
                   </button>
                 )}
               </div>

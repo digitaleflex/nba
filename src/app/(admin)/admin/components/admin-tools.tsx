@@ -82,16 +82,16 @@ export function AdminTools() {
             Outils super-admin
           </span>
           <Button size="sm" variant="outline" className="gap-1.5" disabled={busy === "cache"} onClick={purgeCache}>
-            <Trash2 className="size-3.5" /> Purge cache
+            <Trash2 className="size-4" /> Purge cache
           </Button>
           <Button size="sm" variant="outline" className="gap-1.5" disabled={busy === "retry"} onClick={retryQueues}>
-            <RotateCw className="size-3.5" /> Relancer jobs en échec
+            <RotateCw className="size-4" /> Relancer jobs en échec
           </Button>
           <Button size="sm" variant="outline" className="gap-1.5" disabled={busy === "stats"} onClick={fetchCacheStats}>
-            <RefreshCw className="size-3.5" /> Cache stats
+            <RefreshCw className="size-4" /> Cache stats
           </Button>
           <Button size="sm" variant="outline" className="gap-1.5" disabled={busy === "stats"} onClick={refreshQueues}>
-            <RefreshCw className="size-3.5" /> Files (stats)
+            <RefreshCw className="size-4" /> Files (stats)
           </Button>
           {cacheStats && (
             <span className="text-xs px-2 py-1 rounded bg-muted/50 border border-border">

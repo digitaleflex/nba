@@ -276,7 +276,7 @@ export default function AdminRedpillsPage() {
                   className="h-9 text-xs"
                 />
                 <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer hover:text-foreground">
-                  <Upload className="size-3.5" />
+                  <Upload className="size-4" />
                   {uploading === "image" ? "Envoi…" : "Uploader une image"}
                   <input
                     type="file"
@@ -316,7 +316,7 @@ export default function AdminRedpillsPage() {
                   !showRecorder ? (
                     <div className="space-y-2">
                       <Button type="button" size="sm" variant="outline" onClick={() => setShowRecorder(true)} disabled={uploading !== null}>
-                        <Mic className="size-3.5 mr-1.5" />
+                        <Mic className="size-4 mr-1.5" />
                         Démarrer l'enregistrement
                       </Button>
                       {recordedUrl && <audio controls src={recordedUrl} className="w-full h-8" preload="metadata" />}
@@ -356,7 +356,7 @@ export default function AdminRedpillsPage() {
                       </audio>
                     )}
                     <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer hover:text-foreground">
-                      <Upload className="size-3.5" />
+                      <Upload className="size-4" />
                       {uploading === "audio" ? "Envoi…" : "Uploader un fichier audio"}
                       <input
                         type="file"
@@ -401,7 +401,7 @@ export default function AdminRedpillsPage() {
                   !showVideoRecorder ? (
                     <div className="space-y-2">
                       <Button type="button" size="sm" variant="outline" onClick={() => setShowVideoRecorder(true)} disabled={uploading !== null}>
-                        <Video className="size-3.5 mr-1.5" />
+                        <Video className="size-4 mr-1.5" />
                         Démarrer la caméra
                       </Button>
                       {recordedVideoUrl && <video controls src={recordedVideoUrl} className="w-full max-h-48 rounded-lg" preload="metadata" />}
@@ -420,7 +420,7 @@ export default function AdminRedpillsPage() {
                 )}
                 {videoTab === "upload" && (
                   <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer hover:text-foreground">
-                    <Upload className="size-3.5" />
+                    <Upload className="size-4" />
                     {uploading === "video" ? "Envoi…" : "Uploader un fichier vidéo"}
                     <input
                       type="file"

@@ -122,7 +122,7 @@ export function PushNotificationPrompt() {
         </p>
         <div className="flex items-center gap-2 mt-3">
           <Button size="sm" onClick={subscribe} disabled={loading}>
-            {loading ? <Loader2 className="size-3.5 mr-1 animate-spin" /> : <Bell className="size-3.5 mr-1" />}
+            {loading ? <Loader2 className="size-4 mr-1 animate-spin" /> : <Bell className="size-4 mr-1" />}
             Activer les notifications
           </Button>
           <Button variant="ghost" size="sm" onClick={dismiss} disabled={loading}>
