@@ -78,7 +78,7 @@ export default function ResetPasswordPage({
             </div>
             <h1 className="text-2xl font-bold tracking-tight">Mot de passe réinitialisé</h1>
             <p className="text-sm text-muted-foreground">
-              Votre mot de passe a été modifié avec succès.
+              Ton mot de passe a été modifié avec succès.
             </p>
           </div>
           <Card size="sm" className="relative overflow-hidden">

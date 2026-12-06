@@ -18,7 +18,7 @@ export default function AuthError({ error, reset }: { error: Error & { digest?: 
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">Erreur d&rsquo;authentification</h1>
           <p className="text-sm text-muted-foreground">
-            Une erreur est survenue. Veuillez réessayer ou vous reconnecter.
+            Une erreur est survenue. Réessaie ou reconnecte-toi.
           </p>
           {error.digest && (
             <p className="text-xs text-muted-foreground mt-3 font-mono">

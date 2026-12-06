@@ -65,7 +65,7 @@ export function PushNotificationToggle({ compact = false }: { compact?: boolean 
       const perm = await Notification.requestPermission()
       setPermission(perm)
       if (perm !== "granted") {
-        toast.error("Veuillez autoriser les notifications dans les paramètres de ton navigateur.")
+        toast.error("Autorise les notifications dans les paramètres de ton navigateur.")
         setLoading(false)
         return
       }
@@ -107,7 +107,7 @@ export function PushNotificationToggle({ compact = false }: { compact?: boolean 
         setSubscribed(true)
       } else {
         await sub.unsubscribe()
-        toast.error("Échec de l'activation côté serveur. Veuillez réessayer.")
+        toast.error("Échec de l'activation côté serveur. Réessaie.")
       }
     } catch (err) {
       console.error("Push subscription failed:", err)

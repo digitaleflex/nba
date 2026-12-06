@@ -53,7 +53,7 @@ export default function ProfilePage() {
       router.push("/onboarding/kyc");
       router.refresh();
     } catch {
-      toast.error("Erreur de connexion. Veuillez réessayer.");
+      toast.error("Erreur de connexion. Réessaie.");
     } finally {
       setLoading(false);
     }
@@ -66,9 +66,9 @@ export default function ProfilePage() {
           <User className="size-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Compléter votre profil</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Compléter ton profil</h1>
           <p className="text-sm text-muted-foreground">
-            Quelques informations pour personnaliser votre expérience
+            Quelques informations pour personnaliser ton expérience
           </p>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function ProfilePage() {
                   className="pl-9 h-8"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Votre nom"
+                  placeholder="Ton nom"
                   required
                 />
               </div>
@@ -134,7 +134,7 @@ export default function ProfilePage() {
                 onValueChange={(value) => setCountry(value ?? "")}
               >
                 <SelectTrigger className="w-full h-8">
-                  <SelectValue placeholder="Sélectionnez votre pays" />
+                  <SelectValue placeholder="Sélectionne ton pays" />
                 </SelectTrigger>
                 <SelectContent>
                   {COUNTRIES.map((c) => (
@@ -155,7 +155,7 @@ export default function ProfilePage() {
                 onValueChange={(value) => setLanguage(value ?? "fr")}
               >
                 <SelectTrigger className="w-full h-8">
-                  <SelectValue placeholder="Sélectionnez votre langue" />
+                  <SelectValue placeholder="Sélectionne ta langue" />
                 </SelectTrigger>
                 <SelectContent>
                   {LANGUAGES.map((l) => (

@@ -325,7 +325,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
           <EmptyState
             icon={Inbox}
             title="Aucun signal"
-            description={searchQuery ? "Aucun résultat pour cette recherche." : "Créez votre premier signal via l'éditeur ci-dessus."}
+            description={searchQuery ? "Aucun résultat pour cette recherche." : "Crée ton premier signal via l'éditeur ci-dessus."}
           />
         )}
       </div>

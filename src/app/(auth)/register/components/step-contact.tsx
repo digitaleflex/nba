@@ -27,7 +27,7 @@ export function StepContact({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground text-center">Vos coordonnées</p>
+      <p className="text-sm text-muted-foreground text-center">Tes coordonnées</p>
       <div className="space-y-1.5">
         <label htmlFor="email" className="text-sm font-medium text-foreground">Email</label>
         <Input

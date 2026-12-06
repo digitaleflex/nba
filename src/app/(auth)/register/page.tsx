@@ -94,7 +94,7 @@ export default function RegisterPage() {
         setLoading(false)
         return
       } else if (err.status === 400) {
-        setError(safeAuthErrorMessage(err.message) ?? "Données invalides. Veuillez vérifier vos informations.")
+        setError(safeAuthErrorMessage(err.message) ?? "Données invalides. Vérifie tes informations.")
       } else {
         setError(safeAuthErrorMessage(err.message ?? err.statusText))
       }
@@ -102,7 +102,7 @@ export default function RegisterPage() {
       return
     }
 
-    toast.success("Compte créé ! Préparation de votre espace…")
+    toast.success("Compte créé ! Préparation de ton espace…")
 
     // Liaison du plan choisi. En cas d'échec (réseau/serveur), on continue
     // vers l'onboarding : l'accès signal est recalculé côté serveur et
@@ -114,10 +114,10 @@ export default function RegisterPage() {
         body: JSON.stringify({ planId: selectedPlan }),
       })
       if (!res.ok) {
-        toast.warning("Votre service sera à confirmer depuis votre espace.")
+        toast.warning("Ton service sera à confirmer depuis ton espace.")
       }
     } catch {
-      toast.warning("Votre service sera à confirmer depuis votre espace.")
+      toast.warning("Ton service sera à confirmer depuis ton espace.")
     }
 
     // Clear persisted form data after successful registration

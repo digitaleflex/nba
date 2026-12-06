@@ -16,8 +16,8 @@ export default function ForbiddenPage() {
           <h1 className="text-2xl font-bold tracking-tight">403</h1>
           <p className="text-lg font-semibold">Accès refusé</p>
           <p className="text-sm text-muted-foreground">
-            Vous n&rsquo;avez pas les permissions nécessaires pour accéder à cette page.
-            Si vous pensez qu&rsquo;il s&rsquo;agit d&rsquo;une erreur, contactez votre administrateur.
+            Tu n&rsquo;as pas les permissions nécessaires pour accéder à cette page.
+            Si tu penses qu&rsquo;il s&rsquo;agit d&rsquo;une erreur, contacte ton administrateur.
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">

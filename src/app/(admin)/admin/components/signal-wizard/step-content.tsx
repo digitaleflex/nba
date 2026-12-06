@@ -85,7 +85,7 @@ export function StepContent({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             onPaste={handlePaste}
-            placeholder="Collez ou rédigez votre signal ici... (ex: BUY EUR/USD, Entry, TP, SL, analyses...)"
+            placeholder="Colle ou rédige ton signal ici... (ex: BUY EUR/USD, Entry, TP, SL, analyses...)"
             className="w-full min-h-[180px] max-h-[400px] p-3 text-xs leading-relaxed outline-none border-0 resize-none bg-transparent"
           />
           <div className="px-3 py-1 bg-muted/20 text-xs text-right text-muted-foreground border-t">
@@ -127,7 +127,7 @@ export function StepContent({
           )}
           {imageUrls.length === 0 && (
             <span className="text-xs text-muted-foreground ml-1">
-              Glissez vos captures ici (max: 5, PNG, JPG, WEBP).
+              Glisse tes captures ici (max : 5, PNG, JPG, WEBP).
             </span>
           )}
         </div>
@@ -145,7 +145,7 @@ export function StepContent({
             <span>Aujourd'hui</span>
           </div>
           <div className="text-xs text-foreground leading-relaxed whitespace-pre-wrap break-words min-h-[40px]">
-            <MarkdownMessage content={content.trim() || "Votre message formaté s'affichera ici..."} />
+            <MarkdownMessage content={content.trim() || "Ton message formaté s'affichera ici..."} />
           </div>
           {imageUrls.length > 0 && (
             <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border/40">

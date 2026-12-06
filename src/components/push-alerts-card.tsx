@@ -73,7 +73,7 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
       <Card className="border-amber-500/30 bg-amber-500/5">
         <CardContent className="p-4 space-y-2">
           <p className="text-sm font-semibold flex items-center gap-2">
-            <Smartphone className="size-4 text-amber-500" /> Étape 1/2 — Installez l'application
+            <Smartphone className="size-4 text-amber-500" /> Étape 1/2 — Installe l&rsquo;application
           </p>
           <p className="text-xs text-muted-foreground">
             Touchez <strong>Partager</strong>, puis <strong>Sur l'écran d'accueil</strong>, puis ouvrez NBA depuis son icône. L'étape 2 s'enchaînera seule.
@@ -91,7 +91,7 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
             <BellOff className="size-4" /> Alertes bloquées
           </p>
           <p className="text-xs text-muted-foreground">
-            Autorisez les notifications dans les réglages de votre navigateur/OS, puis revenez ici.
+            Autorise les notifications dans les réglages de ton navigateur/OS, puis reviens ici.
           </p>
           <Button size="sm" variant="outline" onClick={() => void recheck()}>
             <RefreshCw className="size-4 mr-1.5" /> J'ai changé le réglage
@@ -106,11 +106,11 @@ export function PushAlertsCard({ variant = "full" }: PushAlertsCardProps) {
       <Card className="border-primary/30 bg-primary/5">
         <CardContent className={compact ? "p-3" : "p-4 space-y-3"}>
           <p className={compact ? "text-xs font-medium" : "text-sm font-semibold flex items-center gap-2"}>
-            <Bell className="size-4 text-primary" /> Recevez chaque signal en direct
+            <Bell className="size-4 text-primary" /> Reçois chaque signal en direct
           </p>
           {!compact && (
             <p className="text-xs text-muted-foreground">
-              Avec la sonnerie de votre téléphone, même écran verrouillé.
+              Avec la sonnerie de ton téléphone, même écran verrouillé.
             </p>
           )}
           <Button size="sm" onClick={() => void handleEnable()}>

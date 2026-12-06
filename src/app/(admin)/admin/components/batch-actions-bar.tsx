@@ -60,7 +60,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
       onSuccess()
     } catch {
       clearInterval(interval)
-      toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+      toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
       setDialogOpen(false)
     } finally {
       setLoading(null)

@@ -16,7 +16,7 @@ export default function UnauthorizedPage() {
           <h1 className="text-2xl font-bold tracking-tight">401</h1>
           <p className="text-lg font-semibold">Non authentifié</p>
           <p className="text-sm text-muted-foreground">
-            Vous devez être connecté pour accéder à cette page.
+            Tu dois être connecté pour accéder à cette page.
           </p>
         </div>
         <div className="flex flex-col items-center gap-3">

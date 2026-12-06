@@ -85,11 +85,11 @@ export function KycUploadForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!frontFile) {
-      setError("Veuillez sélectionner le recto de votre document")
+      setError("Sélectionne le recto de ton document")
       return
     }
     if (documentType !== "PASSPORT" && !backFile) {
-      setError("Veuillez sélectionner le verso de votre document")
+      setError("Sélectionne le verso de ton document")
       return
     }
 
@@ -129,10 +129,10 @@ export function KycUploadForm({
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 text-sm space-y-2 animate-float">
         <div className="flex items-center gap-2 text-primary font-medium">
           <Shield className="size-4" />
-          <span>Protection de vos données</span>
+          <span>Protection de tes données</span>
         </div>
         <p className="text-muted-foreground">
-          Vos documents et votre photo sont utilisés <strong>uniquement</strong> pour la vérification
+          Tes documents et ta photo sont utilisés <strong>uniquement</strong> pour la vérification
           d&rsquo;identité obligatoire (KYC). Ils sont chiffrés, jamais partagés avec des tiers, et
           définitivement supprimés de nos serveurs dans les <strong>30 jours suivant la fin de la vérification</strong>.
         </p>
@@ -197,7 +197,7 @@ export function KycUploadForm({
                 ) : (
                   <>
                     <ImageUp className="size-6 text-muted-foreground animate-pulse" />
-                    <span>Cliquez pour télécharger</span>
+                    <span>Clique pour télécharger</span>
                   </>
                 )}
                 <input
@@ -231,7 +231,7 @@ export function KycUploadForm({
                   ) : (
                     <>
                       <ImageUp className="size-6 text-muted-foreground animate-pulse" />
-                      <span>Cliquez pour télécharger</span>
+                      <span>Clique pour télécharger</span>
                     </>
                   )}
                   <input

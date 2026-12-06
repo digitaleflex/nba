@@ -73,7 +73,7 @@ async function fillWizard(user: ReturnType<typeof userEvent.setup>) {
     "Str0ng!Pass",
   );
   await user.type(
-    screen.getByPlaceholderText("Retapez votre mot de passe"),
+    screen.getByPlaceholderText("Retape ton mot de passe"),
     "Str0ng!Pass",
   );
   await user.click(screen.getByRole("button", { name: /suivant/i }));
@@ -137,7 +137,7 @@ describe("Register Wizard", () => {
     );
     await user.click(screen.getByRole("button", { name: /continuer/i }));
     expect(
-      screen.getByText(/Commençons par votre identité/i),
+      screen.getByText(/Commençons par ton identité/i),
     ).toBeInTheDocument();
   });
 
@@ -271,12 +271,12 @@ describe("Register Wizard", () => {
     render(<RegisterPage />);
     const user = userEvent.setup();
     await fillWizard(user);
-    expect(screen.getByText(/Verifiez vos informations/i)).toBeInTheDocument();
+    expect(screen.getByText(/Vérifie tes informations/i)).toBeInTheDocument();
     expect(screen.getByText("Kofi Mensah")).toBeInTheDocument();
     expect(screen.getByText("kofi@test.com")).toBeInTheDocument();
     expect(screen.getByText("+22901020305")).toBeInTheDocument();
     const reviewSection = screen.getByText(
-      /Verifiez vos informations/i,
+      /Vérifie tes informations/i,
     ).parentElement!;
     expect(within(reviewSection).getByText("Plan Bronze")).toBeInTheDocument();
   });

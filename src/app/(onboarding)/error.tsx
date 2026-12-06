@@ -15,7 +15,7 @@ export default function OnboardingError({ error, reset }: { error: Error & { dig
         <div className="space-y-2">
           <h1 className="text-2xl font-bold tracking-tight">Configuration interrompue</h1>
           <p className="text-sm text-muted-foreground">
-            Une erreur est survenue lors de la configuration de votre compte.
+            Une erreur est survenue lors de la configuration de ton compte.
           </p>
           {error.digest && (
             <p className="text-xs text-muted-foreground mt-3 font-mono">

@@ -329,7 +329,7 @@ export default function AdminRedpillsPage() {
                             className="w-full h-8"
                             src={form.audioUrl.startsWith("http") || form.audioUrl.startsWith("/api/files/") ? form.audioUrl : `/api/files/${form.audioUrl}`}
                           >
-                            Votre navigateur ne supporte pas l&apos;audio.
+                            Ton navigateur ne supporte pas l&apos;audio.
                           </audio>
                         </div>
                       )}
@@ -352,7 +352,7 @@ export default function AdminRedpillsPage() {
                         className="w-full h-8"
                         src={form.audioUrl.startsWith("http") || form.audioUrl.startsWith("/api/files/") ? form.audioUrl : `/api/files/${form.audioUrl}`}
                       >
-                        Votre navigateur ne supporte pas l&apos;audio.
+                        Ton navigateur ne supporte pas l&apos;audio.
                       </audio>
                     )}
                     <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer hover:text-foreground">

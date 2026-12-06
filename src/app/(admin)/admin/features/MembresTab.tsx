@@ -159,7 +159,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
         toast.error("Erreur lors de la mise à jour")
       }
     } catch {
-      toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+      toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
     } finally {
       setUpdating(null)
     }
@@ -177,7 +177,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           if (res.ok) { invalidate(); fetchMembres(); toast.success("Membre supprimé") }
           else toast.error("Erreur lors de la suppression")
         } catch {
-          toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+          toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
         } finally {
           setUpdating(null)
         }
@@ -201,7 +201,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
           if (res.ok) { invalidate(); fetchMembres(); toast.success(`${email} banni et blacklisté`) }
           else toast.error("Erreur lors du bannissement")
         } catch {
-          toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+          toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
         } finally {
           setUpdating(null)
         }
@@ -228,7 +228,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
             toast.error("Échec de l'action. Réessayez.")
           }
         } catch {
-          toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+          toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
         } finally {
           setUpdating(null)
         }
@@ -522,7 +522,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                   ) : membres.length === 0 && loadError ? (
                     <tr><td colSpan={10} className="py-12 text-center"><div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div></td></tr>
                   ) : membres.length === 0 ? (
-                    <tr><td colSpan={10} className="py-12 text-center"><EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essayez de modifier vos filtres de recherche. Appuyez sur M pour réinitialiser." shortcut="M" action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} /></td></tr>
+                    <tr><td colSpan={10} className="py-12 text-center"><EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essaie de modifier tes filtres de recherche. Appuie sur M pour réinitialiser." shortcut="M" action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} /></td></tr>
                   ) : (
                     membres.map((m: any) => (
                       <tr key={m.id} className="hover:bg-card/30 transition-colors">
@@ -604,7 +604,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                                   <button
                                     onClick={() => updateMember(m.id, { signalsAccessOverride: false })}
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors bg-rose-500/10 text-rose-600"
-                                    title="Incohérent : ce membre a déjà un abonnement, l'override est inutile. Cliquez pour remettre à l'état normal."
+                                    title="Incohérent : ce membre a déjà un abonnement, l'override est inutile. Clique pour remettre à l'état normal."
                                   >
                                     <Radio className="size-3" />
                                     Incohérent
@@ -744,7 +744,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
             ) : membres.length === 0 && loadError ? (
               <div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div>
             ) : membres.length === 0 ? (
-              <EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essayez de modifier vos filtres de recherche." action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} />
+              <EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essaie de modifier tes filtres de recherche." action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} />
             ) : (
               membres.map((m: any) => (
                 <MemberCard

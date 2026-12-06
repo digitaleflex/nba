@@ -21,7 +21,7 @@ export function AdminRecents({ onNavigate, onOpenPanel }: AdminRecentsProps) {
     <div className="space-y-5">
       {prefs.favoriteTabs.length > 0 && (
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2.5">Vos raccourcis</h3>
+          <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2.5">Tes raccourcis</h3>
           <div className="flex flex-wrap gap-1.5">
             {prefs.favoriteTabs.map((tab) => (
               <button

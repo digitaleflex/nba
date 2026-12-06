@@ -91,7 +91,7 @@ export function FraudTab() {
         confirmLabel: "Suspendre",
         onConfirm: async () => {
           const res = await fetch("/api/admin/security/fraud/suspend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: id }) })
-          if (res.ok) { toast.success("Compte suspendu. Un email a été envoyé à l'utilisateur."); setSuspendEmail(""); refresh() } else toast.error("Échec de la suspension. Vérifiez que le compte n'est pas déjà suspendu.")
+          if (res.ok) { toast.success("Compte suspendu. Un email a été envoyé à l'utilisateur."); setSuspendEmail(""); refresh() } else toast.error("Échec de la suspension. Vérifie que le compte n'est pas déjà suspendu.")
         },
       })
     } catch { toast.error("Impossible de contacter le serveur. Réessayez.") }

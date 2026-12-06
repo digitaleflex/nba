@@ -47,7 +47,7 @@ export default function DataPage() {
       a.download = "mes-donnees-nba.json"
       a.click()
       URL.revokeObjectURL(url)
-      toast.success("Export de vos données généré.")
+      toast.success("Export de tes données généré.")
     } catch {
       toast.error("Impossible de générer l'export.")
     }
@@ -114,7 +114,7 @@ export default function DataPage() {
                 <li><strong className="text-foreground">Rôle :</strong> {user.role?.name ?? "membre"}</li>
               </ul>
             ) : (
-              <p className="text-muted-foreground">Impossible de charger vos données.</p>
+              <p className="text-muted-foreground">Impossible de charger tes données.</p>
             )}
           </section>
 

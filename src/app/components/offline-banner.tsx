@@ -38,7 +38,7 @@ export function OfflineBanner() {
     >
       <span className="inline-flex items-center gap-2">
         {online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}
-        {online ? "Connexion rétablie" : "Vous êtes hors ligne — certaines fonctionnalités peuvent être limitées"}
+        {online ? "Connexion rétablie" : "Tu es hors ligne — certaines fonctionnalités peuvent être limitées"}
       </span>
     </div>
   )

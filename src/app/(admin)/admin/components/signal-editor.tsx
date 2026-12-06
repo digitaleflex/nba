@@ -153,8 +153,8 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
   }
 
   function openConfirmation(status: "DRAFT" | "PUBLISHED") {
-    if (!content.trim()) { toast.warning("Veuillez rédiger le contenu du signal."); return }
-    if (selectedPlans.length === 0) { toast.warning("Veuillez sélectionner au moins un groupe."); return }
+    if (!content.trim()) { toast.warning("Rédige le contenu du signal."); return }
+    if (selectedPlans.length === 0) { toast.warning("Sélectionne au moins un groupe."); return }
     if (scheduled && (!scheduledAt || new Date(scheduledAt).getTime() <= Date.now())) {
       toast.warning("Choisissez une date de planification future."); return
     }

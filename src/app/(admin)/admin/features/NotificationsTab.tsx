@@ -47,7 +47,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
         toast.error("Erreur lors de la diffusion")
       }
     } catch (err) {
-      toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+      toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
       console.error(err)
     } finally {
       setSendingNotif(false)
@@ -70,7 +70,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
         toast.error("Erreur lors du test")
       }
     } catch (err) {
-      toast.error("Impossible de contacter le serveur. Vérifiez votre connexion.")
+      toast.error("Impossible de contacter le serveur. Vérifie ta connexion.")
       console.error(err)
     } finally {
       setSendingTest(false)
@@ -101,7 +101,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground uppercase font-bold">Contenu</label>
               <textarea
-                placeholder="Votre message..."
+                placeholder="Ton message..."
                 className="w-full p-3 rounded-lg border bg-background border-border/60 text-xs text-foreground focus:outline-none focus:border-primary/50 min-h-24"
                 value={notifContent}
                 onChange={(e) => setNotifContent(e.target.value)}
