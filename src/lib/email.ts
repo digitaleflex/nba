@@ -185,8 +185,19 @@ export function ctaButton({ url, text }: ButtonOptions): string {
 
 // ── Section title ──
 
-export function sectionTitle(text: string): string {
-  return `<h2 style="margin:0 0 16px 0;font-size:13px;font-weight:800;color:${EMAIL_BRAND.night};text-transform:uppercase;letter-spacing:1.5px;font-family:${EMAIL_FONTS.heading}">${text}</h2>`
+/**
+ * Titre de section numéroté « § 01 — Titre » (charte « Le Registre »,
+ * pendant email du `SectionTitle` admin). Quand `index` est fourni, un
+ * préfixe `§ NN` mono (vert signal, contraste ≥ 4,5:1 sur fond ticket)
+ * précède le titre, suivi d'un filet fin. Les clients mail ne supportant
+ * pas les dégradés, le filet reste uni (`EMAIL_BRAND.line`).
+ */
+export function sectionTitle(text: string, index?: number): string {
+  const prefix =
+    typeof index === "number"
+      ? `<span style="font-family:${EMAIL_FONTS.mono};font-weight:700;color:${EMAIL_BRAND.signal}">§ ${String(index).padStart(2, "0")}</span><span style="color:${EMAIL_BRAND.muted}"> — </span>`
+      : ""
+  return `<h2 style="margin:0 0 8px 0;font-size:13px;font-weight:800;color:${EMAIL_BRAND.night};text-transform:uppercase;letter-spacing:1.5px;font-family:${EMAIL_FONTS.heading}">${prefix}${text}</h2><div style="height:1px;background-color:${EMAIL_BRAND.line};margin:0 0 16px 0"></div>`
 }
 
 // ── Onboarding Steps ──
@@ -241,7 +252,7 @@ export function verificationEmail(user: TemplateUser, url: string): { subject: s
 
       ${divider()}
 
-      ${sectionTitle("Prochaines étapes")}
+      ${sectionTitle("Prochaines étapes", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Une fois votre email confirmé, vous pourrez&nbsp;:
       </p>
@@ -271,7 +282,7 @@ export function welcomeEmail(user: TemplateUser): { subject: string; html: strin
 
       ${divider()}
 
-      ${sectionTitle("Votre checklist onboarding")}
+      ${sectionTitle("Votre checklist onboarding", 1)}
       <p style="margin:0 0 4px 0;font-size:14px;color:${EMAIL_BRAND.muted}">
         Connectez-vous pour compléter ces étapes <strong style="color:${EMAIL_BRAND.night}">dans l'ordre</strong>&nbsp;:
       </p>
@@ -329,7 +340,7 @@ export function onboardingStepEmail(user: TemplateUser, stepLabel: string, nextS
 
       ${divider()}
 
-      ${sectionTitle(nextStepLabel ? "Prochaine étape" : "En attente de validation")}
+      ${sectionTitle(nextStepLabel ? "Prochaine étape" : "En attente de validation", 1)}
       ${nextStepLabel
         ? `<p style="margin:0;font-size:15px;color:${EMAIL_BRAND.muted};line-height:1.6">
             Rendez-vous maintenant sur <strong style="color:${EMAIL_BRAND.signal}">«&nbsp;${nextStepLabel}&nbsp;»</strong> pour continuer.
@@ -466,7 +477,7 @@ export function kycApprovedEmail(user: TemplateUser): { subject: string; html: s
 
       ${divider()}
 
-      ${sectionTitle("Prochaine étape")}
+      ${sectionTitle("Prochaine étape", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Si ce n'est pas déjà fait, connectez votre compte Broker pour finaliser votre inscription.
       </p>
@@ -494,12 +505,12 @@ export function kycRejectedEmail(user: TemplateUser, reason: string): { subject:
 
       ${divider()}
 
-      ${sectionTitle("Motif du rejet")}
+      ${sectionTitle("Motif du rejet", 1)}
       <div style="background-color:${EMAIL_BRAND.dangerBg};border:1px solid ${EMAIL_BRAND.dangerBorder};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.coral};line-height:1.5">${escapeHtml(reason)}</p>
       </div>
 
-      ${sectionTitle("Que faire ?")}
+      ${sectionTitle("Que faire ?", 2)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Vous pouvez soumettre de nouveaux documents depuis votre tableau de bord.
       </p>
@@ -531,7 +542,7 @@ export function brokerApprovedEmail(user: TemplateUser): { subject: string; html
 
       ${divider()}
 
-      ${sectionTitle("Vous avez accès aux signaux")}
+      ${sectionTitle("Vous avez accès aux signaux", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Tous les prérequis sont remplis. Vous pouvez maintenant recevoir les signaux premium.
       </p>
@@ -559,12 +570,12 @@ export function brokerRejectedEmail(user: TemplateUser, reason: string): { subje
 
       ${divider()}
 
-      ${sectionTitle("Motif du rejet")}
+      ${sectionTitle("Motif du rejet", 1)}
       <div style="background-color:${EMAIL_BRAND.dangerBg};border:1px solid ${EMAIL_BRAND.dangerBorder};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.coral};line-height:1.5">${escapeHtml(reason)}</p>
       </div>
 
-      ${sectionTitle("Que faire ?")}
+      ${sectionTitle("Que faire ?", 2)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Vous pouvez soumettre une nouvelle vérification depuis votre tableau de bord.
       </p>
@@ -592,7 +603,7 @@ export function accessApprovedEmail(user: TemplateUser, planName: string): { sub
 
       ${divider()}
 
-      ${sectionTitle("Votre accès")}
+      ${sectionTitle("Votre accès", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Vous recevrez désormais tous les signaux publiés pour ce groupe.
       </p>
@@ -620,12 +631,12 @@ export function accessRejectedEmail(user: TemplateUser, planName: string, reason
 
       ${divider()}
 
-      ${sectionTitle("Motif du refus")}
+      ${sectionTitle("Motif du refus", 1)}
       <div style="background-color:${EMAIL_BRAND.dangerBg};border:1px solid ${EMAIL_BRAND.dangerBorder};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.coral};line-height:1.5">${escapeHtml(reason)}</p>
       </div>
 
-      ${sectionTitle("Que faire ?")}
+      ${sectionTitle("Que faire ?", 2)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Vous pouvez contacter notre équipe pour plus d'informations ou soumettre une nouvelle demande.
       </p>
@@ -649,7 +660,7 @@ export function planChangedEmail(user: TemplateUser, planName: string): { subjec
 
       ${divider()}
 
-      ${sectionTitle("Une erreur ?")}
+      ${sectionTitle("Une erreur ?", 1)}
       <p style="margin:0 0 16px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Si vous pensez qu'il s'agit d'une erreur, vous pouvez contester ce changement en contactant notre équipe support directement depuis votre messagerie privée.
       </p>
@@ -740,7 +751,7 @@ export function kycSubmittedEmail(user: TemplateUser): { subject: string; html: 
 
       ${divider()}
 
-      ${sectionTitle("Prochaine étape")}
+      ${sectionTitle("Prochaine étape", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Pendant ce temps, vous pouvez préparer votre vérification Broker.
       </p>
@@ -771,7 +782,7 @@ export function brokerSubmittedEmail(user: TemplateUser): { subject: string; htm
 
       ${divider()}
 
-      ${sectionTitle("Plus qu'une étape")}
+      ${sectionTitle("Plus qu'une étape", 1)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Une fois votre Broker vérifié, vous aurez accès à tous les signaux premium.
       </p>
@@ -797,12 +808,12 @@ export function accessRevokedEmail(user: TemplateUser, planName: string, reason:
 
       ${divider()}
 
-      ${sectionTitle("Motif")}
+      ${sectionTitle("Motif", 1)}
       <div style="background-color:${EMAIL_BRAND.dangerBg};border:1px solid ${EMAIL_BRAND.dangerBorder};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.coral};line-height:1.5">${escapeHtml(reason)}</p>
       </div>
 
-      ${sectionTitle("Que faire ?")}
+      ${sectionTitle("Que faire ?", 2)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Contactez notre équipe support pour plus d'informations.
       </p>
@@ -826,12 +837,12 @@ export function accountSuspendedEmail(user: TemplateUser, reason: string): { sub
 
       ${divider()}
 
-      ${sectionTitle("Motif")}
+      ${sectionTitle("Motif", 1)}
       <div style="background-color:${EMAIL_BRAND.dangerBg};border:1px solid ${EMAIL_BRAND.dangerBorder};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.coral};line-height:1.5">${escapeHtml(reason)}</p>
       </div>
 
-      ${sectionTitle("Contester cette décision")}
+      ${sectionTitle("Contester cette décision", 2)}
       <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
         Si vous pensez qu'il s'agit d'une erreur, contactez notre équipe support.
       </p>
@@ -912,7 +923,7 @@ export function newAccessRequestAdminEmail(
 
       ${divider()}
 
-      ${sectionTitle("Détails de la demande")}
+      ${sectionTitle("Détails de la demande", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr>
           <td style="padding:8px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Utilisateur</td>
@@ -981,7 +992,7 @@ export function supportTicketEmail(
 
       ${divider()}
 
-      ${sectionTitle("Expéditeur")}
+      ${sectionTitle("Expéditeur", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr>
           <td style="padding:8px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Nom</td>
@@ -999,7 +1010,7 @@ export function supportTicketEmail(
 
       ${divider()}
 
-      ${sectionTitle("Message")}
+      ${sectionTitle("Message", 2)}
       <div style="background-color:${EMAIL_BRAND.paper};border:1px solid ${EMAIL_BRAND.line};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.night};line-height:1.6;white-space:pre-wrap">${escapeHtml(message)}</p>
       </div>
@@ -1045,7 +1056,7 @@ export function bugReportEmail(
 
       ${divider()}
 
-      ${sectionTitle("Expéditeur")}
+      ${sectionTitle("Expéditeur", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr>
           <td style="padding:8px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Nom</td>
@@ -1064,20 +1075,20 @@ export function bugReportEmail(
 
       ${divider()}
 
-      ${sectionTitle("Description")}
+      ${sectionTitle("Description", 2)}
       <div style="background-color:${EMAIL_BRAND.paper};border:1px solid ${EMAIL_BRAND.line};border-radius:8px;padding:16px;margin:16px 0">
         <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.night};line-height:1.6;white-space:pre-wrap">${escapeHtml(report.description)}</p>
       </div>
 
       ${report.steps ? `
-        ${sectionTitle("Étapes pour reproduire")}
+        ${sectionTitle("Étapes pour reproduire", 3)}
         <div style="background-color:${EMAIL_BRAND.paper};border:1px solid ${EMAIL_BRAND.line};border-radius:8px;padding:16px;margin:16px 0">
           <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.night};line-height:1.6;white-space:pre-wrap">${escapeHtml(report.steps)}</p>
         </div>
       ` : ""}
 
       ${contextRows ? `
-        ${sectionTitle("Contexte technique")}
+        ${sectionTitle("Contexte technique", 4)}
         <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">${contextRows}</table>
       ` : ""}
 
@@ -1198,7 +1209,7 @@ export function securityAlertAdminEmail(
         Un evenement <strong style="color:${color}">${severity}</strong> a ete detecte.
       </p>
       ${divider()}
-      ${sectionTitle("Evenement")}
+      ${sectionTitle("Evenement", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Type</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night};font-weight:600">${eventType}</td></tr>
         <tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Severite</td><td style="padding:4px 0;font-size:14px;color:${color};font-weight:600">${severity}</td></tr>
@@ -1226,7 +1237,7 @@ export function dailySecurityDigestEmail(
         Resume des evenements de securite des dernieres 24h.
       </p>
       ${divider()}
-      ${sectionTitle("Statistiques du jour")}
+      ${sectionTitle("Statistiques du jour", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr><td style="padding:6px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Evenements HAUT/CRITIQUE</td><td style="padding:6px 0;font-size:14px;color:${EMAIL_BRAND.coral};font-weight:600">${stats.highEvents}</td></tr>
         <tr><td style="padding:6px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Echecs de connexion</td><td style="padding:6px 0;font-size:14px;color:${EMAIL_BRAND.amber};font-weight:600">${stats.failedLogins}</td></tr>
@@ -1235,7 +1246,7 @@ export function dailySecurityDigestEmail(
         <tr><td style="padding:6px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Nouveaux inscrits</td><td style="padding:6px 0;font-size:14px;color:${EMAIL_BRAND.signal};font-weight:600">${stats.newUsers}</td></tr>
       </table>
       ${stats.criticalEventTypes.length > 0 ? `
-        ${sectionTitle("Types d'evenements critiques")}
+        ${sectionTitle("Types d'evenements critiques", 2)}
         <div style="margin:16px 0">${stats.criticalEventTypes.map(t => `<div style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.coral}">• ${t}</div>`).join("")}</div>
       ` : `<p style="margin:16px 0;font-size:14px;color:${EMAIL_BRAND.signal}">✅ Aucun evenement critique aujourd'hui.</p>`}
       ${ctaButton({ url: `${APP_DOMAIN}/admin?tab=fraud`, text: "Voir le tableau de bord securite" })}
@@ -1253,7 +1264,7 @@ export function newUserRegisteredAdminEmail(
         Nouvel utilisateur
       </p>
       ${divider()}
-      ${sectionTitle("Details")}
+      ${sectionTitle("Details", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Nom</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night};font-weight:600">${escapeHtml(user.name)}</td></tr>
         <tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Email</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(user.email)}</td></tr>
@@ -1295,7 +1306,7 @@ export function securityAlertNewDeviceEmail(user: TemplateUser, device: DeviceDe
 
       ${divider()}
 
-      ${sectionTitle("Appareil")}
+      ${sectionTitle("Appareil", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         ${device.name ? `<tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Nom</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(device.name)}</td></tr>` : ""}
         ${device.browser ? `<tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Navigateur</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(device.browser)}</td></tr>` : ""}
@@ -1326,7 +1337,7 @@ export function securityAlertNewLocationEmail(user: TemplateUser, location: { co
 
       ${divider()}
 
-      ${sectionTitle("Localisation")}
+      ${sectionTitle("Localisation", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         ${location.country ? `<tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Pays</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(location.country)}</td></tr>` : ""}
         ${location.city ? `<tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Ville</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(location.city)}</td></tr>` : ""}
@@ -1356,7 +1367,7 @@ export function securityAlertSuspiciousEmail(user: TemplateUser, details: { risk
 
       ${divider()}
 
-      ${sectionTitle("Details")}
+      ${sectionTitle("Details", 1)}
       <table cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%">
         <tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted};width:100px">Risque</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night};font-weight:600">${riskLabel} (${details.riskScore ?? "N/A"})</td></tr>
         ${details.reason ? `<tr><td style="padding:4px 0;font-size:13px;color:${EMAIL_BRAND.muted}">Raison</td><td style="padding:4px 0;font-size:14px;color:${EMAIL_BRAND.night}">${escapeHtml(details.reason)}</td></tr>` : ""}
