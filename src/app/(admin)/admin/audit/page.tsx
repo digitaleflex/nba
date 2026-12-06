@@ -406,8 +406,8 @@ export default function AuditCenterPage() {
     })
 
     return (
-      <div className={`rounded-lg border border-border/50 ${sev.bgColor}`}>
-        <div className="p-3.5">
+      <div role="listitem" tabIndex={0} className="border-b border-border/40 py-3 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset">
+        <div className="px-1">
           {/* Top row: user + time */}
           <div className="flex items-center justify-between gap-2 mb-2">
             <div className="flex items-center gap-2 min-w-0">
@@ -835,7 +835,7 @@ export default function AuditCenterPage() {
                   )}
                   <span className="text-xs text-muted-foreground">{groupLogs.length} action{groupLogs.length > 1 ? "s" : ""}</span>
                 </div>
-                <div className="space-y-2">
+                <div role="list" className="border-t border-border/40">
                   {groupLogs.map((log) => <AuditCard key={log.id} log={log} />)}
                 </div>
               </div>
@@ -846,42 +846,29 @@ export default function AuditCenterPage() {
         <div className="space-y-6">
           {groupedByResource.map(({ key, resourceType, resourceId: rid, resourceLabel: rl, logs: groupLogs }) => (
             <div key={key}>
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-2">
                 <FileText className="size-4 text-muted-foreground" />
                 <span className="text-sm font-medium">{rl ?? getResourceLabel(resourceType)}</span>
                 {rid && rl && <span className="text-xs text-muted-foreground font-mono">{rid.slice(0, 8)}</span>}
                 <span className="text-xs text-muted-foreground">{groupLogs.length} action{groupLogs.length > 1 ? "s" : ""}</span>
               </div>
-              <div className="space-y-2">
+              <div role="list" className="border-t border-border/40">
                 {groupLogs.map((log) => <AuditCard key={log.id} log={log} />)}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="relative">
-          {/* Ligne verticale de timeline */}
-          <div className="absolute left-[11px] top-2 bottom-2 w-px bg-border/50" />
-
-          <div className="space-y-1">
-            {(groupedLogs ?? logs).map((log, i) => {
-              const sev = SEVERITY_CONFIG[log.severity as keyof typeof SEVERITY_CONFIG] ?? SEVERITY_CONFIG.info
-              return (
-                <div key={log.id} ref={(el) => { cardRefs.current[i] = el }}
-                  className={`flex gap-3 ${focusIndex === i ? "" : ""}`}
-                >
-                  {/* Point sur la timeline */}
-                  <div className="flex flex-col items-center shrink-0 pt-4">
-                    <span className={`size-[10px] rounded-full ring-2 ring-background ${sev.color}`} />
-                  </div>
-                  {/* Carte */}
-                  <div className={`flex-1 min-w-0 rounded-lg transition-shadow ${focusIndex === i ? "ring-2 ring-primary/30" : ""}`}>
-                    <AuditCard log={log} count={(log as any)._count} />
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+        <div role="list" aria-label="Evenements d'audit" className="border-t border-border/40">
+          {(groupedLogs ?? logs).map((log, i) => {
+            return (
+              <div key={log.id} ref={(el) => { cardRefs.current[i] = el }}
+                className={focusIndex === i ? "ring-2 ring-primary/30 ring-inset" : ""}
+              >
+                <AuditCard log={log} count={(log as unknown as { _count?: number })._count} />
+              </div>
+            )
+          })}
         </div>
       )}
 

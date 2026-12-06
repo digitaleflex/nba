@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Plus, Search, Loader2, BookOpen } from "lucide-react"
-import { Button, Input, EmptyState } from "@nba/design-system"
+import { Button, Input, EmptyState, RuleList } from "@nba/design-system"
 import { TradeCard } from "./trade-card"
 
 interface Trade {
@@ -119,11 +119,11 @@ export function TradeList({ onNewTrade }: TradeListProps) {
           action={search ? undefined : { label: "Premier trade", onClick: () => onNewTrade() }}
         />
       ) : (
-        <div className="space-y-2">
+        <RuleList aria-label="Liste des trades">
           {trades.map((trade) => (
             <TradeCard key={trade.id} trade={trade} onDelete={fetchTrades} />
           ))}
-        </div>
+        </RuleList>
       )}
 
       {totalPages > 1 && (

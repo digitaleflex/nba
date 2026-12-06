@@ -536,7 +536,7 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
       {/* Table (desktop) / Cards (mobile) */}
       <DualRender
         desktop={
-          <Card className="border-border/60 bg-card">
+          <div className="border-t border-border/40">
             <div className="overflow-x-auto md:overflow-x-visible" role="region" aria-label="Tableau des membres" tabIndex={0}>
               <table className="admin-table w-full min-w-[780px] text-xs text-left">
                 <thead className="sticky top-0 z-10 bg-card shadow-[0_1px_0_0_hsl(var(--border))]">
@@ -791,13 +791,13 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
                 </tbody>
               </table>
             </div>
-          </Card>
+          </div>
         }
         mobile={
-          <div className="space-y-3 md:hidden">
+          <div role="list" aria-label="Liste des membres" className="border-t border-border/40 md:hidden">
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-lg border border-border/50 bg-card p-4 animate-pulse space-y-3">
+                <div key={i} className="border-b border-border/40 py-4 animate-pulse space-y-3">
                   <div className="flex items-center gap-3">
                     <div className="size-9 rounded-full bg-muted/50" />
                     <div className="space-y-1.5 flex-1">
@@ -890,7 +890,7 @@ function MemberCard({
   const pushCount = m._count?.pushSubscriptions ?? 0
 
   return (
-    <div className="rounded-md border border-border/60 bg-card p-4 space-y-3">
+    <div role="listitem" tabIndex={0} className="border-b border-border/40 py-3 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset space-y-3">
       {confirmNode}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
