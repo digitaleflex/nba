@@ -9,7 +9,7 @@ interface SearchEntry {
 
 /**
  * Enregistre une recherche dans localStorage pour la mémoire contextuelle.
- * Utilisé par UsersTab et MembresTab.
+ * Utilisé par MembresTab.
  */
 export function trackSearch(query: string, tab: string, resultCount: number): void {
   try {

@@ -33,7 +33,7 @@ export interface AdminPreferences {
 }
 
 const DEFAULT_PREFS: AdminPreferences = {
-  favoriteTabs: ["dashboard", "fraud", "users"],
+  favoriteTabs: ["dashboard", "fraud", "membres"],
   recentSearches: [],
   watchedUsers: [],
   dashboardLayout: null,

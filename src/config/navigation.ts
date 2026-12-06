@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react"
 import {
   Bell,
   BookOpen,
-  Contact,
   CreditCard,
   Database,
   FileCheck,
@@ -326,7 +325,6 @@ const adminSidebarSections: NavSection[] = [
     label: "Membres",
     items: [
       adminTabLink("membres", Users, "membres"),
-      adminTabLink("users", Contact, "membres"),
     ],
   },
   {

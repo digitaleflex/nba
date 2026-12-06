@@ -6,16 +6,20 @@ import { Card, CardContent, Badge, Button, Page, PageHeader, cn, EmptyState, Dua
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { BatchActionsBar } from "../components/batch-actions-bar"
 import { toast } from "sonner"
-import { CachedGet } from "./types"
-import { ONBOARDING_STATUS_LABELS, EMAIL_STATUS_LABELS } from "@nba/lib/labels"
+import { CachedGet, OpenPanel, RegisterRefetch } from "./types"
+import { ONBOARDING_STATUS_LABELS, EMAIL_STATUS_LABELS, ROLE_LABELS } from "@nba/lib/labels"
+import { trackSearch } from "../lib/track-search"
 import { StatusBadge, type Tone } from "./ui"
 
 interface MembresTabProps {
   cachedGet: CachedGet
   invalidate: () => void
+  onOpenPanel: OpenPanel
+  registerRefetch?: RegisterRefetch
+  initialSearch?: string
 }
 
-export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
+export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch, initialSearch = "" }: MembresTabProps) {
   const { confirm, node: confirmNode } = useConfirm()
 
   const [membres, setMembres] = useState<any[]>([])
@@ -24,10 +28,12 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
   const [loadError, setLoadError] = useState(false)
 
   // Filters
-  const [searchQuery, setSearchQuery] = useState("")
+  const [searchQuery, setSearchQuery] = useState(initialSearch)
   const [statusFilter, setStatusFilter] = useState("")
   const [planFilter, setPlanFilter] = useState("")
   const [onboardingFilter, setOnboardingFilter] = useState("")
+  const [roleFilter, setRoleFilter] = useState("")
+  const [noSubOnly, setNoSubOnly] = useState(false)
 
   // Pagination
   const [page, setPage] = useState(1)
@@ -73,6 +79,8 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
       if (statusFilter) params.set("status", statusFilter)
       if (planFilter) params.set("planId", planFilter)
       if (onboardingFilter) params.set("onboarding", onboardingFilter)
+      if (roleFilter) params.set("role", roleFilter)
+      if (noSubOnly) params.set("noSub", "1")
       params.set("page", String(page))
       params.set("limit", String(limit))
       const { ok, data } = await cachedGet(`/api/admin/members?${params}`)
@@ -80,6 +88,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
         setMembres(data.members || [])
         setTotal(data.total || 0)
         setLoadError(false)
+        if (searchQuery) trackSearch(searchQuery, "membres", data.total ?? 0)
       } else {
         setLoadError(true)
       }
@@ -89,10 +98,29 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
     } finally {
       setLoading(false)
     }
-  }, [cachedGet, searchQuery, statusFilter, planFilter, onboardingFilter, page])
+  }, [cachedGet, searchQuery, statusFilter, planFilter, onboardingFilter, roleFilter, noSubOnly, page])
 
   useEffect(() => { fetchPlans() }, [fetchPlans])
   useEffect(() => { fetchMembres() }, [fetchMembres])
+
+  // Recherche pré-remplie (ex. recherche globale du header) : synchronise le champ local.
+  useEffect(() => {
+    if (initialSearch) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearchQuery(initialSearch)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPage(1)
+    }
+  }, [initialSearch])
+
+  // Expose le refetch au panneau latéral (actions suspendre, rôle, etc.).
+  useEffect(() => {
+    if (!registerRefetch) return
+    registerRefetch(() => {
+      fetchMembres()
+    })
+    return () => registerRefetch(null)
+  }, [fetchMembres, registerRefetch])
 
   const [updating, setUpdating] = useState<string | null>(null)
 
@@ -241,6 +269,8 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
     setStatusFilter("")
     setPlanFilter("")
     setOnboardingFilter("")
+    setRoleFilter("")
+    setNoSubOnly(false)
     setPage(1)
   }
 
@@ -263,12 +293,13 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
   }
 
   const totalPages = Math.ceil(total / limit)
-  const hasFilters = searchQuery || statusFilter || planFilter || onboardingFilter
+  const hasFilters = searchQuery || statusFilter || planFilter || onboardingFilter || roleFilter || noSubOnly
 
   function exportExcel() {
     const rows = membres.map((m: any) => [
       m.name || "",
       m.email || "",
+      m.role?.name ? (ROLE_LABELS[m.role.name] ?? m.role.name) : "",
       m.phone || "",
       m.country || "",
       m.emailStatus || "OK",
@@ -277,7 +308,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
       m.isActive ? "Oui" : "Non",
       new Date(m.createdAt).toLocaleDateString("fr-FR"),
     ])
-    const headers = ["Nom", "Email", "Téléphone", "Pays", "Statut email", "Plan", "Onboarding", "Actif", "Créé le"]
+    const headers = ["Nom", "Email", "Rôle", "Téléphone", "Pays", "Statut email", "Plan", "Onboarding", "Actif", "Créé le"]
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <?mso-application progid="Excel.Sheet"?>
@@ -467,10 +498,36 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
               value: planFilter,
               onChange: (v) => { setPlanFilter(v); setPage(1) },
             },
+            {
+              id: "role",
+              label: "Rôle",
+              options: [
+                { value: "USER", label: ROLE_LABELS.USER },
+                { value: "MEMBER", label: ROLE_LABELS.MEMBER },
+                { value: "ADMIN", label: ROLE_LABELS.ADMIN },
+                { value: "SUPER_ADMIN", label: ROLE_LABELS.SUPER_ADMIN },
+              ],
+              value: roleFilter,
+              onChange: (v) => { setRoleFilter(v); setPage(1) },
+            },
           ]}
-          activeCount={[statusFilter, onboardingFilter, planFilter].filter(Boolean).length}
+          activeCount={[statusFilter, onboardingFilter, planFilter, roleFilter, noSubOnly ? "nosub" : ""].filter(Boolean).length}
           onReset={resetFilters}
         />
+        <button
+          onClick={() => { setNoSubOnly((v) => !v); setPage(1) }}
+          aria-pressed={noSubOnly}
+          title="N'affiche que les membres sans abonnement actif"
+          className={cn(
+            "inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border text-xs font-medium transition-colors cursor-pointer",
+            noSubOnly
+              ? "border-primary/50 bg-primary/10 text-foreground"
+              : "border-border/60 bg-background text-muted-foreground hover:text-foreground hover:border-primary/50",
+          )}
+        >
+          <BellOff className="size-3.5" aria-hidden="true" />
+          Sans abonnement
+        </button>
       </div>
 
       {/* Batch actions bar */}
@@ -494,6 +551,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                       />
                     </th>
                     <th className="px-4 py-3">Membre</th>
+                    <th className="px-4 py-3 hidden sm:table-cell">Rôle</th>
                     <th className="px-4 py-3 hidden md:table-cell">Contact</th>
                     <th className="px-4 py-3 hidden md:table-cell">Email</th>
                     <th className="px-4 py-3 hidden lg:table-cell">Push</th>
@@ -510,6 +568,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                       <tr key={i} className="animate-pulse">
                         <td className="px-2 py-3"><div className="size-4 rounded bg-muted/50" /></td>
                         <td className="px-4 py-3"><div className="flex items-center gap-2"><div className="size-7 rounded-full bg-muted/50" /><div className="space-y-1"><div className="h-3 w-24 bg-muted/50 rounded" /><div className="h-2.5 w-16 bg-muted/30 rounded" /></div></div></td>
+                        <td className="px-4 py-3 hidden sm:table-cell"><div className="h-3 w-16 bg-muted/50 rounded" /></td>
                         <td className="px-4 py-3 hidden md:table-cell"><div className="h-3 w-20 bg-muted/50 rounded" /></td>
                         <td className="px-4 py-3 hidden md:table-cell"><div className="h-3 w-32 bg-muted/50 rounded" /></td>
                         <td className="px-4 py-3 hidden lg:table-cell"><div className="h-3 w-12 bg-muted/50 rounded" /></td>
@@ -520,9 +579,9 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                       </tr>
                     ))
                   ) : membres.length === 0 && loadError ? (
-                    <tr><td colSpan={10} className="py-12 text-center"><div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div></td></tr>
+                    <tr><td colSpan={11} className="py-12 text-center"><div className="flex items-center justify-center gap-3 rounded-md border border-destructive/25 bg-destructive/5 px-4 py-3 text-xs text-destructive"><span>Impossible de charger les membres.</span><Button size="sm" variant="outline" onClick={() => fetchMembres()}>Réessayer</Button></div></td></tr>
                   ) : membres.length === 0 ? (
-                    <tr><td colSpan={10} className="py-12 text-center"><EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essaie de modifier tes filtres de recherche. Appuie sur M pour réinitialiser." shortcut="M" action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} /></td></tr>
+                    <tr><td colSpan={11} className="py-12 text-center"><EmptyState icon={Inbox} title="Aucun membre trouvé" description="Essaie de modifier tes filtres de recherche. Appuie sur M pour réinitialiser." shortcut="M" action={{ label: hasFilters ? "Réinitialiser les filtres" : "Actualiser", onClick: resetFilters }} /></td></tr>
                   ) : (
                     membres.map((m: any) => (
                       <tr key={m.id} className="hover:bg-card/30 transition-colors">
@@ -539,6 +598,9 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                           <div className="font-medium text-foreground text-sm">{m.name}</div>
                           <div className="text-xs text-muted-foreground md:hidden">{m.email}{m.phone ? ` · ${m.phone}` : ""}</div>
                           <div className="text-xs text-muted-foreground">{new Date(m.createdAt).toLocaleDateString("fr-FR")}</div>
+                        </td>
+                        <td className="px-4 py-3 hidden sm:table-cell">
+                          <span className="font-medium text-muted-foreground">{m.role?.name ? (ROLE_LABELS[m.role.name] ?? m.role.name) : "—"}</span>
                         </td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           <div>{m.email}</div>
@@ -640,6 +702,16 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="flex items-center justify-end gap-1 flex-wrap">
+                            <button
+                              onClick={() => {
+                                onOpenPanel({ title: "Détails Utilisateur", type: "user", data: m })
+                              }}
+                              className="inline-flex items-center gap-1 h-10 px-2.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
+                              title="Ouvre la fiche complète du membre (KYC, broker, parcours, rôle)"
+                              aria-label={`Voir la fiche de ${m.name || m.email}`}
+                            >
+                              <Eye className="size-3.5" aria-hidden="true" /> Voir
+                            </button>
                             {m.emailStatus === "BOUNCED" || m.emailStatus === "INVALID" ? (
                               <button
                                 onClick={() => updateMember(m.id, { emailStatus: "OK" })}
@@ -756,6 +828,7 @@ export function MembresTab({ cachedGet, invalidate }: MembresTabProps) {
                   onBan={banMember}
                   onRevokeSessions={revokeSessions}
                   onDelete={deleteMember}
+                  onView={(member) => onOpenPanel({ title: "Détails Utilisateur", type: "user", data: member })}
                 />
               ))
             )}
@@ -800,6 +873,7 @@ function MemberCard({
   onBan,
   onRevokeSessions,
   onDelete,
+  onView,
 }: {
   member: any
   plans: any[]
@@ -808,6 +882,7 @@ function MemberCard({
   onBan: (email: string) => void
   onRevokeSessions: (userId: string) => void
   onDelete: (userId: string) => void
+  onView: (member: Record<string, unknown>) => void
 }) {
   const { confirm, node: confirmNode } = useConfirm()
 
@@ -852,6 +927,7 @@ function MemberCard({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span className="font-medium">{m.role?.name ? (ROLE_LABELS[m.role.name] ?? m.role.name) : "—"}</span>
         {m.phone && <span className="flex items-center gap-1"><Phone className="size-3" />{m.phone}</span>}
         {m.country && <span className="flex items-center gap-1"><User className="size-3" />{m.country}</span>}
         <span className="flex items-center gap-1"><Calendar className="size-3" />{new Date(m.createdAt).toLocaleDateString("fr-FR")}</span>
@@ -865,6 +941,13 @@ function MemberCard({
       <div className="flex items-center justify-between pt-1 border-t border-border/40">
         <OnboardingBadge status={m.onboardingStatus} />
         <div className="flex items-center gap-1">
+          <button
+            onClick={() => onView(m)}
+            className="inline-flex items-center gap-1 px-3 min-h-[40px] rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
+            aria-label={`Voir la fiche de ${m.name || m.email}`}
+          >
+            <Eye className="size-3.5" aria-hidden="true" /> Voir
+          </button>
           {m.emailStatus === "BOUNCED" || m.emailStatus === "INVALID" ? (
             <button
               onClick={() => onUpdate(m.id, { emailStatus: "OK" })}

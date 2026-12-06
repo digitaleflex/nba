@@ -109,7 +109,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
     } else if (e.key === "Enter" && focusedIndex >= 0 && focusedIndex < allOptions.length) {
       e.preventDefault()
       const option = allOptions[focusedIndex]
-      if (option.type === "user") navigateTo("users", `search=${encodeURIComponent(option.label)}`)
+      if (option.type === "user") navigateTo("membres", `search=${encodeURIComponent(option.label)}`)
       else if (option.type === "signal") navigateTo("signals", `edit=${option.id}`)
       else if (option.type === "kyc") navigateTo("kyc", `id=${option.id}`)
       else if (option.type === "audit") navigateToAuditLog()
@@ -197,7 +197,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                       <h4 className="px-2 pb-1.5 text-xs font-bold text-muted-foreground uppercase tracking-wider">Utilisateurs</h4>
                       <div className="space-y-0.5">
                         {results.users.map((u, i) => (
-                          <button key={u.id} id={`search-option-${i}`} onClick={() => navigateTo("users", `search=${encodeURIComponent(u.email)}`)} role="option" aria-selected={focusedIndex === i} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === i ? "bg-muted" : "hover:bg-muted/50"}`}>
+                          <button key={u.id} id={`search-option-${i}`} onClick={() => navigateTo("membres", `search=${encodeURIComponent(u.email)}`)} role="option" aria-selected={focusedIndex === i} className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs transition-colors text-left text-foreground cursor-pointer ${focusedIndex === i ? "bg-muted" : "hover:bg-muted/50"}`}>
                             <div>
                               <p className="font-semibold">{u.name}</p>
                               <p className="text-xs text-muted-foreground">{u.email}</p>
