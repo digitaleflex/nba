@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import {
-  Card, CardContent, Button, cn, EmptyState,
+  Card, CardContent, Button, Page, PageHeader, cn, EmptyState,
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
   Input,
 } from "@nba/design-system"
@@ -184,24 +184,22 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
   }
 
   return (
-    <div className="space-y-6">
-      {/* ═══ HEADER ═══ */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Signaux</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Créer, planifier et gérer les signaux diffusés aux membres.
-          </p>
-        </div>
-        <Button
-          size="sm"
-          className="gap-1.5 cursor-pointer"
-          onClick={() => setEditorOpen(!editorOpen)}
-        >
-          {editorOpen ? <Pencil className="size-4" /> : <Plus className="size-4" />}
-          {editorOpen ? "Masquer l'éditeur" : "Nouveau signal"}
-        </Button>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Signaux"
+        description="Créer, planifier et gérer les signaux diffusés aux membres."
+        actions={
+          <Button
+            size="sm"
+            className="gap-1.5 cursor-pointer"
+            onClick={() => setEditorOpen(!editorOpen)}
+          >
+            {editorOpen ? <Pencil className="size-4" /> : <Plus className="size-4" />}
+            {editorOpen ? "Masquer l'éditeur" : "Nouveau signal"}
+          </Button>
+        }
+      />
 
       {/* ═══ ÉDITEUR (collapsible) ═══ */}
       {editorOpen && (
@@ -353,7 +351,7 @@ export function SignalsTab({ cachedGet, invalidate, onOpenPanel }: SignalsTabPro
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </Page>
   )
 }
 

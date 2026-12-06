@@ -17,7 +17,7 @@ import {
   BarChart,
   Bar,
 } from "recharts"
-import { Card, CardContent, Badge, cn } from "@nba/design-system"
+import { Card, CardContent, Badge, Page, PageHeader, cn } from "@nba/design-system"
 import { AdminRecents } from "../components/AdminRecents"
 import { DashboardCustomizer } from "../components/DashboardCustomizer"
 import { useDashboardLayout } from "../hooks/useDashboardLayout"
@@ -75,28 +75,27 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
   })
 
   return (
-    <div className="space-y-7">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Tableau de bord</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Vue d&rsquo;ensemble de la plateforme — <span className="text-foreground/70 font-medium">tout en un coup d&rsquo;œil</span>.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setCustomizerOpen(true)}
-            className="p-2 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
-            aria-label="Personnaliser le dashboard"
-          >
-            <Settings className="size-4 text-muted-foreground" />
-          </button>
-          <Badge variant="outline" className="text-xs text-success bg-success/5 border-success/20 py-1 px-2.5 shrink-0">
-            <span className="inline-block size-1.5 rounded-full bg-success mr-1.5 animate-pulse" />
-            Live
-          </Badge>
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Tableau de bord"
+        description="Vue d'ensemble de la plateforme — tout en un coup d'œil."
+        actions={
+          <>
+            <button
+              onClick={() => setCustomizerOpen(true)}
+              className="p-2 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
+              aria-label="Personnaliser le dashboard"
+            >
+              <Settings className="size-4 text-muted-foreground" />
+            </button>
+            <Badge variant="outline" className="text-xs text-success bg-success/5 border-success/20 py-1 px-2.5 shrink-0">
+              <span className="inline-block size-1.5 rounded-full bg-success mr-1.5 animate-pulse" />
+              Live
+            </Badge>
+          </>
+        }
+      />
 
       <div className={cn("grid grid-cols-1 lg:grid-cols-4 gap-7", layout.compactMode && "compact-mode")}>
         <div className="lg:col-span-3 space-y-7">
@@ -264,7 +263,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
           </Card>
         </aside>
       </div>
-    </div>
+    </Page>
   )
 }
 

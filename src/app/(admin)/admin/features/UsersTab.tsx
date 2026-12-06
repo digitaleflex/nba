@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Search, Loader2 } from "lucide-react"
-import { Card, CardContent, Badge, Button, Input, cn, EmptyState, DualRender } from "@nba/design-system"
+import { Card, CardContent, Badge, Button, Input, Page, PageHeader, cn, EmptyState, DualRender } from "@nba/design-system"
 import { Member, CachedGet, OpenPanel, RegisterRefetch } from "./types"
 import { useDebouncedValue } from "@nba/design-system/hooks/use-debounced-value"
 import { trackSearch } from "../lib/track-search"
@@ -56,15 +56,12 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
   }, [fetchMembers, registerRefetch])
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Gestion des membres</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Recherchez des comptes, modifiez les accès ou suspendez les abonnés.
-          </p>
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Gestion des membres"
+        description="Recherchez des comptes, modifiez les accès ou suspendez les abonnés."
+      />
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
@@ -198,6 +195,6 @@ export function UsersTab({ cachedGet, onOpenPanel, registerRefetch, initialSearc
           </div>
         }
       />
-    </div>
+    </Page>
   )
 }
