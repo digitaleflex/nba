@@ -37,13 +37,11 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-2xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Support</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Besoin d&apos;aide ? Envoie-nous un message.
-        </p>
-      </div>
+    <Page gap={6} maxWidth="2xl">
+      <PageHeader
+        title="Support"
+        description="Besoin d'aide ? Envoie-nous un message."
+      />
 
       <Card className="border-border">
         <CardContent className="p-6">
@@ -107,6 +105,6 @@ export default function SupportPage() {
         </CardContent>
       </Card>
 
-    </div>
+    </Page>
   )
 }

@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, Button, Input } from "@nba/design-system"
-import { Database, Download, Trash2, ShieldAlert, ArrowLeft } from "lucide-react"
+import { Card, CardContent, Button, Input, Page, PageHeader } from "@nba/design-system"
+import { Download, Trash2, ShieldAlert, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { toast } from "sonner"
 import { apiFetch, getErrorMessage } from "@nba/lib/fetch-client"
@@ -75,16 +75,19 @@ export default function DataPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto py-8">
-      <div className="flex items-center gap-3">
-        <Link href="/dashboard/profile" className="text-muted-foreground hover:text-foreground transition-colors">
-          <ArrowLeft className="size-5" />
-        </Link>
-        <div className="flex items-center gap-2">
-          <Database className="size-5 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight">Mes données</h1>
-        </div>
-      </div>
+    <Page gap={6} maxWidth="4xl">
+      <PageHeader
+        title="Mes données"
+        actions={
+          <Link
+            href="/dashboard/profile"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Retour au profil"
+          >
+            <ArrowLeft className="size-5" />
+          </Link>
+        }
+      />
 
       <Card className="border-border/50">
         <CardContent className="p-6 space-y-5 text-sm leading-relaxed">
@@ -159,6 +162,6 @@ export default function DataPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </Page>
   )
 }

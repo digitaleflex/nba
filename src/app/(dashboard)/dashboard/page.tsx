@@ -89,13 +89,11 @@ export default async function DashboardPage() {
   ]
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Tableau de bord</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Vue d&apos;ensemble de ton activité de trading.
-        </p>
-      </div>
+    <Page gap={6}>
+      <PageHeader
+        title="Tableau de bord"
+        description="Vue d'ensemble de ton activité de trading."
+      />
 
       <PushAlertsCard variant="banner" />
 
@@ -175,6 +173,6 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </Page>
   )
 }

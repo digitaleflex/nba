@@ -14,13 +14,11 @@ export default async function LotPage({
   const direction = sp.direction === "SELL" ? "SELL" : "BUY"
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight">Calculateur de lot</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Solde + risque % + entrée + SL → lot suggéré, perte max et R:R.
-        </p>
-      </div>
+    <Page gap={6} maxWidth="2xl">
+      <PageHeader
+        title="Calculateur de lot"
+        description="Solde + risque % + entrée + SL → lot suggéré, perte max et R:R."
+      />
       <Card>
         <CardContent className="p-4 sm:p-6">
           <LotCalculatorFull
@@ -32,6 +30,6 @@ export default async function LotPage({
           />
         </CardContent>
       </Card>
-    </div>
+    </Page>
   )
 }
