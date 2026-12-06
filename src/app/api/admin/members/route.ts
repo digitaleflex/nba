@@ -23,6 +23,8 @@ export async function GET(request: NextRequest) {
     const status = searchParams.get("status") ?? ""
     const onboarding = searchParams.get("onboarding") ?? ""
     const planId = searchParams.get("planId") ?? ""
+    const role = searchParams.get("role") ?? ""
+    const noSub = searchParams.get("noSub") === "1"
     const page = Math.max(1, parseInt(searchParams.get("page") ?? "1"))
     const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") ?? "20")))
     const skip = (page - 1) * limit
@@ -44,7 +46,7 @@ export async function GET(request: NextRequest) {
       where.onboardingStatus = onboarding
     }
 
-    if (planId) {
+    if (planId && !noSub) {
       where.accessRequests = {
         some: {
           planId,
@@ -53,8 +55,18 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    if (noSub) {
+      where.accessRequests = {
+        none: { status: "APPROVED" },
+      }
+    }
+
+    if (role) {
+      where.role = { name: role }
+    }
+
     const result = await getCached(
-      `members:${query}:${status}:${onboarding}:${planId}:${page}:${limit}`,
+      `members:${query}:${status}:${onboarding}:${planId}:${role}:${noSub ? "nosub" : "all"}:${page}:${limit}`,
       async () => {
     const [members, total] = await Promise.all([
       prisma.user.findMany({

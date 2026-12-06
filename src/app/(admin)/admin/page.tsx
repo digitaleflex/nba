@@ -23,7 +23,6 @@ import { EmailsTab } from "./features/EmailsTab"
 import { SettingsTab } from "./features/SettingsTab"
 
 import { BugsTab } from "./features/BugsTab"
-import { UsersTab } from "./features/UsersTab"
 import { MembresTab } from "./features/MembresTab"
 import { NotificationsTab } from "./features/NotificationsTab"
 import { ModerationTab } from "./features/ModerationTab"
@@ -96,10 +95,21 @@ function LockedMessage({ title, desc }: { title: string; desc: string }) {
 function AdminConsoleContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const activeTab = searchParams.get("tab") || "dashboard"
+  const rawTab = searchParams.get("tab") || "dashboard"
+  // Alias temporaire issu de la fusion Membres+Comptes (#373) : ?tab=users redirige vers ?tab=membres.
+  const activeTab = rawTab === "users" ? "membres" : rawTab
   const { isSuperAdmin } = useAdminRole()
   const adminSections = getSidebarSections("admin", isSuperAdmin ? "SUPER_ADMIN" : "ADMIN")
   const SYSTEM_TABS = ["settings", "crons"]
+
+  // Alias ?tab=users → ?tab=membres (fusion #373) : remplace l'URL sans 404.
+  useEffect(() => {
+    if (rawTab === "users") {
+      const next = new URLSearchParams(searchParams.toString())
+      next.set("tab", "membres")
+      router.replace(`/admin?${next.toString()}`)
+    }
+  }, [rawTab, searchParams, router])
 
   // Context Panel State
   const [panelOpen, setPanelOpen] = useState(false)
@@ -469,8 +479,8 @@ function AdminConsoleContent() {
           <DashboardTab opsData={opsData} loadingOps={loadingOps} errorOps={errorOps} router={router} />
         )}
 
-        {activeTab === "users" && (
-          <UsersTab
+        {activeTab === "membres" && (
+          <MembresTab
             cachedGet={cachedGet}
             invalidate={invalidateAdminCache}
             onOpenPanel={openPanel}
@@ -479,10 +489,6 @@ function AdminConsoleContent() {
           />
         )}
         </div>
-
-        {activeTab === "membres" && (
-          <MembresTab cachedGet={cachedGet} invalidate={invalidateAdminCache} />
-        )}
 
         {activeTab === "requests" && (
           <RequestsTab cachedGet={cachedGet} invalidate={invalidateAdminCache} refreshOps={refreshOps} />
@@ -546,7 +552,7 @@ function AdminConsoleContent() {
             : <LockedMessage title="Cron Jobs" desc="La gestion des tâches planifiées est réservée au SUPER_ADMIN." />
         )}
 
-        {!["dashboard","users","membres","requests","signals","kyc","broker","revenue","analytics","security","fraud","emails","settings","notifications","bugs","devices","crons","moderation"].includes(activeTab) && (
+        {!["dashboard","membres","requests","signals","kyc","broker","revenue","analytics","security","fraud","emails","settings","notifications","bugs","devices","crons","moderation"].includes(activeTab) && (
           <EmptyState icon={Settings} title="Onglet inconnu" description="Cet onglet n'existe pas ou n'est plus disponible." />
         )}
 
