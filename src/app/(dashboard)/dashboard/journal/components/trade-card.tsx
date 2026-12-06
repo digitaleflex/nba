@@ -68,9 +68,12 @@ export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelet
   }
 
   return (
-    <div className={cn(
-      "rounded-lg border bg-card p-4 border-l-[3px] transition-colors hover:border-l-opacity-80",
-      colors.border,
+    <div
+      role="listitem"
+      tabIndex={0}
+      className={cn(
+      "border-b border-border/40 py-3 transition-colors hover:bg-muted/30",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset",
     )}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 space-y-1.5 flex-1">
