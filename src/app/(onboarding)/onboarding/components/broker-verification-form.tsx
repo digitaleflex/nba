@@ -73,18 +73,6 @@ export function BrokerVerificationForm({
 
   return (
     <div className={animated ? "space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500" : "space-y-6"}>
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-md bg-primary/10">
-          <Video className="size-5 text-primary" />
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold">Vérification Broker</h2>
-          <p className="text-sm text-muted-foreground">
-            Fournis les informations de ton compte de trading
-          </p>
-        </div>
-      </div>
-
       <Card size="sm" className="relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         <form onSubmit={handleSubmit}>

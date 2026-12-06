@@ -125,35 +125,35 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
     const reporterEmail = d.userEmail || selected.user?.email || ""
 
     return (
-      <div className="space-y-6">
+      <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
         <button onClick={() => setSelected(null)} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
           <ChevronLeft className="size-4" /> Retour aux bugs
         </button>
 
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold text-foreground">{d.subject || selected.title}</h1>
+        <PageHeader
+          title={d.subject || selected.title}
+          actions={
+            <>
               <Badge variant="outline" className={cn("text-xs", sevCfg.className)}>{sev}</Badge>
-            </div>
-            <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2">
-              <span className="font-semibold text-foreground/80">{reporterName}</span>
-              {reporterEmail && (
-                <>
-                  <span className="text-muted-foreground">·</span>
-                  <a href={`/admin?tab=members&search=${reporterEmail}`} className="hover:text-foreground transition-colors underline underline-offset-2 decoration-dotted">
-                    {reporterEmail}
-                  </a>
-                </>
-              )}
+              <Badge variant="outline" className={cn("text-xs shrink-0", sc.color)}>
+                <StatusIcon className="size-3 mr-1" />{sc.label}
+              </Badge>
+            </>
+          }
+        />
+        <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-2">
+          <span className="font-semibold text-foreground/80">{reporterName}</span>
+          {reporterEmail && (
+            <>
               <span className="text-muted-foreground">·</span>
-              <span>{formatDate(selected.createdAt)}</span>
-            </p>
-          </div>
-          <Badge variant="outline" className={cn("text-xs shrink-0", sc.color)}>
-            <StatusIcon className="size-3 mr-1" />{sc.label}
-          </Badge>
-        </div>
+              <a href={`/admin?tab=members&search=${reporterEmail}`} className="hover:text-foreground transition-colors underline underline-offset-2 decoration-dotted">
+                {reporterEmail}
+              </a>
+            </>
+          )}
+          <span className="text-muted-foreground">·</span>
+          <span>{formatDate(selected.createdAt)}</span>
+        </p>
 
         <Card className="border-border bg-card/30">
           <CardContent className="p-5 space-y-4">
@@ -236,7 +236,7 @@ export function BugsTab({ cachedGet }: { cachedGet: CachedGet }) {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </Page>
     )
   }
 

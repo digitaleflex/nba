@@ -107,7 +107,7 @@ export default function CoachingPage() {
   // ─── Vue détail membre ───
   if (journal) {
     return (
-      <div className="max-w-5xl mx-auto p-6 space-y-6">
+      <Page maxWidth="6xl" className="p-6" gap={6}>
         <button
           onClick={() => setJournal(null)}
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
@@ -115,10 +115,10 @@ export default function CoachingPage() {
           <ArrowLeft className="size-4" /> Tous les membres
         </button>
 
-        <div>
-          <h1 className="text-xl font-bold tracking-tight">{journal.user.name || journal.user.email}</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">{journal.user.email}</p>
-        </div>
+        <PageHeader
+          title={journal.user.name || journal.user.email}
+          description={journal.user.name ? journal.user.email : undefined}
+        />
 
         {error && <p className="text-xs text-rose-600">{error}</p>}
 
@@ -172,7 +172,7 @@ export default function CoachingPage() {
             </div>
           </CardContent></Card>
         )}
-      </div>
+      </Page>
     )
   }
 

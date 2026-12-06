@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation"
 import { prisma } from "@nba/lib/db"
 import { getServerSession } from "@nba/lib/get-session"
 import { canViewSignal } from "@nba/modules/signals/policies/signal-policy"
-import { Card, CardContent, Badge } from "@nba/design-system"
+import { Card, CardContent, Badge, Page, PageHeader } from "@nba/design-system"
 import { Calendar, User, ChevronLeft } from "lucide-react"
 import { MarkdownMessage } from "@nba/lib/markdown"
 import Link from "next/link"
@@ -96,11 +96,13 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
   }
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <Page maxWidth="4xl" gap={6}>
       <Link href="/dashboard/signals" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors min-h-[44px] py-2 -ml-2 px-2 rounded-lg active:bg-muted">
         <ChevronLeft className="size-4" />
         Retour au flux
       </Link>
+
+      <PageHeader title="Signal" />
 
       <Card className="relative overflow-hidden border border-primary/20 bg-card">
         <div className="absolute inset-y-0 left-0 w-1 bg-primary sm:w-1.5" />
@@ -216,6 +218,6 @@ export default async function SignalDetailPage({ params }: { params: Promise<{ i
         </CardContent>
       </Card>
       <FirstSignalJournalGuide />
-    </div>
+    </Page>
   )
 }

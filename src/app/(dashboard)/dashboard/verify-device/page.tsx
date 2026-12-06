@@ -2,9 +2,9 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, Button, Input } from "@nba/design-system"
+import { Card, CardContent, Button, Input, Page, PageHeader } from "@nba/design-system"
 import { toast } from "sonner"
-import { KeyRound, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 
 export default function VerifyDevicePage() {
   const router = useRouter()
@@ -38,18 +38,12 @@ export default function VerifyDevicePage() {
   }
 
   return (
-    <div className="max-w-md mx-auto">
+    <Page maxWidth="md" gap={6}>
+      <PageHeader
+        title="Vérifier un appareil"
+        description="Saisis le code à 6 chiffres reçu par email pour valider cet appareil."
+      />
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <KeyRound className="size-5 text-primary" />
-            Vérifier un appareil
-          </CardTitle>
-          <CardDescription>
-            Saisissez le code à 6 chiffres reçu par email pour valider cet
-            appareil.
-          </CardDescription>
-        </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
@@ -75,6 +69,6 @@ export default function VerifyDevicePage() {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </Page>
   )
 }
