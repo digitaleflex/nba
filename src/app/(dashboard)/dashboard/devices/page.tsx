@@ -135,31 +135,25 @@ export default function DevicesPage() {
   }
 
   return (
-    <>
-      <div className="space-y-8 max-w-4xl mx-auto">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <MonitorSmartphone className="size-6 text-primary" />
-            Mes appareils
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Gère les appareils connectés à ton compte.
-          </p>
-        </div>
-        {devices.length > 1 && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={revokeOthers}
-            disabled={busy}
-            className="text-destructive hover:text-destructive"
-          >
-            <ShieldOff className="size-4" />
-            Révoquer tous les autres appareils
-          </Button>
-        )}
-      </div>
+    <Page gap={6} maxWidth="4xl">
+      <PageHeader
+        title="Mes appareils"
+        description="Gère les appareils connectés à ton compte."
+        actions={
+          devices.length > 1 ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={revokeOthers}
+              disabled={busy}
+              className="text-destructive hover:text-destructive"
+            >
+              <ShieldOff className="size-4" />
+              Révoquer tous les autres appareils
+            </Button>
+          ) : undefined
+        }
+      />
 
       <div className="flex flex-col gap-2 rounded-md border border-border bg-muted/30 p-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span>
@@ -284,7 +278,6 @@ export default function DevicesPage() {
         </div>
       )}
       {node}
-      </div>
-    </>
+    </Page>
   )
 }
