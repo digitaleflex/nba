@@ -287,7 +287,7 @@ export function NotificationBell() {
             </div>
           </div>
 
-          <div className="max-h-80 overflow-y-auto" role="region" aria-label="Contenu défilant">
+          <div className="max-h-80 overflow-y-auto" role="region" aria-label="Notifications" tabIndex={0}>
             {loading ? (
               <div className="flex items-center justify-center py-8">
                 <Loader2 className="size-5 animate-spin text-muted-foreground" />

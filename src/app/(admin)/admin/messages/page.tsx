@@ -520,7 +520,7 @@ export default function AdminMessagesPage() {
                   Non lus uniquement
                 </label>
               </div>
-              <div className="overflow-y-auto flex-1" role="region" aria-label="Contenu défilant">
+              <div className="overflow-y-auto flex-1" role="region" aria-label="Liste des conversations" tabIndex={0}>
                 {loading ? (
                   <div className="flex justify-center py-10">
                     <Loader2 className="size-6 animate-spin text-primary" />
@@ -598,7 +598,7 @@ export default function AdminMessagesPage() {
                     </div>
                   </div>
 
-                  <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto p-4 space-y-3" role="region" aria-label="Contenu défilant">
+                  <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto p-4 space-y-3" role="region" aria-label="Fil de discussion" tabIndex={0}>
                     {loadingOlder && (
                       <div className="flex justify-center py-2">
                         <Loader2 className="size-4 animate-spin text-muted-foreground" />
@@ -671,7 +671,7 @@ export default function AdminMessagesPage() {
               />
             </div>
 
-            <div className="max-h-56 overflow-y-auto space-y-1" role="region" aria-label="Contenu défilant">
+            <div className="max-h-56 overflow-y-auto space-y-1" role="region" aria-label="Résultats de recherche" tabIndex={0}>
               {searching && (
                 <div className="flex justify-center py-4">
                   <Loader2 className="size-5 animate-spin text-primary" />
@@ -735,7 +735,7 @@ export default function AdminMessagesPage() {
           <DialogHeader>
             <DialogTitle>File de modération</DialogTitle>
           </DialogHeader>
-          <div className="space-y-2 max-h-[60vh] overflow-y-auto" role="region" aria-label="Contenu défilant">
+          <div className="space-y-2 max-h-[60vh] overflow-y-auto" role="region" aria-label="File de modération" tabIndex={0}>
             {loadingReports && (
               <div className="flex justify-center py-6">
                 <Loader2 className="size-5 animate-spin text-primary" />

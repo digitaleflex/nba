@@ -164,7 +164,7 @@ export default function FraudDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-xl border p-6 space-y-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Evenements recents (HAUT/CRITIQUE)</h2>
-          <div className="overflow-x-auto" role="region" aria-label="Contenu défilant">
+          <div className="overflow-x-auto" role="region" aria-label="Événements récents" tabIndex={0}>
             <table className="w-full text-xs text-left">
               <thead><tr className="border-b text-muted-foreground uppercase tracking-wider">
                 <th className="px-3 py-2">Date</th><th className="px-3 py-2">Type</th><th className="px-3 py-2">Severite</th><th className="px-3 py-2">Utilisateur</th><th className="px-3 py-2">IP</th>
