@@ -11,6 +11,7 @@ import {
   Users, LayoutGrid, ChevronDown, ChevronUp, ExternalLink,
 } from "lucide-react"
 import { toast } from "sonner"
+import { Page, PageHeader } from "@nba/design-system"
 import type { AuditEvent, AuditFilters, AuditView } from "@nba/lib/audit/types"
 import { getActionIcon, getActionLabel, getResourceIcon, getResourceLabel } from "@nba/lib/audit/labels"
 import { renderDescription } from "@nba/lib/audit/renderers"
@@ -488,28 +489,19 @@ export default function AuditCenterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="size-10 rounded-md bg-primary/10 flex items-center justify-center">
-            <Shield className="size-5 text-primary" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold">Centre d&apos;audit</h1>
-            <p className="text-sm text-muted-foreground flex items-center gap-2">
-              <span>{total} événement{total > 1 ? "s" : ""}</span>
-              {errorCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-medium">
-                  <span className="size-1.5 rounded-full bg-rose-500" />
-                  {errorCount} erreur{errorCount > 1 ? "s" : ""}
-                </span>
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Live indicator */}
+    <Page gap={6} maxWidth="6xl">
+      <PageHeader
+        title="Centre d'audit"
+        description={`${total} événement${total > 1 ? "s" : ""}`}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {errorCount > 0 && (
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                <span className="size-1.5 rounded-full bg-rose-500" />
+                {errorCount} erreur{errorCount > 1 ? "s" : ""}
+              </span>
+            )}
+            {/* Live indicator */}
           {newEventCount > 0 && (
             <button onClick={acceptLiveEvents}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/10 text-success border border-emerald-200/50 dark:border-emerald-900/30 hover:bg-emerald-500/20 transition-colors animate-pulse"
@@ -603,8 +595,9 @@ export default function AuditCenterPage() {
               <span className="hidden sm:inline">Purger</span>
             </button>
           </div>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
       {/* Search + Filters */}
       <div className="flex flex-col gap-3">
@@ -981,6 +974,6 @@ export default function AuditCenterPage() {
           </div>
         </div>
       )}
-    </div>
+    </Page>
   )
 }

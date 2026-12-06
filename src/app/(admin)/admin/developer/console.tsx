@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState, useCallback } from "react"
-import { Loader2, Terminal, Server, Database, Activity, FileJson, Box, RefreshCw, Eye, EyeOff, Cpu, Zap, AlertTriangle } from "lucide-react"
-import { Card, CardContent, Badge, Button } from "@nba/design-system"
+import { Loader2, Server, Database, Activity, FileJson, Box, RefreshCw, Eye, EyeOff, Cpu, Zap, AlertTriangle } from "lucide-react"
+import { Card, CardContent, Badge, Button, Page, PageHeader } from "@nba/design-system"
 import { toast } from "sonner"
 
 export function DeveloperConsole() {
@@ -47,19 +47,17 @@ export function DeveloperConsole() {
   const isDegraded = circuits && Object.values(circuits).some((v: any) => v === "open")
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between border-b border-border pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
-            <Terminal className="size-5" /> Mode Développeur
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">Contrôle total de la plateforme</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {isDegraded && <Badge className="text-xs bg-red-500/10 text-red-500 border-red-500/20">⚠ Circuits dégradés</Badge>}
-          <Button size="sm" variant="outline" onClick={loadAll}><RefreshCw className="size-4 mr-1" /> Rafraîchir</Button>
-        </div>
-      </div>
+    <Page gap={6} maxWidth="6xl">
+      <PageHeader
+        title="Mode Développeur"
+        description="Contrôle total de la plateforme"
+        actions={
+          <>
+            {isDegraded && <Badge className="text-xs bg-red-500/10 text-red-500 border-red-500/20">⚠ Circuits dégradés</Badge>}
+            <Button size="sm" variant="outline" onClick={loadAll}><RefreshCw className="size-4 mr-1" /> Rafraîchir</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <StatCard icon={Cpu} label="Node.js" value={sysInfo?.node || "—"} />
@@ -196,7 +194,7 @@ export function DeveloperConsole() {
           </CardContent></Card>
         </div>
       )}
-    </div>
+    </Page>
   )
 }
 
