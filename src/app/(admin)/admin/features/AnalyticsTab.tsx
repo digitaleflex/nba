@@ -28,7 +28,7 @@ import {
   RadialBarChart,
   RadialBar,
 } from "recharts"
-import { Card, CardContent, cn, EmptyState } from "@nba/design-system"
+import { Card, CardContent, cn, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { StatCard, SectionTitle, TabLoading, DANGER_BOX } from "./ui"
 
 interface AnalyticsData {
@@ -108,31 +108,30 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
   const trendPositive = data.growth.changePct >= 0
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Analytics</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Croissance, répartition et activité de la plateforme.
-          </p>
-        </div>
-        <div className="flex items-center gap-1 bg-muted/40 p-1 rounded-lg">
-          {PERIODS.map((p) => (
-            <button
-              key={p.value}
-              onClick={() => setDays(p.value)}
-              className={cn(
-                "text-xs px-3 py-1 rounded-md transition-colors cursor-pointer",
-                days === p.value
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Analytics"
+        description="Croissance, répartition et activité de la plateforme."
+        actions={
+          <div className="flex items-center gap-1 bg-muted/40 p-1 rounded-lg">
+            {PERIODS.map((p) => (
+              <button
+                key={p.value}
+                onClick={() => setDays(p.value)}
+                className={cn(
+                  "text-xs px-3 py-1 rounded-md transition-colors cursor-pointer",
+                  days === p.value
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        }
+      />
 
       {/* KPI */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -344,6 +343,6 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </Page>
   )
 }

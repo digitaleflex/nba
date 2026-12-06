@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Loader2, FileX } from "lucide-react"
-import { Card, CardContent, Badge, Button, cn, EmptyState } from "@nba/design-system"
+import { Card, CardContent, Badge, Button, cn, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { BrokerVerification, CachedGet, OpenPanel, RegisterRefetch } from "./types"
 import { FilterPills } from "../components/filter-pills"
 
@@ -53,14 +53,12 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
   }, [fetchBroker, registerRefetch])
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Vérifications Broker</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Vérifiez la liaison de compte broker des utilisateurs avec les vidéos fournies.
-          </p>
-        </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Vérifications Broker"
+        description="Vérifiez la liaison de compte broker des utilisateurs avec les vidéos fournies."
+        actions={
         <FilterPills
           options={[
             { value: "ALL", label: "Tous" },
@@ -71,8 +69,8 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
           active={brokerStatusFilter}
           onChange={(v) => { setBrokerStatusFilter(v); setBrokerPage(1) }}
         />
-      </div>
-
+        }
+      />
       {loadingBroker ? (
         <div className="py-20 flex justify-center"><Loader2 className="animate-spin text-primary" /></div>
       ) : brokerDocs.length > 0 ? (
@@ -170,6 +168,6 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
           }}
         />
       )}
-    </div>
+    </Page>
   )
 }

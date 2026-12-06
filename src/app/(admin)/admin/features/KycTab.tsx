@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { toast } from "sonner"
 import { ImageIcon, Loader2, FileX } from "lucide-react"
-import { Card, CardContent, Badge, Button, cn, SwipeableRow, useMediaQuery, EmptyState } from "@nba/design-system"
+import { Card, CardContent, Badge, Button, cn, SwipeableRow, useMediaQuery, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { KYCDoc, CachedGet, OpenPanel, RegisterRefetch } from "./types"
 import { FilterPills } from "../components/filter-pills"
 
@@ -73,14 +73,12 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
   )
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Dossiers KYC</h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Examinez et validez les pièces d&apos;identité des abonnés.
-          </p>
-        </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Dossiers KYC"
+        description="Examinez et validez les pièces d'identité des abonnés."
+        actions={
         <FilterPills
           options={[
             { value: "ALL", label: "Tous" },
@@ -91,8 +89,8 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
           active={kycStatusFilter}
           onChange={(v) => { setKycStatusFilter(v); setKycPage(1) }}
         />
-      </div>
-
+        }
+      />
       {loadingKyc ? (
         <div className="py-20 flex justify-center"><Loader2 className="animate-spin text-primary" /></div>
       ) : kycDocs.length > 0 ? (
@@ -209,6 +207,6 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
           }}
         />
       )}
-    </div>
+    </Page>
   )
 }
