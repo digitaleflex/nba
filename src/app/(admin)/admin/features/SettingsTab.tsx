@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { Loader2, Plus, Trash2, GripVertical, Package } from "lucide-react"
 import { toast } from "sonner"
-import { Card, CardContent, Input, Button, cn, EmptyState } from "@nba/design-system"
+import { Card, CardContent, Input, Button, cn, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { CachedGet } from "./types"
 
@@ -116,16 +116,17 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
   })
 
   return (
-    <div className="space-y-10 max-w-3xl">
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       {confirmNode}
+      <PageHeader
+        title="Paramètres système"
+        description="Configuration SMTP et gestion des abonnements."
+      />
+      {/* max-w-3xl : conserve la colonne étroite d'origine à l'intérieur du gabarit uniforme. */}
+      <div className="max-w-3xl space-y-10">
       {/* ── SMTP ── */}
       <div className="space-y-6">
-        <div className="flex items-center justify-between border-b border-border/40 pb-5">
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">Paramètres système</h1>
-            <p className="text-xs text-muted-foreground mt-1">Configuration SMTP et gestion des abonnements.</p>
-          </div>
-        </div>
 
         <Card className="border-border/60 bg-card">
           <CardContent className="p-6 space-y-4">
@@ -225,6 +226,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
           </CardContent>
         </Card>
       )}
-    </div>
+      </div>
+    </Page>
   )
 }

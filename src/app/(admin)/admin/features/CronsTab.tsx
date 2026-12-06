@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useCallback } from "react"
-import { Card, CardContent, cn, EmptyState } from "@nba/design-system"
+import { Card, CardContent, cn, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { Clock, Play, RefreshCw, Loader2, CheckCircle2, XCircle, HelpCircle, FileText } from "lucide-react"
 import { toast } from "sonner"
 
@@ -93,31 +93,29 @@ export function CronsTab() {
 
   if (jobs.length === 0) {
     return (
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight">Cron Jobs</h2>
-        </div>
-        <EmptyState icon={Clock} title="Aucun cron job configuré" description="Les tâches planifiées apparaîtront ici une fois configurées." />
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader title="Cron Jobs" />
+      <EmptyState icon={Clock} title="Aucun cron job configuré" description="Les tâches planifiées apparaîtront ici une fois configurées." />
+    </Page>
     )
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight">Cron Jobs</h2>
-          <p className="text-sm text-muted-foreground">
-            {jobs.length} tâche{jobs.length > 1 ? "s" : ""} planifiée{jobs.length > 1 ? "s" : ""}
-          </p>
-        </div>
-        <button
-          onClick={() => { setLoading(true); fetchCrons() }}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-        >
-          <RefreshCw className="size-4" /> Actualiser
-        </button>
-      </div>
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+      <PageHeader
+        title="Cron Jobs"
+        description={`${jobs.length} tâche${jobs.length > 1 ? "s" : ""} planifiée${jobs.length > 1 ? "s" : ""}`}
+        actions={
+          <button
+            onClick={() => { setLoading(true); fetchCrons() }}
+            className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-border/60 text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+          >
+            <RefreshCw className="size-4" /> Actualiser
+          </button>
+        }
+      />
 
       <div className="space-y-2">
         {jobs.map((job, idx) => {
@@ -179,6 +177,6 @@ export function CronsTab() {
           )
         })}
       </div>
-    </div>
+    </Page>
   )
 }
