@@ -286,6 +286,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             <Checkbox
               checked={selectedCount > 0 && pendingIds.every((id) => selectedIds.has(id))}
               onCheckedChange={toggleSelectAllPending}
+              aria-label="Sélectionner toutes les demandes en attente"
             />
             <span className="text-xs text-muted-foreground">
               {selectedCount > 0 ? `${selectedCount} sélectionnée${selectedCount > 1 ? "s" : ""}` : "Sélectionner les demandes en attente"}
@@ -334,6 +335,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                         checked={selectedIds.has(req.id)}
                         onCheckedChange={() => toggleSelect(req.id)}
                         className="mt-1"
+                        aria-label={`Sélectionner la demande de ${req.user.name}`}
                       />
                     )}
                     <div>
