@@ -195,7 +195,7 @@ export default function FraudDashboard() {
                     <p className="text-xs font-mono">{ip}</p>
                     <p className="text-xs text-muted-foreground">TTL: {Math.round(ttl / 60)}min</p>
                   </div>
-                  <button onClick={() => unblockIp(ip)} className="p-1.5 rounded-md hover:bg-accent cursor-pointer"><Unlock className="size-3.5" /></button>
+                  <button onClick={() => unblockIp(ip)} className="p-1.5 rounded-md hover:bg-accent cursor-pointer" aria-label={`Débloquer l'adresse IP ${ip}`} title="Débloquer"><Unlock className="size-3.5" aria-hidden="true" /></button>
                 </div>
               ))}
             </div>

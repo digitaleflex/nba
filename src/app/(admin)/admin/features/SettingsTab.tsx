@@ -179,8 +179,8 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
                       {plan.price} {plan.currency} · {plan.durationDays} jours · ordre {plan.sortOrder}
                     </p>
                   </div>
-                  <button onClick={() => handleDeletePlan(plan.id)} className="p-1.5 text-muted-foreground hover:text-destructive transition-colors">
-                    <Trash2 className="size-4" />
+                  <button onClick={() => handleDeletePlan(plan.id)} className="p-1.5 text-muted-foreground hover:text-destructive transition-colors" aria-label={`Supprimer le plan ${plan.name}`} title="Supprimer">
+                    <Trash2 className="size-4" aria-hidden="true" />
                   </button>
                 </CardContent>
               </Card>
