@@ -55,7 +55,7 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
                   <span className="label-mono text-muted-foreground">{kpi.label}</span>
               {(() => { const Icon = iconMap[kpi.iconName]; return Icon ? <Icon className={cn("size-4", kpi.tone)} /> : null })()}
                 </div>
-                <p className="font-display text-3xl tabular-nums text-muted-foreground flex items-center gap-2">
+                <p className="font-display text-2xl tabular-nums text-muted-foreground flex items-center gap-2">
                   —
                   <Tooltip>
                     <TooltipTrigger>
@@ -83,7 +83,7 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
               <span className="label-mono text-muted-foreground">{kpi.label}</span>
               {(() => { const Icon = iconMap[kpi.iconName]; return Icon ? <Icon className={cn("size-4", kpi.tone)} /> : null })()}
             </div>
-            <p className={cn("font-display text-3xl tabular-nums", kpi.tone)}>{kpi.value}</p>
+            <p className={cn("font-display text-2xl tabular-nums", kpi.tone)}>{kpi.value}</p>
           </CardContent>
         </Card>
       ))}

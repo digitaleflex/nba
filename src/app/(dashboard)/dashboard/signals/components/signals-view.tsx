@@ -167,7 +167,7 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
           {(!head || head.rest) && (
             <div className={cn(
               "text-foreground whitespace-pre-wrap leading-relaxed break-words line-clamp-6",
-              head ? "font-mono text-[13px] tabular-nums" : "text-sm"
+              head ? "font-mono text-xs tabular-nums" : "text-sm"
             )}>
               <MarkdownMessage content={head ? head.rest : signal.content} />
             </div>

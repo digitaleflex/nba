@@ -64,6 +64,18 @@
   --spacing-10: 40px;
   --spacing-12: 48px;
 
+  /* Échelle typographique « Le Registre » (REG-08, #409) : 6 tailles maximum.
+   * xs 12px · sm 14px · base 16px · lg 18px · xl 20px · 2xl 24px.
+   * Règles : aucun text-[...] arbitraire, aucun text-3xl/4xl/5xl (rabattre sur
+   * 2xl), aucun texte sous 12 px (voir #408). Les micro-labels passent en
+   * text-xs + uppercase/tracking, pas en taille réduite. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
   /* Coins quasi droits : le registre n'a pas de cartes arrondies.
      (rounded-full reste rond : avatars, pastilles.) */
   --radius-xs: 0px;

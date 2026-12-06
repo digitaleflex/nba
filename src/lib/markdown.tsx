@@ -56,7 +56,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(<strong key={key}>{renderInline(m[1], key)}</strong>)
     } else if (name === "code") {
       nodes.push(
-        <code key={key} className="px-1 py-0.5 rounded bg-black/10 text-[0.85em]">
+        <code key={key} className="px-1 py-0.5 rounded bg-black/10 text-xs">
           {m[1]}
         </code>,
       )

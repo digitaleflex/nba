@@ -145,17 +145,17 @@ export default function MaintenancePage() {
             </div>
           </div>
 
-          <div className="animate-slide-up stagger-3 font-[Space_Grotesk,sans-serif] text-[13px] font-bold uppercase tracking-[0.14em] text-slate-500">
+          <div className="animate-slide-up stagger-3 font-[Space_Grotesk,sans-serif] text-sm font-bold uppercase tracking-[0.14em] text-slate-500">
             NeverBrokeAgain
           </div>
-          <h1 className="animate-slide-up stagger-3 mt-2 font-[Space_Grotesk,sans-serif] text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-slate-100 max-[480px]:text-[22px]">
+          <h1 className="animate-slide-up stagger-3 mt-2 font-[Space_Grotesk,sans-serif] text-2xl font-bold leading-[1.15] tracking-[-0.03em] text-slate-100 max-[480px]:text-xl">
             Nous peaufinons
             <br />
             <em className="bg-[linear-gradient(135deg,#60A5FA_0%,#818CF8_45%,#A78BFA_100%)] bg-clip-text font-bold not-italic text-transparent">
               l’expérience
             </em>
           </h1>
-          <p className="animate-slide-up stagger-4 mt-3 text-[14.5px] leading-6 text-slate-400 max-[480px]:text-sm">
+          <p className="animate-slide-up stagger-4 mt-3 text-sm leading-6 text-slate-400">
             Nous mettons à jour la plateforme pour vous offrir
             <br className="max-[480px]:hidden" />
             une expérience encore plus fluide.{" "}

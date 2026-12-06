@@ -13,7 +13,7 @@ export default function ForbiddenPage() {
           <ShieldX className="size-8 text-warning" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">403</h1>
+          <h1 className="text-2xl font-bold tracking-tight">403</h1>
           <p className="text-lg font-semibold">Accès refusé</p>
           <p className="text-sm text-muted-foreground">
             Vous n&rsquo;avez pas les permissions nécessaires pour accéder à cette page.

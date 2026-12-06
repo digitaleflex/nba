@@ -17,7 +17,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <TrendingUp className="size-8 text-destructive" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">500</h1>
+          <h1 className="text-2xl font-bold tracking-tight">500</h1>
           <p className="text-lg font-semibold">Erreur serveur</p>
           <p className="text-sm text-muted-foreground">
             Une erreur inattendue est survenue de notre côté. Pas d&rsquo;inquiétude, vos données sont en sécurité. Nous rétablissons l&rsquo;accès automatiquement.

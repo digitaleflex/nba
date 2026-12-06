@@ -13,7 +13,7 @@ export default function UnauthorizedPage() {
           <TrendingUp className="size-8 text-destructive" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold tracking-tight">401</h1>
+          <h1 className="text-2xl font-bold tracking-tight">401</h1>
           <p className="text-lg font-semibold">Non authentifié</p>
           <p className="text-sm text-muted-foreground">
             Vous devez être connecté pour accéder à cette page.

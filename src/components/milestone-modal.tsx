@@ -63,7 +63,7 @@ export function MilestoneModal() {
               initial={{ scale: reduce ? 1 : 0, rotate: reduce ? 0 : -20 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={reduce ? { duration: 0.001 } : { delay: 0.2, type: "spring", stiffness: 200 }}
-              className="text-5xl block mb-4"
+              className="text-2xl block mb-4"
             >
               {milestone.emoji}
             </motion.span>
