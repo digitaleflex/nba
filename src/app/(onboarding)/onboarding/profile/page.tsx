@@ -66,7 +66,7 @@ export default function ProfilePage() {
           <User className="size-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-lg font-semibold">Compléter votre profil</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Compléter votre profil</h1>
           <p className="text-sm text-muted-foreground">
             Quelques informations pour personnaliser votre expérience
           </p>
