@@ -56,6 +56,27 @@ jobs:
       - run: npx prisma generate
       - run: pnpm build
 
+  design-scan:
+    name: Design Scan (informatif)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Informatif, non bloquant : le rapport signale les écarts sans bloquer la PR.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Scan statique du design system
+        run: node scripts/design-scan.cjs --json --out design-scan-report.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: design-scan-report
+          path: design-scan-report.json
+          retention-days: 30
+
   prisma:
     name: Prisma Validate
     needs: quality
