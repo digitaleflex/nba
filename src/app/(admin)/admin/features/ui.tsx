@@ -87,11 +87,26 @@ export const COMMON_STATUS_TONES: Record<string, Tone> = {
   BREAKEVEN: "neutral",
 }
 
-/** Titre de section standard (remplace les SectionTitle locaux). */
-export function SectionTitle({ children, className }: { children: ReactNode; className?: string }) {
+/**
+ * Titre de section numéroté « § 01 — Titre » (charte « Le Registre »).
+ * Le numéro est décoratif : `aria-hidden` pour ne pas le faire lire en
+ * doublon par les lecteurs d'écran. Filet signature `via-primary/30`
+ * (cf. signal-wizard/step-content.tsx).
+ */
+export function SectionTitle({ children, index, className }: { children: ReactNode; index?: number; className?: string }) {
+  const number = typeof index === "number" ? `§ ${String(index).padStart(2, "0")}` : null
   return (
-    <h3 className={cn("text-xs font-bold uppercase tracking-wider text-muted-foreground pb-4 border-b border-border/40", className)}>
+    <h3 className={cn("relative text-xs font-bold uppercase tracking-wider text-muted-foreground pb-4 border-b border-border/40", className)}>
+      {number && (
+        <span aria-hidden="true" className="label-mono text-primary mr-2">
+          {number}
+        </span>
+      )}
       {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
+      />
     </h3>
   )
 }

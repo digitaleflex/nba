@@ -145,7 +145,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/40">
-            <SectionTitle>Inscriptions — {data.growth.days} derniers jours</SectionTitle>
+            <SectionTitle index={1}>Inscriptions — {data.growth.days} derniers jours</SectionTitle>
             <span className={cn(
               "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
               trendPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
@@ -187,7 +187,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
-            <SectionTitle>Répartition des membres par statut</SectionTitle>
+            <SectionTitle index={2}>Répartition des membres par statut</SectionTitle>
             <div className="pt-2 relative h-[240px]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -225,7 +225,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
 
         <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
-            <SectionTitle>Vérification KYC</SectionTitle>
+            <SectionTitle index={3}>Vérification KYC</SectionTitle>
             <div className="relative h-[160px] pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <RadialBarChart
@@ -267,7 +267,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       {/* ABONNEMENTS PAR PLAN */}
       <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
-          <SectionTitle>Abonnements actifs par plan</SectionTitle>
+          <SectionTitle index={4}>Abonnements actifs par plan</SectionTitle>
           {data.plansBreakdown.length > 0 ? (
             <div className="pt-4 h-56">
               <ResponsiveContainer width="100%" height="100%">
@@ -303,7 +303,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
-            <SectionTitle>Messagerie</SectionTitle>
+            <SectionTitle index={5}>Messagerie</SectionTitle>
             <div className="pt-4 grid grid-cols-3 gap-3 text-center">
               <div>
                 <p className="text-xl font-bold tabular-nums text-foreground">{data.messaging.conversations}</p>
@@ -323,7 +323,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
 
         <Card className="border-border/60 bg-card">
           <CardContent className="p-6">
-            <SectionTitle>Infrastructure & sessions</SectionTitle>
+            <SectionTitle index={6}>Infrastructure & sessions</SectionTitle>
             <div className="pt-4 grid grid-cols-2 gap-3 text-center">
               <div>
                 <p className="text-xl font-bold tabular-nums text-foreground flex items-center justify-center gap-1">

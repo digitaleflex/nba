@@ -142,7 +142,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
       <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/40">
-            <SectionTitle>MRR ajouté & cumulé — 6 derniers mois</SectionTitle>
+            <SectionTitle index={1}>MRR ajouté & cumulé — 6 derniers mois</SectionTitle>
           </div>
           <div className="pt-4 h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -162,7 +162,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
       {/* Détail par plan */}
       <Card className="border-border/60 bg-card">
         <CardContent className="p-6">
-          <SectionTitle>Revenus par plan</SectionTitle>
+          <SectionTitle index={2}>Revenus par plan</SectionTitle>
           {data.breakdown.length > 0 ? (
             <div className="pt-4 h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -208,7 +208,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
         return (
           <Card className="border-border/60 bg-card">
             <CardContent className="p-6">
-              <SectionTitle>Plan le plus rentable</SectionTitle>
+              <SectionTitle index={3}>Plan le plus rentable</SectionTitle>
               <div className="pt-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex size-12 items-center justify-center rounded-md bg-emerald-500/10">
