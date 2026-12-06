@@ -12,7 +12,7 @@ export function useDeviceFingerprint() {
 
   useEffect(() => {
     if (fpRef.current) return
-    fpRef.current = FingerprintJS.load()
+    fpRef.current = FingerprintJS.load({ monitoring: false })
       .then((fp) => fp.get())
       .then((result) => {
         const visitorId = result.visitorId
