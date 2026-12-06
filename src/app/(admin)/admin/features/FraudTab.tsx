@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react"
 import {
   Loader2, ShieldAlert, Ban, Globe, Play, Unlock, RotateCw, Search, AlertTriangle, RefreshCw, CheckCircle2,
 } from "lucide-react"
-import { Card, CardContent, Button, EmptyState, DualRender, cn } from "@nba/design-system"
+import { Card, CardContent, Button, EmptyState, DualRender, Page, PageHeader, cn } from "@nba/design-system"
 import { toast } from "sonner"
 import { StatCard } from "./ui"
 import { useConfirm } from "@nba/components/confirm-dialog"
@@ -144,15 +144,16 @@ export function FraudTab() {
   if (loading && !summary) return <div className="flex items-center justify-center py-20"><Loader2 className="size-6 animate-spin" /></div>
 
   return (
-    <div className="space-y-6" data-testid="fraud-tab">
+    // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+    <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       {confirmNode}
-      <div className="flex items-center justify-between border-b border-border/40 pb-5">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight">Anti-Fraude</h1>
-          <p className="text-xs text-muted-foreground mt-1">Lutte contre la fraude et les abus</p>
-        </div>
-        <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-4 mr-1" /> Actualiser</Button>
-      </div>
+      <PageHeader
+        title="Anti-Fraude"
+        description="Lutte contre la fraude et les abus"
+        actions={
+          <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-4 mr-1" /> Actualiser</Button>
+        }
+      />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <StatCard icon={ShieldAlert} label="Alertes critiques" value={summary?.highEvents ?? 0} tone="destructive" className="stagger-1" />
@@ -341,7 +342,7 @@ export function FraudTab() {
           </div>
         )}
       </CardContent></Card>
-    </div>
+    </Page>
   )
 }
 
