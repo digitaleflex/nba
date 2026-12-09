@@ -37,9 +37,7 @@ function metrics() {
   }
 }
 
-async function auditRoute(browser, who, mode, route) {
-  const ctx = await newContext(browser, mode)
-  if (who !== 'public') await login(ctx, who)
+async function auditRoute(ctx, who, mode, route) {
   const page = await visit(ctx, route)
   const m = await page.evaluate(metrics)
   await page.addScriptTag({ content: axeSource })
@@ -48,8 +46,17 @@ async function auditRoute(browser, who, mode, route) {
     return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, example: v.nodes[0] && v.nodes[0].target.join(' ') }))
   })
   await page.close()
-  await ctx.close()
   return { who, mode, route, ...m, violations }
+}
+
+async function auditRouteFresh(browser, who, mode, route) {
+  const ctx = await newContext(browser, mode)
+  if (who !== 'public') await login(ctx, who)
+  try {
+    return await auditRoute(ctx, who, mode, route)
+  } finally {
+    await ctx.close()
+  }
 }
 
 function flagRegressions(who, results, baseline) {
@@ -82,14 +89,17 @@ function flagRegressions(who, results, baseline) {
   let blocking = 0
   let regressions = 0
   for (const mode of modes) {
+    const ctx = await newContext(browser, mode)
+    if (who !== 'public') await login(ctx, who)
     for (const route of list) {
-      const r = await auditRoute(browser, who, mode, route)
+      const r = await auditRoute(ctx, who, mode, route)
       blocking += r.violations
         .filter((v) => ['serious', 'critical'].includes(v.impact))
         .reduce((n, v) => n + v.nodes, 0)
       results.push(r)
       console.log(`${mode.padEnd(8)} ${route.padEnd(34)} overflow=${r.horizontalOverflowPx} <24px=${r.targetsUnder24px} <44px=${r.targetsUnder44px} <12px=${r.textUnder12px} axe=${r.violations.map((v) => `${v.id}:${v.nodes}`).join(',') || 'OK'}`)
     }
+    await ctx.close()
   }
   if (baseline) {
     regressions = flagRegressions(who, results, baseline)
@@ -98,7 +108,7 @@ function flagRegressions(who, results, baseline) {
     if (confirm && regressions > 0) {
       console.log('\nConfirmation des régressions (re-vérification isolée)…')
       for (const r of results.filter((x) => x.violations.some((v) => v.regression))) {
-        const fresh = await auditRoute(browser, r.who, r.mode, r.route)
+        const fresh = await auditRouteFresh(browser, r.who, r.mode, r.route)
         Object.assign(r, fresh)
       }
       regressions = flagRegressions(who, results, baseline)
