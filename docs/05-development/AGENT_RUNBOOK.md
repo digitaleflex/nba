@@ -58,6 +58,7 @@ Faits à connaître sur la CI :
 - `pnpm lint` compte environ 580 erreurs **préexistantes** (surtout `no-explicit-any`). Elles ne bloquent pas la CI : ne les « corrigez » pas dans une PR sans rapport, mais n'en ajoutez pas.
 - Le job **« Security Scan + SBOM »** construit l'image, la scanne avec Trivy et publie le rapport en artefact `trivy-sarif` + résumé du job (réparé par la PR #391). Il ne bloque pas la fusion tant que Trivy n'est pas configuré en mode bloquant ; l'envoi vers l'onglet Sécurité de GitHub exige que « Code scanning » soit activé dans les réglages du dépôt.
 - Un test marqué `it.fails(...)` documente un **bug connu** : quand vous le corrigez, le test passe au rouge ; retirez alors `.fails`.
+- Le job **« Accessibilité (axe) »** est **BLOQUANT** : il rejoue `scripts/audit/a11y.cjs` (parcours membre + admin, desktop + mobile) sur l'app construite et échoue sur toute **nouvelle** violation `serious`/`critical` au-delà de `scripts/audit/baseline.json`. Pour baisser la référence (après correction réelle, jamais à la hausse) : mesurez en local (`cd scripts/audit && node a11y.cjs --who member|admin --json out/x.json`), mettez à jour les compteurs, et prouvez la baisse dans la PR.
 
 ---
 

@@ -77,6 +77,113 @@ jobs:
           path: design-scan-report.json
           retention-days: 30
 
+  a11y:
+    name: Accessibilité (axe)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # BLOQUANT : échoue sur toute NOUVELLE violation axe serious/critical
+    # au-delà de scripts/audit/baseline.json (la référence ne peut que baisser).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nba_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/nba_ci
+      REDIS_URL: redis://localhost:6379
+      NODE_ENV: production
+      BETTER_AUTH_SECRET: ci-a11y-secret-ci-a11y-secret-0123456789
+      BETTER_AUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      RESEND_API_KEY: re_dummy
+      RESEND_FROM_EMAIL: noreply@example.com
+      CAPTCHA_SECRET: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      WS_ENABLED: "false"
+      MEMBER_EMAIL: membre@example.com
+      MEMBER_PASSWORD: Membre12345!x
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: Admin12345!x
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**/*.ts', '**/*.tsx', '**/*.mts', '**/*.js', '**/*.jsx', '**/*.json', '!**/node_modules/**', '!.next/**') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
+      - run: pnpm install --frozen-lockfile
+      - run: npx prisma generate
+      - run: npx prisma migrate deploy
+      - run: pnpm db:seed
+      - name: Comptes de démo (parcours audit)
+        run: |
+          npx tsx scripts/createAdmin.ts --email="$ADMIN_EMAIL" --password="$ADMIN_PASSWORD" --name="Admin"
+          npx tsx scripts/createAdmin.ts --email="$MEMBER_EMAIL" --password="$MEMBER_PASSWORD" --name="Membre"
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          PGPASSWORD=postgres psql -h localhost -U postgres -d nba_ci -f scripts/dev/demo-data.sql
+      - run: pnpm build
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('scripts/audit/package-lock.json') }}
+      - name: Audit outillage (Playwright + axe)
+        working-directory: scripts/audit
+        run: |
+          npm ci
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "CHROME_BIN=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Démarrer l'application
+        run: |
+          pnpm exec next start -p 3000 > /tmp/next-start.log 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:3000/login > /dev/null && break
+            sleep 4
+          done
+          curl -sf http://localhost:3000/login > /dev/null || {
+            echo "--- /tmp/next-start.log ---"
+            tail -n 100 /tmp/next-start.log
+            exit 1
+          }
+      - name: Audit axe (membre + admin, vs référence)
+        working-directory: scripts/audit
+        env:
+          CHROMIUM_PATH: ${{ env.CHROME_BIN }}
+        run: |
+          node a11y.cjs --who member --baseline baseline.json --confirm --json out/a11y-member.json
+          node a11y.cjs --who admin --baseline baseline.json --confirm --json out/a11y-admin.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-report
+          path: scripts/audit/out/*.json
+          retention-days: 30
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: next-start-log
+          path: /tmp/next-start.log
+          retention-days: 7
+
   prisma:
     name: Prisma Validate
     needs: quality

@@ -26,8 +26,13 @@ async function login(ctx, who) {
 
 async function visit(ctx, route) {
   const page = await ctx.newPage()
-  await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {})
-  await page.waitForTimeout(1200)
+  // networkidle plafonné à 20 s : une page qui ne se stabilise pas est
+  // photographiée telle quelle, et `a11y.cjs --confirm` re-vérifie isolément
+  // les régressions éventuelles (#384).
+  await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 20000 }).catch(() => {})
+  // Hydratation : 800 ms suffisent en local/CI ; les faux positifs éventuels
+  // sont re-vérifiés isolément par `a11y.cjs --confirm` (#384).
+  await page.waitForTimeout(800)
   return page
 }
 
