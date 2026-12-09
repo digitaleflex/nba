@@ -163,8 +163,14 @@ jobs:
       - name: Audit axe (membre + admin, vs référence)
         working-directory: scripts/audit
         run: |
-          node a11y.cjs --who member --baseline baseline.json --json out/a11y-member.json
-          node a11y.cjs --who admin --baseline baseline.json --json out/a11y-admin.json
+          node a11y.cjs --who member --baseline baseline.json --json out/a11y-member.json &
+          MEMBER_PID=$!
+          node a11y.cjs --who admin --baseline baseline.json --json out/a11y-admin.json &
+          ADMIN_PID=$!
+          FAIL=0
+          wait $MEMBER_PID || FAIL=1
+          wait $ADMIN_PID || FAIL=1
+          exit $FAIL
       - if: always()
         uses: actions/upload-artifact@v7
         with:
