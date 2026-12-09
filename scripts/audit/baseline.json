@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-09",
+  "commit": "1370477",
+  "note": "Violations connues au 09/12 (main). Le job CI échoue seulement au-delà de cette référence ; la référence ne peut que baisser.",
+  "entries": {
+    "admin|desktop|/admin/a-traiter|color-contrast": 4,
+    "admin|desktop|/admin/tracker|color-contrast": 48,
+    "admin|mobile|/admin/a-traiter|color-contrast": 4,
+    "admin|mobile|/admin/audit|button-name": 1,
+    "member|desktop|/dashboard/verification|color-contrast": 1,
+    "member|mobile|/dashboard/verification|color-contrast": 1
+  }
+}

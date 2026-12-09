@@ -1,11 +1,24 @@
 #!/usr/bin/env node
 // Mesures automatiques : axe-core (WCAG 2.1 A/AA), zones tactiles, textes < 12 px, débordement horizontal.
-// Usage : node a11y.cjs --who member|admin|public [--mode desktop,mobile] [--only /admin] [--json out/a11y.json]
+// Usage : node a11y.cjs --who member|admin|public [--mode desktop,mobile] [--only /admin] [--json out/a11y.json] [--baseline baseline.json]
 // Code de sortie : 1 si au moins une violation axe d'impact « serious » ou « critical » (utilisable en CI).
+// Avec --baseline : ne sort 1 que sur les violations NOUVELLES (règle inconnue ou
+// nombre de nœuds supérieur à la référence). La référence ne peut que baisser (#384).
 const fs = require('fs')
 const path = require('path')
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 const { launchBrowser, routes, newContext, login, visit, parseArgs } = require('./lib.cjs')
+
+function baselineKey(who, mode, route, rule) {
+  return `${who}|${mode}|${route}|${rule}`
+}
+
+// Référence des violations connues : { "<who>|<mode>|<route>|<rule>": <nœuds max> }.
+// Format du fichier : { "entries": { ... } } (champs libres ignorés).
+function loadBaseline(file) {
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8'))
+  return raw.entries || {}
+}
 
 function metrics() {
   const de = document.documentElement
@@ -28,10 +41,14 @@ function metrics() {
   const { who, modes, only } = parseArgs()
   const jsonIdx = process.argv.indexOf('--json')
   const jsonOut = jsonIdx >= 0 ? process.argv[jsonIdx + 1] : null
+  const baseIdx = process.argv.indexOf('--baseline')
+  const baselinePath = baseIdx >= 0 ? process.argv[baseIdx + 1] : null
+  const baseline = baselinePath ? loadBaseline(baselinePath) : null
   const list = routes[who].filter((r) => !only || r.includes(only))
   const browser = await launchBrowser()
   const results = []
   let blocking = 0
+  let regressions = 0
   for (const mode of modes) {
     const ctx = await newContext(browser, mode)
     if (who !== 'public') await login(ctx, who)
@@ -45,6 +62,17 @@ function metrics() {
       })
       const serious = violations.filter((v) => ['serious', 'critical'].includes(v.impact))
       blocking += serious.reduce((n, v) => n + v.nodes, 0)
+      if (baseline) {
+        for (const v of serious) {
+          const known = baseline[baselineKey(who, mode, route, v.id)] ?? 0
+          v.baseline = known
+          v.regression = v.nodes > known
+          if (v.regression) {
+            regressions += v.nodes - known
+            console.log(`  RÉGRESSION ${v.id} sur ${route} (${mode}) : ${v.nodes} nœuds (référence : ${known})`)
+          }
+        }
+      }
       results.push({ who, mode, route, ...m, violations })
       console.log(`${mode.padEnd(8)} ${route.padEnd(34)} overflow=${m.horizontalOverflowPx} <24px=${m.targetsUnder24px} <44px=${m.targetsUnder44px} <12px=${m.textUnder12px} axe=${violations.map((v) => `${v.id}:${v.nodes}`).join(',') || 'OK'}`)
       await page.close()
@@ -54,5 +82,9 @@ function metrics() {
   await browser.close()
   if (jsonOut) { fs.mkdirSync(path.dirname(jsonOut), { recursive: true }); fs.writeFileSync(jsonOut, JSON.stringify(results, null, 2)) }
   console.log(`\nViolations axe serious/critical : ${blocking}`)
+  if (baseline) {
+    console.log(`Régressions vs référence : ${regressions}`)
+    process.exit(regressions > 0 ? 1 : 0)
+  }
   process.exit(blocking > 0 ? 1 : 0)
 })().catch((e) => { console.error(e); process.exit(2) })
