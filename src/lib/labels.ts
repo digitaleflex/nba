@@ -103,6 +103,20 @@ export const ENUM_LABELS: Record<string, string> = {
   ...TRADE_RESULT_LABELS,
 }
 
+export const QUEUE_LABELS: Record<string, string> = {
+  "file-cleanup": "Nettoyage des fichiers",
+  "signal-distribution": "Distribution des signaux",
+  "notification-delivery": "Envoi des notifications",
+  "push-delivery": "Envoi des push",
+  "dead-letter": "Lettres mortes",
+  recovery: "Reprise",
+}
+
+export function queueLabel(name: string | null | undefined): string {
+  if (name == null) return "—"
+  return QUEUE_LABELS[name] ?? name
+}
+
 export function getLabel(value: string | null | undefined): string {
   if (value == null) return "—"
   return ENUM_LABELS[value] ?? value

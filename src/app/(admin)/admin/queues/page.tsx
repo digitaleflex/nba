@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Card, CardContent, CardHeader, CardTitle, Button, Badge, cn, Page, PageHeader } from "@nba/design-system"
+import { QUEUE_LABELS } from "@nba/lib/labels"
 import { Activity, Loader2, RefreshCw, AlertTriangle, CheckCircle2, RotateCw, Cpu } from "lucide-react"
 
 interface QueueStat {
@@ -16,12 +17,6 @@ interface QueueStat {
 }
 
 const REFRESH_MS = 15_000
-
-const QUEUE_LABELS: Record<string, string> = {
-  "file-cleanup": "Nettoyage des fichiers",
-  "signal-distribution": "Distribution des signaux",
-  "notification-delivery": "Envoi des notifications",
-}
 
 export default function AdminQueuesPage() {
   const [queues, setQueues] = useState<QueueStat[] | null>(null)
@@ -39,7 +34,7 @@ export default function AdminQueuesPage() {
       setError(null)
       setLastUpdate(new Date())
     } catch {
-      setError("Erreur de chargement des files BullMQ")
+      setError("Erreur de chargement des files d'attente")
     } finally {
       setLoading(false)
     }
@@ -70,7 +65,7 @@ export default function AdminQueuesPage() {
   return (
     <Page gap={6}>
       <PageHeader
-        title="Files BullMQ"
+        title="Files d'attente"
         description="Surveillez les files de traitement asynchrone et relancez les jobs en échec."
         actions={
           <div className="flex items-center gap-3">
