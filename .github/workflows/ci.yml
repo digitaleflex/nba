@@ -101,6 +101,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/nba_ci
       REDIS_URL: redis://localhost:6379
+      NODE_ENV: production
       BETTER_AUTH_SECRET: ci-a11y-secret-ci-a11y-secret-0123456789
       BETTER_AUTH_URL: http://localhost:3000
       NEXT_PUBLIC_APP_URL: http://localhost:3000
@@ -154,7 +155,11 @@ jobs:
             curl -sf http://localhost:3000/login > /dev/null && break
             sleep 4
           done
-          curl -sf http://localhost:3000/login > /dev/null
+          curl -sf http://localhost:3000/login > /dev/null || {
+            echo "--- /tmp/next-start.log ---"
+            tail -n 100 /tmp/next-start.log
+            exit 1
+          }
       - name: Audit axe (membre + admin, vs référence)
         working-directory: scripts/audit
         run: |
@@ -166,6 +171,12 @@ jobs:
           name: a11y-report
           path: scripts/audit/out/*.json
           retention-days: 30
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: next-start-log
+          path: /tmp/next-start.log
+          retention-days: 7
 
   prisma:
     name: Prisma Validate
