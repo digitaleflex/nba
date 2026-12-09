@@ -39,7 +39,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { openPalette } = useCommandPalette()
-  const { logout } = useLogout()
+  const { logout } = useLogout({ confirm: false })
   const { unreadTotal } = useMessagingUnread()
   const reduce = useReducedMotion()
   const [pendingReview, setPendingReview] = useState(0)
@@ -162,7 +162,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
                   onClick={() => {
                     setPlusOpen(false)
                     confirm({
-                      title: "Voulez-vous vous déconnecter ?",
+                      title: "Veux-tu te déconnecter ?",
                       description: "Tu devras te reconnecter pour accéder à ton compte.",
                       confirmLabel: "Se déconnecter",
                       onConfirm: logout,
@@ -191,7 +191,7 @@ export function MobileBottomNav({ space, user }: MobileBottomNavProps) {
             <button
               onClick={() =>
                 confirm({
-                  title: "Voulez-vous vous déconnecter ?",
+                  title: "Veux-tu te déconnecter ?",
                   description: "Tu devras te reconnecter pour accéder à ton compte.",
                   confirmLabel: "Se déconnecter",
                   onConfirm: logout,

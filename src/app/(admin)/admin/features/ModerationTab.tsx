@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Shield, Trash2, Ban, RefreshCw, UserX, AlertTriangle } from "lucide-react"
 import { Card, CardContent, Button, Input, Badge, Page, PageHeader, cn, EmptyState } from "@nba/design-system"
+import { useConfirm } from "@nba/components/confirm-dialog"
 
 export function ModerationTab() {
   const [bans, setBans] = useState<any[]>([])
@@ -44,18 +45,27 @@ export function ModerationTab() {
     finally { setBanning(false) }
   }
 
-  async function handleUnban(email: string) {
-    const confirmed = confirm(`Réhabiliter ${email} ?\n\nL'utilisateur pourra se réinscrire et accéder à nouveau à son compte.`)
-    if (!confirmed) return
-    try {
-      const res = await fetch("/api/admin/moderation/bans", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      })
-      if (res.ok) { toast.success(`${email} réhabilité`); fetchBans() }
-      else toast.error("Échec de l'action. Réessayez.")
-    } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") }
+  const { confirm, node: confirmNode } = useConfirm()
+
+  function handleUnban(email: string) {
+    confirm({
+      title: `Réhabiliter ${email} ?`,
+      description: "L'utilisateur pourra se réinscrire et accéder à nouveau à son compte.",
+      confirmLabel: "Réhabiliter",
+      onConfirm: () => {
+        void (async () => {
+          try {
+            const res = await fetch("/api/admin/moderation/bans", {
+              method: "DELETE",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email }),
+            })
+            if (res.ok) { toast.success(`${email} réhabilité`); fetchBans() }
+            else toast.error("Échec de l'action. Réessaie.")
+          } catch { toast.error("Impossible de contacter le serveur. Vérifie ta connexion.") }
+        })()
+      },
+    })
   }
 
   return (
@@ -138,6 +148,7 @@ export function ModerationTab() {
           )}
         </CardContent>
       </Card>
+      {confirmNode}
     </Page>
   )
 }
