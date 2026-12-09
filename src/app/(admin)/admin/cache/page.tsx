@@ -5,11 +5,14 @@ import {
   Card,
   CardContent,
   Badge,
+  Button,
   cn,
   Page,
   PageHeader,
 } from "@nba/design-system"
 import { AdminTools } from "../components/admin-tools"
+import { formatDuration } from "@nba/lib/format-duration"
+import { queueLabel } from "@nba/lib/labels"
 import {
   Database,
   Activity,
@@ -113,6 +116,12 @@ export default function CacheStatusPage() {
   const anyQueueFailed = queues.some((q) => q.failed > 0)
   const totalFailed = queues.reduce((s, q) => s + q.failed, 0)
   const totalWaiting = queues.reduce((s, q) => s + q.waiting, 0)
+  const wsHealthy = data?.websocket?.startsWith("healthy")
+  const wsDetail = data?.websocket && !wsHealthy ? data.websocket : null
+  const wsCause = wsDetail && !["unreachable", "error", "unknown"].includes(wsDetail) ? wsDetail : null
+  const lastCheck = lastUpdate
+    ? lastUpdate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+    : null
 
   return (
     <Page gap={6}>
@@ -163,8 +172,11 @@ export default function CacheStatusPage() {
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">Redis</p>
-              <p className="text-xl font-bold text-foreground">{redisStatus === "healthy" ? "OK" : "DOWN"}</p>
-              {redis?.version && <p className="text-xs text-muted-foreground mt-1">v{redis.version}</p>}
+              <p className="text-xl font-bold text-foreground">{redisStatus === "healthy" ? "OK" : "Indisponible"}</p>
+              {redis?.version && redisStatus === "healthy" && <p className="text-xs text-muted-foreground mt-1">v{redis.version}</p>}
+              {redisStatus !== "healthy" && lastCheck && (
+                <p className="text-xs text-muted-foreground mt-1">Depuis {lastCheck} · <a className="underline hover:text-foreground" href="/admin/audit">Voir les logs</a></p>
+              )}
             </div>
             <Database className={cn("size-5", redisStatus === "healthy" ? "text-success" : "text-rose-500")} />
           </CardContent>
@@ -173,7 +185,7 @@ export default function CacheStatusPage() {
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">Files d&apos;attente</p>
-              <p className="text-xl font-bold text-foreground">{totalFailed} échec(s)</p>
+              <p className="text-xl font-bold text-foreground">{totalFailed === 0 ? "0 échec" : totalFailed === 1 ? "1 échec" : `${totalFailed} échecs`}</p>
               <p className="text-xs text-muted-foreground mt-1">{totalWaiting} en attente</p>
             </div>
             <Activity className={cn("size-5", anyQueueFailed ? "text-amber-500" : "text-muted-foreground")} />
@@ -183,9 +195,15 @@ export default function CacheStatusPage() {
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">WebSocket</p>
-              <p className={cn("text-xl font-bold", data?.websocket?.startsWith("healthy") ? "text-success" : "text-rose-600")}>
-                {data?.websocket?.startsWith("healthy") ? "OK" : "DOWN"}
+              <p className={cn("text-xl font-bold", wsHealthy ? "text-success" : "text-rose-600")}>
+                {wsHealthy ? "OK" : "Indisponible"}
               </p>
+              {!wsHealthy && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {wsCause ? `${wsCause} · ` : ""}
+                  {lastCheck ? `Depuis ${lastCheck} · ` : ""}<a className="underline hover:text-foreground" href="/admin/audit">Voir les logs</a>
+                </p>
+              )}
             </div>
             <Radio className="size-5 text-muted-foreground" />
           </CardContent>
@@ -195,7 +213,7 @@ export default function CacheStatusPage() {
             <div>
               <p className="text-xs text-muted-foreground uppercase">Livraisons en échec</p>
               <p className="text-xl font-bold text-foreground">{issues?.totalFailedDeliveries ?? 0}</p>
-              <p className="text-xs text-muted-foreground mt-1">{issues?.affectedUserCount ?? 0} user(s) touché(s)</p>
+              <p className="text-xs text-muted-foreground mt-1">{issues?.affectedUserCount ?? 0} utilisateur{(issues?.affectedUserCount ?? 0) > 1 ? "s" : ""} concerné{(issues?.affectedUserCount ?? 0) > 1 ? "s" : ""}</p>
             </div>
             <AlertTriangle className={cn("size-5", (issues?.totalFailedDeliveries ?? 0) > 0 ? "text-amber-500" : "text-muted-foreground")} />
           </CardContent>
@@ -210,7 +228,7 @@ export default function CacheStatusPage() {
               <Cpu className="size-4" /> Métriques Redis
             </h2>
             <div className="pt-3 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-              <Metric label="Uptime" value={`${Math.floor((redis.uptime || 0) / 3600)}h ${Math.floor(((redis.uptime || 0) % 3600) / 60)}min`} icon={<Clock className="size-4" />} />
+              <Metric label="Temps de fonctionnement" value={formatDuration(redis.uptime)} icon={<Clock className="size-4" />} />
               <Metric label="Mémoire utilisée" value={redis.usedMemory || "?"} icon={<HardDrive className="size-4" />} />
               <Metric label="Clients connectés" value={redis.connectedClients ?? "?"} icon={<Users className="size-4" />} />
               <Metric label="Clés totales" value={redis.totalKeys ?? "?"} icon={<Database className="size-4" />} />
@@ -262,7 +280,7 @@ export default function CacheStatusPage() {
         <Card className="border-border bg-card/30">
           <CardContent className="p-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pb-3 border-b border-border flex items-center gap-2">
-              <Activity className="size-4" /> Files BullMQ
+              <Activity className="size-4" /> Files d&apos;attente
             </h2>
             <div className="pt-3 space-y-3">
               {queues.length === 0 && (
@@ -277,7 +295,7 @@ export default function CacheStatusPage() {
                       "size-2 rounded-full",
                       q.failed > 0 ? "bg-rose-500" : q.waiting > 0 ? "bg-amber-500" : "bg-emerald-500",
                     )} />
-                    <span className="font-medium text-foreground">{q.name}</span>
+                    <span className="font-medium text-foreground">{queueLabel(q.name)}</span>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground">
                     <span className={q.failed > 0 ? "text-rose-600 font-bold" : ""}>{q.failed} échec</span>
@@ -303,18 +321,32 @@ export default function CacheStatusPage() {
               variant="outline"
               className={cn(
                 "text-xs py-0 px-2",
-                data?.websocket?.startsWith("healthy")
+                wsHealthy
                   ? "text-success border-emerald-500/20"
                   : "text-rose-600 border-rose-500/20",
               )}
             >
-              {data?.websocket?.startsWith("healthy") ? (
-                <><CheckCircle2 className="size-3 mr-1" /> {data.websocket}</>
+              {wsHealthy ? (
+                <><CheckCircle2 className="size-3 mr-1" /> {data?.websocket}</>
               ) : (
-                <><XCircle className="size-3 mr-1" /> {data?.websocket ?? "inconnu"}</>
+                <><XCircle className="size-3 mr-1" /> Indisponible{lastCheck ? ` depuis ${lastCheck}` : ""}</>
               )}
             </Badge>
           </div>
+          {!wsHealthy && (
+            <div className="pt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-muted-foreground">
+                {wsCause
+                  ? `Cause : ${wsCause}. `
+                  : "Le serveur temps réel ne répond pas. "}
+                Vérifie qu&apos;il est démarré, puis relance la vérification.
+              </span>
+              <Button size="sm" variant="outline" onClick={fetchData} className="h-8">
+                <RefreshCw className="size-3 mr-1" /> Relancer
+              </Button>
+              <a href="/admin/audit" className="text-primary hover:underline">Voir les logs →</a>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -328,7 +360,7 @@ export default function CacheStatusPage() {
                 Problèmes de livraison (24h)
               </h2>
               <Badge variant="outline" className="text-xs py-0 px-2 text-amber-600 border-amber-500/30">
-                {issues.totalFailedDeliveries} échec(s) · {issues.affectedUserCount} user(s)
+                {issues.totalFailedDeliveries === 1 ? "1 échec" : `${issues.totalFailedDeliveries} échecs`} · {issues.affectedUserCount === 1 ? "1 utilisateur" : `${issues.affectedUserCount} utilisateurs`}
               </Badge>
             </div>
             <div className="pt-3 max-h-[300px] overflow-y-auto space-y-2" role="region" aria-label="Problèmes de livraison" tabIndex={0}>
@@ -340,7 +372,7 @@ export default function CacheStatusPage() {
                       {d.channel === "EMAIL" ? "Email" : d.channel}
                     </span>
                     <span className="text-muted-foreground ml-1">
-                      {d.status === "BOUNCED" ? "bounced" : "failed"}
+                      {d.status === "BOUNCED" ? "rejeté" : "échoué"}
                     </span>
                     {d.errorMessage && (
                       <p className="text-xs text-muted-foreground truncate">{d.errorMessage}</p>

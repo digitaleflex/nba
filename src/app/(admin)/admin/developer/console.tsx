@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { Loader2, Server, Database, Activity, FileJson, Box, RefreshCw, Eye, EyeOff, Cpu, Zap, AlertTriangle } from "lucide-react"
 import { Card, CardContent, Badge, Button, Page, PageHeader } from "@nba/design-system"
+import { formatDuration } from "@nba/lib/format-duration"
 import { toast } from "sonner"
 
 export function DeveloperConsole() {
@@ -61,10 +62,10 @@ export function DeveloperConsole() {
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <StatCard icon={Cpu} label="Node.js" value={sysInfo?.node || "—"} />
-        <StatCard icon={Server} label="Uptime" value={sysInfo?.uptime ? `${Math.round(sysInfo.uptime / 3600)}h` : "—"} />
+        <StatCard icon={Server} label="En ligne depuis" value={sysInfo?.uptime ? formatDuration(sysInfo.uptime) : "—"} />
         <StatCard icon={Database} label="RAM" value={sysInfo?.memory?.rss || "—"} />
-        <StatCard icon={FileJson} label="Routes API" value={pathCount} />
-        <StatCard icon={Box} label="Tables DB" value={dbStats?.models ? Object.keys(dbStats.models).length : "—"} />
+        <StatCard icon={FileJson} label="Routes d'API" value={pathCount} />
+        <StatCard icon={Box} label="Tables en base" value={dbStats?.models ? Object.keys(dbStats.models).length : "—"} />
       </div>
 
       <div className="flex gap-1 border-b pb-1">
@@ -85,19 +86,19 @@ export function DeveloperConsole() {
           <Card><CardContent className="p-5 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Process</h3>
             <div className="text-xs space-y-2">
-              <Row label="Node" value={sysInfo?.node} />
-              <Row label="Platform" value={`${sysInfo?.platform} ${sysInfo?.arch}`} />
+              <Row label="Node.js" value={sysInfo?.node} />
+              <Row label="Plateforme" value={`${sysInfo?.platform} ${sysInfo?.arch}`} />
               <Row label="Environnement" value={sysInfo?.env} />
-              <Row label="Uptime" value={sysInfo?.uptime ? `${Math.round(sysInfo.uptime / 60)} min` : "—"} />
+              <Row label="En ligne depuis" value={sysInfo?.uptime ? formatDuration(sysInfo.uptime) : "—"} />
               <Row label="CWD" value={sysInfo?.cwd} />
             </div>
           </CardContent></Card>
           <Card><CardContent className="p-5 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Mémoire</h3>
             <div className="text-xs space-y-2">
-              <Row label="RSS" value={sysInfo?.memory?.rss} />
-              <Row label="Heap Total" value={sysInfo?.memory?.heapTotal} />
-              <Row label="Heap Utilisé" value={sysInfo?.memory?.heapUsed} />
+              <Row label="Mémoire RSS" value={sysInfo?.memory?.rss} />
+              <Row label="Tas total" value={sysInfo?.memory?.heapTotal} />
+              <Row label="Tas utilisé" value={sysInfo?.memory?.heapUsed} />
             </div>
           </CardContent></Card>
         </div>
