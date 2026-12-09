@@ -147,7 +147,11 @@ jobs:
         working-directory: scripts/audit
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          if [ -x /usr/bin/google-chrome ]; then
+            echo "CHROME_BIN=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Démarrer l'application
         run: |
           pnpm exec next start -p 3000 > /tmp/next-start.log 2>&1 &
@@ -162,6 +166,8 @@ jobs:
           }
       - name: Audit axe (membre + admin, vs référence)
         working-directory: scripts/audit
+        env:
+          CHROMIUM_PATH: ${{ env.CHROME_BIN }}
         run: |
           node a11y.cjs --who member --baseline baseline.json --confirm --json out/a11y-member.json
           node a11y.cjs --who admin --baseline baseline.json --confirm --json out/a11y-admin.json
