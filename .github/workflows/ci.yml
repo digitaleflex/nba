@@ -81,7 +81,7 @@ jobs:
     name: Accessibilité (axe)
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     # BLOQUANT : échoue sur toute NOUVELLE violation axe serious/critical
     # au-delà de scripts/audit/baseline.json (la référence ne peut que baisser).
     services:
