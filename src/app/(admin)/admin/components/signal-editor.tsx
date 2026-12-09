@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { StepContent } from "./signal-wizard/step-content"
 import { StepAudience } from "./signal-wizard/step-audience"
 import { StepSchedule } from "./signal-wizard/step-schedule"
+import { useFocusTrap } from "../hooks/use-focus-trap"
 
 interface Plan {
   id: string
@@ -17,6 +18,73 @@ interface Plan {
 }
 
 const STEPS = ["Quoi", "À qui", "Quand"] as const
+
+/**
+ * Confirmation avant diffusion (#285) : `role="dialog"` + focus piégé,
+ * Escape pour annuler, focus restauré à la fermeture.
+ */
+function SignalConfirmDialog({
+  titleId,
+  title,
+  intro,
+  estimation,
+  isSubmitting,
+  onClose,
+  onConfirm,
+}: {
+  titleId: string
+  title: string
+  intro: string
+  estimation: { total: number; overrideCount: number; breakdown: { planId: string; name: string; count: number }[] } | null
+  isSubmitting: boolean
+  onClose: () => void
+  onConfirm: () => void
+}) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useFocusTrap(dialogRef, true, { onEscape: onClose })
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      role="dialog" aria-modal="true" aria-labelledby={titleId}
+    >
+      <div ref={dialogRef} tabIndex={-1} className="bg-background border rounded-md max-w-sm w-full shadow-lg p-5 space-y-4">
+        <div className="flex items-center justify-between border-b pb-2">
+          <h3 id={titleId} className="font-semibold text-base">{title}</h3>
+          <button onClick={onClose} className="text-muted-foreground" aria-label="Fermer la confirmation"><X className="size-4" aria-hidden="true" /></button>
+        </div>
+        <div className="space-y-3">
+          <p className="text-xs text-muted-foreground">{intro}</p>
+          {estimation && (
+            <div className="space-y-1.5 rounded-md bg-muted/40 p-3 border text-xs">
+              {estimation.breakdown.map((b) => (
+                <div key={b.planId} className="flex justify-between text-muted-foreground">
+                  <span className="truncate pr-2">{b.name}</span>
+                  <span className="font-medium text-foreground">{b.count}</span>
+                </div>
+              ))}
+              {estimation.overrideCount > 0 && (
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Accès global (override)</span>
+                  <span className="font-medium text-foreground">{estimation.overrideCount}</span>
+                </div>
+              )}
+              <div className="flex justify-between font-bold border-t pt-1.5 mt-1.5 text-primary">
+                <span>Total (uniques)</span>
+                <span>✓ {estimation.total}</span>
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="flex justify-end gap-2 border-t pt-3">
+          <Button variant="outline" size="sm" onClick={onClose}>Annuler</Button>
+          <Button size="sm" disabled={isSubmitting} onClick={onConfirm}>
+            {isSubmitting ? <><Loader2 className="size-4 animate-spin" /> Envoi...</> : <><Check className="size-4" /> Confirmer</>}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void }) {
   // Form fields
@@ -318,27 +386,15 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
         {footer}
 
         {showConfirm && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-            role="dialog" aria-modal="true" aria-labelledby="confirm-title-mobile"
-            onKeyDown={(e) => { if (e.key === "Escape") setShowConfirm(false) }}
-          >
-            <div className="bg-background border rounded-md max-w-sm w-full shadow-lg p-5 space-y-4">
-              <div className="flex items-center justify-between border-b pb-2">
-                <h3 id="confirm-title-mobile" className="font-semibold text-base">Confirmation</h3>
-                <button onClick={() => setShowConfirm(false)} className="text-muted-foreground" aria-label="Fermer la confirmation"><X className="size-4" aria-hidden="true" /></button>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {targetStatus === "DRAFT" ? "Enregistrer ce brouillon ?" : `Diffuser à ${estimation?.total ?? selectedPlans.length} membre(s) ?`}
-              </p>
-              <div className="flex justify-end gap-2 border-t pt-3">
-                <Button variant="outline" size="sm" onClick={() => setShowConfirm(false)}>Annuler</Button>
-                <Button size="sm" disabled={isSubmitting !== null} onClick={submit}>
-                  {isSubmitting ? <><Loader2 className="size-4 animate-spin" /> Envoi...</> : <><Check className="size-4" /> Confirmer</>}
-                </Button>
-              </div>
-            </div>
-          </div>
+          <SignalConfirmDialog
+            titleId="confirm-title-mobile"
+            title="Confirmation"
+            intro={targetStatus === "DRAFT" ? "Enregistrer ce brouillon ?" : `Diffuser à ${estimation?.total ?? selectedPlans.length} membre(s) ?`}
+            estimation={targetStatus === "DRAFT" ? null : estimation}
+            isSubmitting={isSubmitting !== null}
+            onClose={() => setShowConfirm(false)}
+            onConfirm={submit}
+          />
         )}
       </div>
     )
@@ -380,47 +436,15 @@ export function SignalEditor({ onSignalCreated }: { onSignalCreated?: () => void
       {footer}
 
       {showConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-          role="dialog" aria-modal="true" aria-labelledby="confirm-title-desktop"
-          onKeyDown={(e) => { if (e.key === "Escape") setShowConfirm(false) }}
-        >
-          <div className="bg-background border rounded-md max-w-sm w-full shadow-lg p-5 space-y-4">
-            <div className="flex items-center justify-between border-b pb-2">
-              <h3 id="confirm-title-desktop" className="font-semibold text-base">Confirmation de publication</h3>
-              <button onClick={() => setShowConfirm(false)} className="text-muted-foreground" aria-label="Fermer la confirmation"><X className="size-4" aria-hidden="true" /></button>
-            </div>
-            <div className="space-y-3">
-              <p className="text-xs text-muted-foreground">Ce signal sera envoyé aux membres des groupes sélectionnés.</p>
-              {estimation && (
-                <div className="space-y-1.5 rounded-md bg-muted/40 p-3 border text-xs">
-                  {estimation.breakdown.map((b) => (
-                    <div key={b.planId} className="flex justify-between text-muted-foreground">
-                      <span className="truncate pr-2">{b.name}</span>
-                      <span className="font-medium text-foreground">{b.count}</span>
-                    </div>
-                  ))}
-                  {estimation.overrideCount > 0 && (
-                    <div className="flex justify-between text-muted-foreground">
-                      <span>Accès global (override)</span>
-                      <span className="font-medium text-foreground">{estimation.overrideCount}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between font-bold border-t pt-1.5 mt-1.5 text-primary">
-                    <span>Total (uniques)</span>
-                    <span>✓ {estimation.total}</span>
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className="flex justify-end gap-2 border-t pt-3">
-              <Button variant="outline" size="sm" onClick={() => setShowConfirm(false)}>Annuler</Button>
-              <Button size="sm" disabled={isSubmitting !== null} onClick={submit}>
-                {isSubmitting ? <><Loader2 className="size-4 animate-spin" /> Envoi...</> : <><Check className="size-4" /> Confirmer</>}
-              </Button>
-            </div>
-          </div>
-        </div>
+        <SignalConfirmDialog
+          titleId="confirm-title-desktop"
+          title="Confirmation de publication"
+          intro="Ce signal sera envoyé aux membres des groupes sélectionnés."
+          estimation={estimation}
+          isSubmitting={isSubmitting !== null}
+          onClose={() => setShowConfirm(false)}
+          onConfirm={submit}
+        />
       )}
     </div>
   )
