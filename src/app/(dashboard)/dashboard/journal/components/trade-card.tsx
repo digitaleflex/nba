@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Trash2, Tag } from "lucide-react"
 import { cn } from "@nba/design-system"
+import { useConfirm } from "@nba/components/confirm-dialog"
 import { toast } from "sonner"
 import { formatPnl, formatSignedPnl } from "@nba/lib/format-currency"
 
@@ -56,15 +57,25 @@ export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelet
   const hasSL = trade.stopLoss && Number(trade.stopLoss) > 0
   const hasTP = trade.takeProfit && Number(trade.takeProfit) > 0
 
-  async function handleDelete() {
-    if (!confirm("Supprimer ce trade ?")) return
-    try {
-      await fetch(`/api/dashboard/journal/trades/${trade.id}`, { method: "DELETE" })
-      toast.success("Trade supprimé")
-      onDelete()
-    } catch {
-      toast.error("Erreur")
-    }
+  const { confirm, node: confirmNode } = useConfirm()
+
+  function handleDelete() {
+    confirm({
+      title: "Supprimer ce trade ?",
+      description: "Le trade sera définitivement supprimé de ton journal.",
+      confirmLabel: "Supprimer",
+      onConfirm: () => {
+        void (async () => {
+          try {
+            await fetch(`/api/dashboard/journal/trades/${trade.id}`, { method: "DELETE" })
+            toast.success("Trade supprimé")
+            onDelete()
+          } catch {
+            toast.error("Erreur")
+          }
+        })()
+      },
+    })
   }
 
   return (
@@ -145,6 +156,7 @@ export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelet
           </button>
         </div>
       </div>
+      {confirmNode}
     </div>
   )
 }

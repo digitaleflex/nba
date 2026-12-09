@@ -4,6 +4,7 @@ import { useCallback, useState } from "react"
 import { toast } from "sonner"
 import { X, CheckCheck, Ban, RotateCw, Trash2, Loader2, UserPlus, CheckCircle2, XCircle, SkipForward } from "lucide-react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@nba/design-system"
+import { useConfirm } from "@nba/components/confirm-dialog"
 import { readBatchStream } from "@nba/lib/batch-stream"
 
 interface BatchActionsBarProps {
@@ -129,14 +130,15 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
     }
   }, [assignPlanId, selectedIds, plans, onClear, onSuccess])
 
-  const batchDelete = useCallback(async () => {
-    const confirmed = confirm(
-      `Supprimer ${count} membre${count > 1 ? "s" : ""} ?\n\n` +
-      `Seuls les membres inactifs seront supprimés. Cette action est irréversible.`
-    )
-    if (!confirmed) return
+  const { confirm, node: confirmNode } = useConfirm()
 
-    await runBatchWithDialog("delete", "supprimé(s)", async () => {
+  const batchDelete = useCallback(() => {
+    confirm({
+      title: `Supprimer ${count} membre${count > 1 ? "s" : ""} ?`,
+      description: "Seuls les membres inactifs seront supprimés. Cette action est irréversible.",
+      confirmLabel: "Supprimer",
+      onConfirm: () => {
+        void runBatchWithDialog("delete", "supprimé(s)", async () => {
       const res = await fetch("/api/admin/members/batch-delete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -151,12 +153,15 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
         failed: count - (data.deleted || data.count || 0),
       }
     })
-  }, [selectedIds, count, runBatchWithDialog])
+      },
+    })
+  }, [selectedIds, count, runBatchWithDialog, confirm])
 
   if (count === 0) return null
 
   return (
     <>
+      {confirmNode}
       <div className="sticky top-0 z-40 -mx-2 px-2 animate-in slide-in-from-top-2 duration-200">
         <div className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-4 py-2.5 shadow-lg backdrop-blur-sm">
           <div className="flex items-center gap-2 min-w-0 flex-1">

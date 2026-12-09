@@ -40,7 +40,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const { logout } = useLogout()
+  const { logout, node: logoutNode } = useLogout()
 
   const links = getMenuNavItems(space, user.role)
   const showAdminSwitch = space === "dashboard" && (user.role === "ADMIN" || user.role === "SUPER_ADMIN")
@@ -196,6 +196,7 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
           </div>
         </DialogContent>
       </Dialog>
+      {logoutNode}
     </>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { Card, CardContent, Input, Button, Badge, Page, PageHeader } from "@nba/design-system"
+import { useConfirm } from "@nba/components/confirm-dialog"
 import { Loader2, Plus, Pencil, Trash2, Flame, Upload, Mic, Video } from "lucide-react"
 import { VoiceRecorder } from "./components/voice-recorder"
 import { VideoRecorder } from "./components/video-recorder"
@@ -196,15 +197,25 @@ export default function AdminRedpillsPage() {
     }
   }
 
-  async function handleDelete(id: string) {
-    if (!confirm("Supprimer cette pilule ?")) return
-    try {
-      const res = await fetch(`/api/admin/redpills/${id}`, { method: "DELETE" })
-      if (!res.ok) throw new Error("Suppression impossible")
-      await fetchPills()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Erreur inconnue")
-    }
+  const { confirm, node: confirmNode } = useConfirm()
+
+  function handleDelete(id: string) {
+    confirm({
+      title: "Supprimer cette pilule ?",
+      description: "La pilule sera définitivement supprimée.",
+      confirmLabel: "Supprimer",
+      onConfirm: () => {
+        void (async () => {
+          try {
+            const res = await fetch(`/api/admin/redpills/${id}`, { method: "DELETE" })
+            if (!res.ok) throw new Error("Suppression impossible")
+            await fetchPills()
+          } catch {
+            setError("Erreur inconnue")
+          }
+        })()
+      },
+    })
   }
 
   return (
@@ -542,6 +553,7 @@ export default function AdminRedpillsPage() {
           ))}
         </div>
       )}
+      {confirmNode}
     </Page>
   )
 }

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import { Lightbulb, X, AlertTriangle, Info, ArrowRight } from "lucide-react"
 import { cn } from "@nba/design-system"
 import { toast } from "sonner"
+import { useConfirm } from "@nba/components/confirm-dialog"
 import type { Suggestion } from "../lib/suggestion-rules"
 import { evaluateSuggestions } from "../lib/suggestion-rules"
 
@@ -27,6 +28,7 @@ const TYPE_STYLES: Record<string, { icon: any; bg: string; border: string }> = {
 }
 
 export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
+  const { confirm, node: confirmNode } = useConfirm()
   const [suggestions, setSuggestions] = useState<Suggestion[]>([])
   const [dismissed, setDismissed] = useState<Set<string>>(new Set())
 
@@ -49,6 +51,7 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
 
   return (
     <div className="space-y-3">
+      {confirmNode}
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5">
           <Lightbulb className="size-3" />
@@ -112,13 +115,23 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
                   {suggestion.actions.map((action) => (
                     <button
                       key={action.label}
-                      onClick={async () => {
-                        if (action.confirmRequired && !window.confirm(`${action.label} — ${suggestion.title} ?`)) return
-                        try {
-                          const result = await action.onClick()
-                          if (result !== false) dismiss(suggestion.id)
-                        } catch {
-                          toast.error("Action impossible. Vérifie ta connexion.")
+                      onClick={() => {
+                        const run = async () => {
+                          try {
+                            const result = await action.onClick()
+                            if (result !== false) dismiss(suggestion.id)
+                          } catch {
+                            toast.error("Action impossible. Vérifie ta connexion.")
+                          }
+                        }
+                        if (action.confirmRequired) {
+                          confirm({
+                            title: action.label,
+                            description: `${action.label} — ${suggestion.title} ?`,
+                            onConfirm: () => void run(),
+                          })
+                        } else {
+                          void run()
                         }
                       }}
                       className={cn(
