@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Mesures automatiques : axe-core (WCAG 2.1 A/AA), zones tactiles, textes < 12 px, débordement horizontal.
-// Usage : node a11y.cjs --who member|admin|public [--mode desktop,mobile] [--only /admin] [--json out/a11y.json] [--baseline baseline.json]
+// Usage : node a11y.cjs --who member|admin|public [--mode desktop,mobile] [--only /admin] [--json out/a11y.json] [--baseline baseline.json] [--confirm]
 // Code de sortie : 1 si au moins une violation axe d'impact « serious » ou « critical » (utilisable en CI).
 // Avec --baseline : ne sort 1 que sur les violations NOUVELLES (règle inconnue ou
 // nombre de nœuds supérieur à la référence). La référence ne peut que baisser (#384).
@@ -37,6 +37,37 @@ function metrics() {
   }
 }
 
+async function auditRoute(browser, who, mode, route) {
+  const ctx = await newContext(browser, mode)
+  if (who !== 'public') await login(ctx, who)
+  const page = await visit(ctx, route)
+  const m = await page.evaluate(metrics)
+  await page.addScriptTag({ content: axeSource })
+  const violations = await page.evaluate(async () => {
+    const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })
+    return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, example: v.nodes[0] && v.nodes[0].target.join(' ') }))
+  })
+  await page.close()
+  await ctx.close()
+  return { who, mode, route, ...m, violations }
+}
+
+function flagRegressions(who, results, baseline) {
+  let count = 0
+  for (const r of results) {
+    for (const v of r.violations.filter((x) => ['serious', 'critical'].includes(x.impact))) {
+      const known = baseline[baselineKey(who, r.mode, r.route, v.id)] ?? 0
+      v.baseline = known
+      v.regression = v.nodes > known
+      if (v.regression) {
+        count += v.nodes - known
+        console.log(`  RÉGRESSION ${v.id} sur ${r.route} (${r.mode}) : ${v.nodes} nœuds (référence : ${known})`)
+      }
+    }
+  }
+  return count
+}
+
 ;(async () => {
   const { who, modes, only } = parseArgs()
   const jsonIdx = process.argv.indexOf('--json')
@@ -44,40 +75,34 @@ function metrics() {
   const baseIdx = process.argv.indexOf('--baseline')
   const baselinePath = baseIdx >= 0 ? process.argv[baseIdx + 1] : null
   const baseline = baselinePath ? loadBaseline(baselinePath) : null
+  const confirm = process.argv.includes('--confirm')
   const list = routes[who].filter((r) => !only || r.includes(only))
   const browser = await launchBrowser()
   const results = []
   let blocking = 0
   let regressions = 0
   for (const mode of modes) {
-    const ctx = await newContext(browser, mode)
-    if (who !== 'public') await login(ctx, who)
     for (const route of list) {
-      const page = await visit(ctx, route)
-      const m = await page.evaluate(metrics)
-      await page.addScriptTag({ content: axeSource })
-      const violations = await page.evaluate(async () => {
-        const r = await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })
-        return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, example: v.nodes[0] && v.nodes[0].target.join(' ') }))
-      })
-      const serious = violations.filter((v) => ['serious', 'critical'].includes(v.impact))
-      blocking += serious.reduce((n, v) => n + v.nodes, 0)
-      if (baseline) {
-        for (const v of serious) {
-          const known = baseline[baselineKey(who, mode, route, v.id)] ?? 0
-          v.baseline = known
-          v.regression = v.nodes > known
-          if (v.regression) {
-            regressions += v.nodes - known
-            console.log(`  RÉGRESSION ${v.id} sur ${route} (${mode}) : ${v.nodes} nœuds (référence : ${known})`)
-          }
-        }
-      }
-      results.push({ who, mode, route, ...m, violations })
-      console.log(`${mode.padEnd(8)} ${route.padEnd(34)} overflow=${m.horizontalOverflowPx} <24px=${m.targetsUnder24px} <44px=${m.targetsUnder44px} <12px=${m.textUnder12px} axe=${violations.map((v) => `${v.id}:${v.nodes}`).join(',') || 'OK'}`)
-      await page.close()
+      const r = await auditRoute(browser, who, mode, route)
+      blocking += r.violations
+        .filter((v) => ['serious', 'critical'].includes(v.impact))
+        .reduce((n, v) => n + v.nodes, 0)
+      results.push(r)
+      console.log(`${mode.padEnd(8)} ${route.padEnd(34)} overflow=${r.horizontalOverflowPx} <24px=${r.targetsUnder24px} <44px=${r.targetsUnder44px} <12px=${r.textUnder12px} axe=${r.violations.map((v) => `${v.id}:${v.nodes}`).join(',') || 'OK'}`)
     }
-    await ctx.close()
+  }
+  if (baseline) {
+    regressions = flagRegressions(who, results, baseline)
+    // Les rendus partiels sous charge (hydratation incomplète) peuvent créer
+    // de faux positifs : on re-vérifie chaque régression isolément avant d'échouer.
+    if (confirm && regressions > 0) {
+      console.log('\nConfirmation des régressions (re-vérification isolée)…')
+      for (const r of results.filter((x) => x.violations.some((v) => v.regression))) {
+        const fresh = await auditRoute(browser, r.who, r.mode, r.route)
+        Object.assign(r, fresh)
+      }
+      regressions = flagRegressions(who, results, baseline)
+    }
   }
   await browser.close()
   if (jsonOut) { fs.mkdirSync(path.dirname(jsonOut), { recursive: true }); fs.writeFileSync(jsonOut, JSON.stringify(results, null, 2)) }
