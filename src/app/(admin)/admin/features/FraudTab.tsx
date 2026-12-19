@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { StatCard } from "./ui"
 import { FraudTimeline } from "./FraudTimeline"
 import { FraudIncidents } from "./FraudIncidents"
+import { FraudPlaybookHistory } from "./FraudPlaybookHistory"
 import { useConfirm } from "@nba/components/confirm-dialog"
 interface FraudSummary {
   highEvents: number
@@ -46,7 +47,7 @@ interface AuthAttempt {
 
 export function FraudTab() {
   const { confirm, node: confirmNode } = useConfirm()
-  const [view, setView] = useState<"overview" | "timeline" | "incidents">("overview")
+  const [view, setView] = useState<"overview" | "timeline" | "incidents" | "playbooks">("overview")
 
   const [summary, setSummary] = useState<FraudSummary | null>(null)
   const [events, setEvents] = useState<FraudEvent[]>([])
@@ -158,7 +159,7 @@ export function FraudTab() {
 
   const views = (
     <div className="flex gap-1 border-b" aria-label="Vues anti-fraude">
-      {([["overview", "Vue générale"], ["timeline", "Timeline"], ["incidents", "Incidents corrélés"]] as const).map(([id, label]) => (
+      {([["overview", "Vue générale"], ["timeline", "Timeline"], ["incidents", "Incidents corrélés"], ["playbooks", "Playbooks"]] as const).map(([id, label]) => (
         <button
           key={id}
           aria-pressed={view === id}
@@ -191,6 +192,18 @@ export function FraudTab() {
         {header}
         {views}
         <FraudIncidents />
+      </Page>
+    )
+  }
+
+  if (view === "playbooks") {
+    return (
+      // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+      <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+        {confirmNode}
+        {header}
+        {views}
+        <FraudPlaybookHistory />
       </Page>
     )
   }
