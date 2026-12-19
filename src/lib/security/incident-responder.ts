@@ -1,6 +1,7 @@
 import { prisma } from "../db"
 import { getConnection as getRedis } from "../redis-pubsub"
 import { logger } from "../logger"
+import { logPlaybookExecution, type StepResult } from "./playbook-log"
 
 const log = logger.child({ module: "incident-responder" })
 
@@ -140,7 +141,7 @@ export const PLAYBOOKS: IncidentPlaybook[] = [
 ]
 
 export class IncidentResponder {
-   async execute(userId: string, detectType: string, context: { ipAddress?: string; sessionId?: string }): Promise<void> {
+   async execute(userId: string, detectType: string, context: { ipAddress?: string; sessionId?: string; triggeredBy?: string }): Promise<void> {
     try {
       const playbook = PLAYBOOKS.find(p => p.detectType === detectType)
       if (!playbook) {
@@ -151,15 +152,29 @@ export class IncidentResponder {
       log.info({ playbook: playbook.id, name: playbook.name, userId }, "Execution playbook")
 
       const ctx = { ...context, playbookName: playbook.name, playbookSeverity: playbook.severity }
+      const startedAt = Date.now()
+      const results: StepResult[] = []
 
       for (const step of playbook.steps) {
         try {
           await this.executeStep(step, userId, ctx)
+          results.push({ order: step.order, action: step.action, status: "ok" })
           log.info({ step: step.action, userId }, "Etape playbook executee")
         } catch (err) {
+          results.push({ order: step.order, action: step.action, status: "failed", error: err instanceof Error ? err.message : String(err) })
           log.error({ err, step: step.action, userId, errorCode: "INTEGRATION_ERROR" }, "Echec etape playbook")
         }
       }
+
+      await logPlaybookExecution({
+        playbookId: playbook.id,
+        playbookName: playbook.name,
+        severity: playbook.severity,
+        userId,
+        triggeredBy: context.triggeredBy ?? null,
+        steps: results,
+        durationMs: Date.now() - startedAt,
+      })
     } catch (err) {
       log.error({ err, userId, detectType, errorCode: "INTEGRATION_ERROR" }, "Echec execution playbook")
     }

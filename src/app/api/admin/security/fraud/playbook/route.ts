@@ -18,12 +18,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    await requireRole(["ADMIN", "SUPER_ADMIN"])
+    const admin = await requireRole(["ADMIN", "SUPER_ADMIN"])
     const rlRes = await rl(req, "fraud:playbook-exec")
     if (rlRes) return rlRes
     const { userId, detectType, ipAddress, sessionId } = await req.json()
     if (!userId || !detectType) return NextResponse.json({ error: "userId et detectType requis" }, { status: 400 })
-    await incidentResponder.execute(userId, detectType, { ipAddress, sessionId })
+    await incidentResponder.execute(userId, detectType, { ipAddress, sessionId, triggeredBy: admin.user.id })
     return NextResponse.json({ success: true })
   } catch (error) {
     return handleAuthError(error)

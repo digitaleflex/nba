@@ -50,6 +50,7 @@ model User {
   notifications        Notification[]
   pushSubscriptions    PushSubscription[]
   auditLogs            AuditLog[]
+  playbookExecutions   PlaybookExecution[]
   settings             Setting[]
   devices              Device[]
   deviceVerifications  DeviceVerification[]
@@ -678,6 +679,26 @@ model AuditLog {
   @@index([resourceType])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+model PlaybookExecution {
+  id           String   @id @default(uuid()) @db.Uuid
+  playbookId   String   @map("playbook_id")
+  playbookName String   @map("playbook_name")
+  severity     String?
+  userId       String?  @map("user_id") @db.Uuid
+  triggeredBy  String?  @map("triggered_by") @db.Uuid
+  status       String
+  steps        Json     @db.JsonB
+  durationMs   Int?     @map("duration_ms")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([playbookId, createdAt])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("playbook_executions")
 }
 
 model Setting {
