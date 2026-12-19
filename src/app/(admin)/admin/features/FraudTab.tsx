@@ -7,6 +7,7 @@ import {
 import { Card, CardContent, Button, EmptyState, DualRender, Page, PageHeader, cn } from "@nba/design-system"
 import { toast } from "sonner"
 import { StatCard } from "./ui"
+import { FraudTimeline } from "./FraudTimeline"
 import { useConfirm } from "@nba/components/confirm-dialog"
 interface FraudSummary {
   highEvents: number
@@ -44,6 +45,7 @@ interface AuthAttempt {
 
 export function FraudTab() {
   const { confirm, node: confirmNode } = useConfirm()
+  const [view, setView] = useState<"overview" | "timeline">("overview")
 
   const [summary, setSummary] = useState<FraudSummary | null>(null)
   const [events, setEvents] = useState<FraudEvent[]>([])
@@ -143,17 +145,49 @@ export function FraudTab() {
 
   if (loading && !summary) return <div className="flex items-center justify-center py-20"><Loader2 className="size-6 animate-spin" /></div>
 
+  const header = (
+    <PageHeader
+      title="Anti-Fraude"
+      description="Lutte contre la fraude et les abus"
+      actions={
+        <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-4 mr-1" /> Actualiser</Button>
+      }
+    />
+  )
+
+  const views = (
+    <div className="flex gap-1 border-b" aria-label="Vues anti-fraude">
+      {([["overview", "Vue générale"], ["timeline", "Timeline d'incidents"]] as const).map(([id, label]) => (
+        <button
+          key={id}
+          aria-pressed={view === id}
+          onClick={() => setView(id)}
+          className={cn("px-4 py-2 text-xs rounded-t-lg border-b-2 transition-colors cursor-pointer", view === id ? "border-primary text-primary font-semibold" : "border-transparent text-muted-foreground hover:text-foreground")}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+
+  if (view === "timeline") {
+    return (
+      // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+      <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+        {confirmNode}
+        {header}
+        {views}
+        <FraudTimeline />
+      </Page>
+    )
+  }
+
   return (
     // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
     <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
       {confirmNode}
-      <PageHeader
-        title="Anti-Fraude"
-        description="Lutte contre la fraude et les abus"
-        actions={
-          <Button variant="outline" size="sm" onClick={refresh} className="shrink-0"><RotateCw className="size-4 mr-1" /> Actualiser</Button>
-        }
-      />
+      {header}
+      {views}
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <StatCard icon={ShieldAlert} label="Alertes critiques" value={summary?.highEvents ?? 0} tone="destructive" className="stagger-1" />
