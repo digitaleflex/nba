@@ -3,7 +3,8 @@ import { prisma } from "@nba/lib/db"
 import { requireRole, handleAuthError } from "@nba/lib/auth-utils"
 import { rateLimitMiddleware } from "@nba/lib/rate-limit"
 import { CATALOG } from "@nba/lib/security/security-event-catalog"
-import { groupIncidents, type TimelineEvent } from "@nba/lib/security/incident-timeline"
+import { groupIncidents } from "@nba/lib/security/incident-timeline"
+import { toTimelineEvent } from "@nba/lib/security/timeline-events"
 import type { Prisma, SecurityEventType, SecuritySeverity } from "@nba/generated/prisma/client"
 
 const rl = rateLimitMiddleware({ window: 10, max: 30 })
@@ -42,18 +43,7 @@ export async function GET(req: NextRequest) {
       include: { user: { select: { name: true, email: true } } },
     })
 
-    const events: TimelineEvent[] = rows.map((e) => ({
-      id: e.id,
-      userId: e.userId,
-      type: e.type,
-      severity: e.severity,
-      riskScore: e.riskScore,
-      ipAddress: e.ipAddress,
-      sessionId: e.sessionId,
-      acknowledged: Boolean((e.details as Record<string, unknown> | null)?.acknowledgedAt),
-      createdAt: e.createdAt.toISOString(),
-      user: e.user,
-    }))
+    const events = rows.map(toTimelineEvent)
 
     const incidents = groupIncidents(events, windowMinutes)
     const types = [...new Set(events.map((e) => e.type))].sort()
