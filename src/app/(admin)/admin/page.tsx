@@ -28,6 +28,7 @@ import { NotificationsTab } from "./features/NotificationsTab"
 import { ModerationTab } from "./features/ModerationTab"
 import { DevicesTab } from "./features/DevicesTab"
 import { CronsTab } from "./features/CronsTab"
+import { FraudStatusIndicator } from "./components/fraud-status-indicator"
 
 import { OpenPanelArgs, RegisterRefetch } from "./features/types"
 import { getTabLabel } from "./admin-context"
@@ -447,6 +448,11 @@ function AdminConsoleContent() {
       <main className="flex-1 min-w-0 p-4 md:p-6 lg:p-8">
 
       <div className="space-y-7 animate-in fade-in-50 duration-200">
+
+        {/* Indicateur de santé du système anti-fraude (#217) */}
+        <div className="flex justify-end">
+          <FraudStatusIndicator />
+        </div>
 
         {/* ============================================================== */}
         {/* MOBILE SUB-NAVIGATION (horizontal scroll, hidden on md+) */}
