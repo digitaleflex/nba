@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma, withRetryTransaction } from "@nba/lib/db"
 import { logAuditEvent } from "@nba/lib/services/audit"
 import { newAccessRequestAdminEmail, sendEmail } from "@nba/lib/email"
+import { notify } from "@nba/lib/services/notifications"
+import { rateLimitMiddleware } from "@nba/lib/rate-limit"
+
+const rl = rateLimitMiddleware({ window: 60, max: 30 })
 
 /**
  * Webhook de confirmation de paiement (fournisseur externe).
@@ -11,10 +15,16 @@ import { newAccessRequestAdminEmail, sendEmail } from "@nba/lib/email"
  *   ou { "email": "...", "planId": "<uuid>", "reference": "..." }
  *
  * Auth : header `x-payment-signature` == PAYMENT_WEBHOOK_SECRET.
+ * Rate limit : 30 requêtes / minute / IP.
  * Comportement minimal volontaire : crée une demande PENDING (l'admin
- * garde la validation manuelle), idempotent sur (user, plan, reference).
+ * garde la validation manuelle), idempotent sur (user, plan, reference),
+ * notifie le membre et les admins.
+ * Documentation complète : docs/05-development/PAYMENT_WEBHOOK.md
  */
 export async function POST(req: NextRequest) {
+  const rlRes = await rl(req, "payment:webhook")
+  if (rlRes) return rlRes
+
   const secret = process.env.PAYMENT_WEBHOOK_SECRET
   if (!secret) return NextResponse.json({ error: "Webhook non configuré" }, { status: 500 })
   if (req.headers.get("x-payment-signature") !== secret) {
@@ -82,6 +92,15 @@ export async function POST(req: NextRequest) {
   })
 
   if (!existingPending) {
+    // Membre : confirmation de paiement reçue, demande en cours de validation.
+    notify({
+      userId: user.id,
+      type: "ACCESS",
+      title: "Paiement confirmé",
+      body: `Votre paiement pour « ${plan.name} » est bien reçu. Votre demande d'accès est en cours de validation par notre équipe.`,
+      data: { accessRequestId: requestId, planName: plan.name },
+    }).catch(() => {})
+
     const admins = await prisma.user.findMany({
       where: { role: { name: { in: ["ADMIN", "SUPER_ADMIN"] } } },
       select: { name: true, email: true },
