@@ -8,6 +8,7 @@ import { AppShell } from "@nba/app/components/app-shell"
 import { MobileMenu } from "@nba/app/components/mobile-menu"
 import { NotificationBell } from "@nba/components/notification-bell"
 import { PushStatusChip } from "@nba/components/push-status-chip"
+import { SecurityBadge } from "@nba/components/security-badge"
 import { MessageBadge } from "@nba/components/message-badge"
 import { ReportBugDialog } from "@nba/components/report-bug-dialog"
 import { WelcomeGuide } from "./dashboard/welcome-guide"
@@ -41,6 +42,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <ReportBugDialog variant="ghost" size="icon" />
         <MessageBadge />
         <NotificationBell />
+        <SecurityBadge />
         <PushStatusChip />
         <Link
           id="profile-nav"
@@ -64,6 +66,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <BrandLogo className="[&_.font-display]:text-base" />
       </div>
       <div className="flex items-center gap-2">
+        <SecurityBadge />
         <Link
           href="/dashboard/notifications"
           className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
