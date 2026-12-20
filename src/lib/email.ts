@@ -646,6 +646,30 @@ export function accessRejectedEmail(user: TemplateUser, planName: string, reason
   }
 }
 
+export function accessExpiredEmail(user: TemplateUser, planName: string, expiresAt: string): { subject: string; html: string } {
+  const prenom = getFirstName(user.name)
+  return {
+    subject: `⏳ Votre accès a expiré — ${APP_NAME}`,
+    html: layout(`
+      <p style="margin:0 0 4px 0;font-size:24px;font-weight:800;color:${EMAIL_BRAND.night};letter-spacing:0.5px;text-transform:uppercase;font-family:Archivo,'Arial Narrow',Arial,sans-serif">
+        Bonjour ${prenom}
+      </p>
+      <p style="margin:0 0 24px 0;font-size:15px;color:${EMAIL_BRAND.muted};line-height:1.6">
+        Votre accès au groupe <strong style="color:${EMAIL_BRAND.signal}">« ${escapeHtml(planName)} »</strong> a expiré le <strong>${escapeHtml(expiresAt)}</strong>.
+      </p>
+
+      ${divider()}
+
+      ${sectionTitle("Que faire ?", 1)}
+      <p style="margin:0 0 8px 0;font-size:14px;color:${EMAIL_BRAND.muted};line-height:1.5">
+        Réabonnez-vous pour continuer à recevoir les signaux et conserver l'accès à votre espace.
+      </p>
+
+      ${ctaButton({ url: `${APP_DOMAIN}/dashboard/subscription`, text: "Se réabonner" })}
+    `),
+  }
+}
+
 export function planChangedEmail(user: TemplateUser, planName: string): { subject: string; html: string } {
   const prenom = getFirstName(user.name)
   return {
