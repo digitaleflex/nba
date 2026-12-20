@@ -10,6 +10,7 @@ import { StatCard } from "./ui"
 import { FraudTimeline } from "./FraudTimeline"
 import { FraudIncidents } from "./FraudIncidents"
 import { FraudPlaybookHistory } from "./FraudPlaybookHistory"
+import { FraudGeoMap } from "./FraudGeoMap"
 import { useConfirm } from "@nba/components/confirm-dialog"
 interface FraudSummary {
   highEvents: number
@@ -47,7 +48,7 @@ interface AuthAttempt {
 
 export function FraudTab() {
   const { confirm, node: confirmNode } = useConfirm()
-  const [view, setView] = useState<"overview" | "timeline" | "incidents" | "playbooks">("overview")
+  const [view, setView] = useState<"overview" | "timeline" | "incidents" | "playbooks" | "geo">("overview")
 
   const [summary, setSummary] = useState<FraudSummary | null>(null)
   const [events, setEvents] = useState<FraudEvent[]>([])
@@ -158,8 +159,8 @@ export function FraudTab() {
   )
 
   const views = (
-    <div className="flex gap-1 border-b" aria-label="Vues anti-fraude">
-      {([["overview", "Vue générale"], ["timeline", "Timeline"], ["incidents", "Incidents corrélés"], ["playbooks", "Playbooks"]] as const).map(([id, label]) => (
+    <div className="flex flex-wrap gap-1 border-b" aria-label="Vues anti-fraude">
+      {([["overview", "Vue générale"], ["timeline", "Timeline"], ["incidents", "Incidents corrélés"], ["playbooks", "Playbooks"], ["geo", "Carte"]] as const).map(([id, label]) => (
         <button
           key={id}
           aria-pressed={view === id}
@@ -204,6 +205,18 @@ export function FraudTab() {
         {header}
         {views}
         <FraudPlaybookHistory />
+      </Page>
+    )
+  }
+
+  if (view === "geo") {
+    return (
+      // -mx compense le padding du main parent (admin/page) : même géométrie, gabarit uniforme.
+      <Page gap={6} className="-mx-4 sm:-mx-6 lg:-mx-8">
+        {confirmNode}
+        {header}
+        {views}
+        <FraudGeoMap />
       </Page>
     )
   }
