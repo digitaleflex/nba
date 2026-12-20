@@ -9,6 +9,8 @@ import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { StatCard } from "./ui"
 import { ActionDropdown, type ActionItem } from "../components/action-dropdown"
+import { UserSearchInput, type SearchUser } from "../components/user-search-input"
+import { canSuspendUser } from "@nba/lib/security/suspend-guard"
 import { FraudTimeline } from "./FraudTimeline"
 import { FraudIncidents } from "./FraudIncidents"
 import { FraudPlaybookHistory } from "./FraudPlaybookHistory"
@@ -58,7 +60,8 @@ export function FraudTab() {
   const [playbooks, setPlaybooks] = useState<Playbook[]>([])
   const [attempts, setAttempts] = useState<AuthAttempt[]>([])
   const [loading, setLoading] = useState(true)
-  const [suspendEmail, setSuspendEmail] = useState("")
+  const [suspendTarget, setSuspendTarget] = useState<SearchUser | null>(null)
+  const [suspending, setSuspending] = useState(false)
   const [reactivateEmail, setReactivateEmail] = useState("")
   const [selectedPlaybook, setSelectedPlaybook] = useState("")
   const [playbookUserId, setPlaybookUserId] = useState("")
@@ -89,21 +92,32 @@ export function FraudTab() {
   useEffect(() => { refresh(); const id = setInterval(refresh, 30000); return () => clearInterval(id) }, [refresh])
 
   async function suspendUser() {
-    if (!suspendEmail) return toast.error("Saisissez l'email du compte à suspendre.")
-    try {
-      const search = await fetch(`/api/admin/members/search?email=${suspendEmail}`)
-      if (!search.ok) return toast.error("Aucun compte trouvé avec cet email.")
-      const { id } = await search.json()
-      confirm({
-        title: "Suspendre ce compte ?",
-        description: `${suspendEmail} sera déconnecté et ne pourra plus se connecter.`,
-        confirmLabel: "Suspendre",
-        onConfirm: async () => {
-          const res = await fetch("/api/admin/security/fraud/suspend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: id }) })
-          if (res.ok) { toast.success("Compte suspendu. Un email a été envoyé à l'utilisateur."); setSuspendEmail(""); refresh() } else toast.error("Échec de la suspension. Vérifie que le compte n'est pas déjà suspendu.")
-        },
-      })
-    } catch { toast.error("Impossible de contacter le serveur. Réessayez.") }
+    if (!suspendTarget) return toast.error("Sélectionne un compte à suspendre.")
+    const guard = canSuspendUser(suspendTarget.role?.name)
+    if (!guard.allowed) return toast.error(guard.reason ?? "Suspension impossible.")
+    confirm({
+      title: "Suspendre ce compte ?",
+      description: `${suspendTarget.email} sera déconnecté et ne pourra plus se connecter.`,
+      confirmLabel: "Suspendre",
+      onConfirm: async () => {
+        setSuspending(true)
+        try {
+          const res = await fetch("/api/admin/security/fraud/suspend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: suspendTarget.id }) })
+          if (res.ok) {
+            toast.success("Compte suspendu. Un email a été envoyé à l'utilisateur.")
+            setSuspendTarget(null)
+            refresh()
+          } else {
+            const d = await res.json().catch(() => ({}))
+            toast.error(d.error || "Échec de la suspension. Vérifie que le compte n'est pas déjà suspendu.")
+          }
+        } catch {
+          toast.error("Impossible de contacter le serveur. Réessayez.")
+        } finally {
+          setSuspending(false)
+        }
+      },
+    })
   }
 
   async function reactivateUser(userId: string) {
@@ -372,9 +386,34 @@ export function FraudTab() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card><CardContent className="p-6 space-y-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Suspendre un compte</h3>
-          <div className="flex gap-2">
-            <input className="flex-1 px-3 py-2 text-sm rounded-lg border bg-background" placeholder="Email" value={suspendEmail} onChange={e => setSuspendEmail(e.target.value)} />
-            <Button size="sm" variant="destructive" onClick={suspendUser}>Suspendre</Button>
+          <UserSearchInput onSelect={setSuspendTarget} />
+          {suspendTarget && (() => {
+            const guard = canSuspendUser(suspendTarget.role?.name)
+            return (
+              <div className="rounded-lg border bg-muted/20 p-3 space-y-1 text-xs">
+                <p className="font-semibold">{suspendTarget.name}</p>
+                <p className="text-muted-foreground">{suspendTarget.email}</p>
+                <p className="text-muted-foreground">
+                  Rôle : {suspendTarget.role?.name ?? "—"} · Statut : {suspendTarget.suspendedAt ? "Suspendu" : suspendTarget.isActive ? "Actif" : "Inactif"}
+                </p>
+                {guard.allowed ? (
+                  <p className="text-amber-600">Cette action déconnectera l&apos;utilisateur et empêchera toute reconnexion.</p>
+                ) : (
+                  <p className="text-destructive flex items-center gap-1"><AlertTriangle className="size-3" /> {guard.reason}</p>
+                )}
+              </div>
+            )
+          })()}
+          <div className="flex justify-end">
+            <Button
+              size="sm"
+              variant="destructive"
+              onClick={suspendUser}
+              disabled={!suspendTarget || !canSuspendUser(suspendTarget.role?.name).allowed || suspending}
+            >
+              {suspending && <Loader2 className="size-4 animate-spin" />}
+              Suspendre
+            </Button>
           </div>
         </CardContent></Card>
 

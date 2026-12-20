@@ -3,6 +3,8 @@ import { prisma } from "@nba/lib/db"
 import { requireRole, handleAuthError } from "@nba/lib/auth-utils"
 import { rateLimitMiddleware } from "@nba/lib/rate-limit"
 import { logAuditEvent } from "@nba/lib/services/audit"
+import { canSuspendUser } from "@nba/lib/security/suspend-guard"
+import { logger } from "@nba/lib/logger"
 import { accountSuspendedEmail } from "@nba/lib/email"
 import { sendEmailSync } from "@nba/lib/services/notifications"
 
@@ -18,9 +20,12 @@ export async function POST(req: NextRequest) {
 
     const user = await prisma.user.findUnique({
       where: { id: userId },
-      select: { name: true, email: true },
+      select: { name: true, email: true, role: { select: { name: true } } },
     })
     if (!user) return NextResponse.json({ error: "Utilisateur introuvable" }, { status: 404 })
+
+    const guard = canSuspendUser(user.role?.name)
+    if (!guard.allowed) return NextResponse.json({ error: guard.reason }, { status: 403 })
 
     await prisma.session.deleteMany({ where: { userId } })
     await prisma.user.update({
@@ -36,8 +41,14 @@ export async function POST(req: NextRequest) {
       details: { targetEmail: user.email, targetName: user.name },
     })
 
-    const template = accountSuspendedEmail(user, "Votre compte a ete suspendu par l'administration.")
-    await sendEmailSync(user.email, template.subject, template.html, { userId, templateName: "accountSuspendedEmail" })
+    // L'e-mail est informatif : un échec d'envoi ne doit pas transformer une
+    // suspension réussie en erreur 500 côté formulaire (#229).
+    try {
+      const template = accountSuspendedEmail(user, "Votre compte a ete suspendu par l'administration.")
+      await sendEmailSync(user.email, template.subject, template.html, { userId, templateName: "accountSuspendedEmail" })
+    } catch (err) {
+      logger.warn({ err, errorCode: "INTEGRATION_ERROR", userId }, "Échec envoi e-mail de suspension")
+    }
 
     return NextResponse.json({ success: true })
   } catch (error) {
