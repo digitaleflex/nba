@@ -7,6 +7,7 @@ import { ThemeProvider, ToastProvider, TopLoader, TooltipProvider } from "@nba/d
 import { OfflineBanner } from "./components/offline-banner";
 import { DeviceFingerprintInit } from "@nba/lib/hooks/use-device-fingerprint";
 import "./globals.css";
+import { PageTransition } from "@nba/components/page-transition"
 
 function getMetadataBase() {
   try {
@@ -88,7 +89,7 @@ export default async function RootLayout({
             <TopLoader />
           </Suspense>
           <TooltipProvider delay={150}>
-            {children}
+            <PageTransition>{children}</PageTransition>
           </TooltipProvider>
           <ToastProvider />
         </ThemeProvider>
