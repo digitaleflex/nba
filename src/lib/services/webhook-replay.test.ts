@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 vi.mock("@nba/lib/db", () => ({
   prisma: {
     notificationDelivery: { findFirst: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
-    emailEvent: { create: vi.fn() },
+    emailEvent: { create: vi.fn(), updateMany: vi.fn() },
   },
 }))
 vi.mock("./email-webhooks", async (importOriginal) => {

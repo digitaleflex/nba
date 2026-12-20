@@ -518,6 +518,7 @@ model NotificationDelivery {
   updatedAt      DateTime            @updatedAt @map("updated_at")
 
   notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  emailEvents  EmailEvent[]
 
   @@index([notificationId])
   @@index([status])
@@ -626,6 +627,8 @@ model EmailEvent {
   createdAt  DateTime @default(now()) @map("created_at")
   raw        Json?    @db.JsonB
   clickLink  String?  @map("click_link") // URL cliquée (event email.clicked uniquement)
+
+  delivery NotificationDelivery? @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
 
   @@unique([svixId])
   @@index([externalId])
