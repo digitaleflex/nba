@@ -25,6 +25,7 @@ export async function GET() {
       sessions,
       activeCount: sessions.length,
       maxSessions: limits.maxSessions,
+      currentSessionId: session.session.id,
     })
   } catch (error) {
     return handleAuthError(error)
