@@ -40,12 +40,14 @@ export function useFormDraft<T extends Record<string, unknown>>(
   key: string | null | undefined,
   data: T,
   debounceMs = 1000,
+  options?: { onExternalChange?: (draft: T) => void },
 ) {
   const storageKey = key ? `${DRAFT_PREFIX}${key}` : null
   const [savedAt, setSavedAt] = useState<number | null>(null)
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const prevRef = useRef<string>("")
   const restoredNotified = useRef(false)
+  const externalRef = useRef(options?.onExternalChange)
 
   const save = useCallback(() => {
     if (!storageKey) return
@@ -74,6 +76,21 @@ export function useFormDraft<T extends Record<string, unknown>>(
         toast("Brouillon restauré", { description: "Tes saisies précédentes ont été récupérées." })
       }
     } catch { /* silent */ }
+  }, [storageKey])
+
+  // Synchronisation multi-onglets (#58) : un autre onglet a écrit le brouillon.
+  useEffect(() => {
+    externalRef.current = options?.onExternalChange
+  }, [options?.onExternalChange])
+
+  useEffect(() => {
+    if (!storageKey) return
+    const handler = (e: StorageEvent) => {
+      if (e.key !== storageKey || e.newValue == null) return
+      try { externalRef.current?.(JSON.parse(e.newValue) as T) } catch { /* silent */ }
+    }
+    window.addEventListener("storage", handler)
+    return () => window.removeEventListener("storage", handler)
   }, [storageKey])
 
   const clear = useCallback(() => {

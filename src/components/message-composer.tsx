@@ -64,7 +64,9 @@ export function MessageComposer({
     draftKey ? (getDraft<{ text: string }>(draftKey)?.text ?? "") : "",
   )
   const [restored] = useState(() => Boolean(draftKey && getDraft<{ text: string }>(draftKey)?.text))
-  const { clear: clearDraft } = useFormDraft(draftKey, { text })
+  const { clear: clearDraft } = useFormDraft(draftKey, { text }, 1000, {
+    onExternalChange: (draft) => setText(draft.text ?? ""),
+  })
   const [uploading, setUploading] = useState(false)
   const [pending, setPending] = useState<AttachmentPayload | null>(null)
   const [error, setError] = useState<string | null>(null)

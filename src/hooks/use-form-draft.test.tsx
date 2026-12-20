@@ -38,4 +38,28 @@ describe("useFormDraft (#154)", () => {
     renderHook(() => useFormDraft("vide", { a: 1 }))
     expect(toastMock).not.toHaveBeenCalled()
   })
+
+  it("synchronise le brouillon modifié dans un autre onglet", () => {
+    const received: unknown[] = []
+    renderHook(() => useFormDraft("msg", { text: "" }, 1000, {
+      onExternalChange: (d) => received.push(d),
+    }))
+    window.dispatchEvent(new StorageEvent("storage", {
+      key: `${DRAFT_PREFIX}msg`,
+      newValue: JSON.stringify({ text: "depuis l'autre onglet" }),
+    }))
+    expect(received).toEqual([{ text: "depuis l'autre onglet" }])
+  })
+
+  it("ignore les modifications des autres clés", () => {
+    const received: unknown[] = []
+    renderHook(() => useFormDraft("msg", { text: "" }, 1000, {
+      onExternalChange: (d) => received.push(d),
+    }))
+    window.dispatchEvent(new StorageEvent("storage", {
+      key: `${DRAFT_PREFIX}autre`,
+      newValue: JSON.stringify({ text: "x" }),
+    }))
+    expect(received).toHaveLength(0)
+  })
 })
