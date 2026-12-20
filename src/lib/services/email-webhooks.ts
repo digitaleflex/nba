@@ -467,6 +467,9 @@ export async function replayEmailEvent(args: {
     return { ok: false, message: "No matching notification_delivery", deliveryUpdated: false }
   }
 
+  // Lien explicite event -> delivery (FK), posé une fois la delivery trouvée.
+  await prisma.emailEvent.updateMany({ where: { svixId, deliveryId: null }, data: { deliveryId: delivery.id } })
+
   const eventTs = event.created_at ? new Date(event.created_at) : new Date()
 
   // 3. Mettre a jour selon le type
