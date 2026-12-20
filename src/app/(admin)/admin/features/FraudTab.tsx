@@ -2,11 +2,13 @@
 
 import { useEffect, useState, useCallback } from "react"
 import {
-  Loader2, ShieldAlert, Ban, Globe, Play, Unlock, RotateCw, Search, AlertTriangle, RefreshCw, CheckCircle2,
+  Loader2, ShieldAlert, Ban, Globe, Play, Unlock, RotateCw, Search, AlertTriangle, RefreshCw, CheckCircle2, KeyRound, LogOut, Bell, Eye,
 } from "lucide-react"
 import { Card, CardContent, Button, EmptyState, DualRender, Page, PageHeader, cn } from "@nba/design-system"
 import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 import { StatCard } from "./ui"
+import { ActionDropdown, type ActionItem } from "../components/action-dropdown"
 import { FraudTimeline } from "./FraudTimeline"
 import { FraudIncidents } from "./FraudIncidents"
 import { FraudPlaybookHistory } from "./FraudPlaybookHistory"
@@ -61,6 +63,8 @@ export function FraudTab() {
   const [selectedPlaybook, setSelectedPlaybook] = useState("")
   const [playbookUserId, setPlaybookUserId] = useState("")
   const [searchEmail, setSearchEmail] = useState("")
+  const [actedIds, setActedIds] = useState<Set<string>>(new Set())
+  const router = useRouter()
 
   const refresh = useCallback(async () => {
     setLoading(true)
@@ -144,6 +148,135 @@ export function FraudTab() {
     const res = await fetch(`/api/admin/members/search?email=${searchEmail}`)
     if (res.ok) { const d = await res.json(); setPlaybookUserId(d.id); toast.success(`Utilisateur trouvé : ${d.name}`) }
     else toast.error("Aucun compte trouvé avec cet email.")
+  }
+
+  // ---- Actions rapides contextualisées (#222) ----
+  const markActed = (id: string) => setActedIds((prev) => new Set(prev).add(id))
+
+  function runAction(
+    e: FraudEvent,
+    opts: {
+      title: string
+      description: string
+      confirmLabel: string
+      request: () => Promise<Response>
+      success: string
+      failure: string
+    },
+  ) {
+    confirm({
+      title: opts.title,
+      description: opts.description,
+      confirmLabel: opts.confirmLabel,
+      onConfirm: async () => {
+        try {
+          const res = await opts.request()
+          if (!res.ok) { toast.error(opts.failure); return }
+          toast.success(opts.success)
+          markActed(e.id)
+          refresh()
+        } catch {
+          toast.error(opts.failure)
+        }
+      },
+    })
+  }
+
+  function actionsFor(e: FraudEvent): ActionItem[] {
+    const who = e.user?.email ?? e.userId
+    const post = (url: string, body: unknown) => () =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+
+    const blockIp: ActionItem = {
+      id: "block-ip",
+      label: `Bloquer l'IP ${e.ipAddress}`,
+      icon: <Globe className="size-3.5" />,
+      onSelect: () => runAction(e, {
+        title: "Bloquer cette adresse IP ?",
+        description: `${e.ipAddress} ne pourra plus accéder au site pendant 1 h.`,
+        confirmLabel: "Bloquer",
+        request: post("/api/admin/security/fraud/blocked-ips", { ip: e.ipAddress, duration: 3600 }),
+        success: "IP bloquée.",
+        failure: "Échec du blocage de l'IP.",
+      }),
+    }
+    const suspend: ActionItem = {
+      id: "suspend",
+      label: "Suspendre le compte",
+      icon: <Ban className="size-3.5" />,
+      destructive: true,
+      onSelect: () => runAction(e, {
+        title: "Suspendre ce compte ?",
+        description: `${who} sera déconnecté et ne pourra plus se connecter.`,
+        confirmLabel: "Suspendre",
+        request: post("/api/admin/security/fraud/suspend", { userId: e.userId }),
+        success: "Compte suspendu.",
+        failure: "Échec de la suspension.",
+      }),
+    }
+    const force2fa: ActionItem = {
+      id: "force-2fa",
+      label: "Forcer la 2FA",
+      icon: <KeyRound className="size-3.5" />,
+      onSelect: () => runAction(e, {
+        title: "Imposer la double authentification ?",
+        description: `${who} devra configurer la 2FA à sa prochaine connexion.`,
+        confirmLabel: "Imposer",
+        request: post("/api/admin/security/fraud/force-2fa", { userId: e.userId }),
+        success: "2FA imposée.",
+        failure: "Échec de l'imposition de la 2FA.",
+      }),
+    }
+    const revoke: ActionItem = {
+      id: "revoke-sessions",
+      label: "Révoquer les sessions",
+      icon: <LogOut className="size-3.5" />,
+      destructive: true,
+      onSelect: () => runAction(e, {
+        title: "Révoquer toutes les sessions ?",
+        description: `${who} sera déconnecté de tous ses appareils.`,
+        confirmLabel: "Révoquer",
+        request: post("/api/admin/members/revoke-sessions", { userId: e.userId }),
+        success: "Sessions révoquées.",
+        failure: "Échec de la révocation.",
+      }),
+    }
+    const notify: ActionItem = {
+      id: "notify",
+      label: "Notifier l'utilisateur",
+      icon: <Bell className="size-3.5" />,
+      onSelect: () => runAction(e, {
+        title: "Envoyer une alerte de sécurité ?",
+        description: `${who} recevra une notification (application, e-mail, push).`,
+        confirmLabel: "Envoyer",
+        request: post("/api/admin/notifications", {
+          userId: e.userId,
+          title: "Alerte de sécurité",
+          content: "Une activité suspecte a été détectée sur votre compte. Si ce n'est pas vous, changez votre mot de passe et contactez le support.",
+        }),
+        success: "Alerte envoyée.",
+        failure: "Échec de l'envoi de l'alerte.",
+      }),
+    }
+    const profile: ActionItem = {
+      id: "profile",
+      label: "Voir le profil",
+      icon: <Eye className="size-3.5" />,
+      onSelect: () => router.push(`/admin?tab=membres&search=${encodeURIComponent(e.user?.email ?? "")}`),
+    }
+
+    switch (e.type) {
+      case "LOGIN_FAILED":
+        return [e.ipAddress ? blockIp : null, suspend, profile].filter(Boolean) as ActionItem[]
+      case "DEVICE_SUSPICIOUS":
+        return [force2fa, revoke, profile]
+      case "SESSION_HIJACK_DETECTED":
+        return [revoke, force2fa, profile]
+      case "IMPOSSIBLE_TRAVEL_DETECTED":
+        return [revoke, notify, profile]
+      default:
+        return [profile, e.ipAddress ? blockIp : null, force2fa].filter(Boolean) as ActionItem[]
+    }
   }
 
   if (loading && !summary) return <div className="flex items-center justify-center py-20"><Loader2 className="size-6 animate-spin" /></div>
@@ -289,30 +422,33 @@ export function FraudTab() {
               {events.slice(0, 20).map(e => {
                 const acknowledged = !!(e.details as any)?.acknowledgedAt
                 return (
-                <tr key={e.id} className={cn("hover:bg-accent/30", acknowledged ? "opacity-60" : "", e.severity === "CRITICAL" && !acknowledged && "alert-pulse")}>
+                <tr key={e.id} className={cn("hover:bg-accent/30", (acknowledged || actedIds.has(e.id)) ? "opacity-60" : "", e.severity === "CRITICAL" && !acknowledged && "alert-pulse")}>
                   <td className="px-3 py-2 text-muted-foreground">{new Date(e.createdAt).toLocaleString("fr-FR")}</td>
                   <td className="px-3 py-2 font-medium">{e.type}</td>
                   <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded text-xs font-bold ${e.severity === "CRITICAL" ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span></td>
                   <td className="px-3 py-2">{e.user ? `${e.user.email}` : "—"}</td>
                   <td className="px-3 py-2 text-muted-foreground font-mono text-xs">{e.ipAddress || "—"}</td>
                   <td className="px-3 py-2 text-right">
-                    {acknowledged ? (
-                      <CheckCircle2 className="size-4 text-success inline" />
-                    ) : (
-                      <button
-                        onClick={async () => {
-                          await fetch(`/api/admin/security/events/${e.id}`, {
-                            method: "PATCH",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ acknowledged: true }),
-                          })
-                          refresh()
-                        }}
-                        className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 cursor-pointer"
-                      >
-                        Marquer
-                      </button>
-                    )}
+                    <div className="flex items-center justify-end gap-2">
+                      {acknowledged ? (
+                        <CheckCircle2 className="size-4 text-success" />
+                      ) : (
+                        <button
+                          onClick={async () => {
+                            await fetch(`/api/admin/security/events/${e.id}`, {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ acknowledged: true }),
+                            })
+                            refresh()
+                          }}
+                          className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 cursor-pointer"
+                        >
+                          Marquer
+                        </button>
+                      )}
+                      <ActionDropdown actions={actionsFor(e)} label={`Actions pour ${e.type}`} />
+                    </div>
                   </td>
                 </tr>
               )})}
@@ -329,7 +465,7 @@ export function FraudTab() {
                 events.slice(0, 20).map((e) => {
                   const acknowledged = !!(e.details as any)?.acknowledgedAt
                   return (
-                    <Card key={e.id} className={cn("border-border/60 bg-card", acknowledged && "opacity-60")}>
+                    <Card key={e.id} className={cn("border-border/60 bg-card", (acknowledged || actedIds.has(e.id)) && "opacity-60")}>
                       <CardContent className="p-4 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-sm font-semibold break-words">{e.type}</p>
@@ -357,6 +493,9 @@ export function FraudTab() {
                             Marquer comme traité
                           </Button>
                         )}
+                        <div className="flex justify-end">
+                          <ActionDropdown actions={actionsFor(e)} label={`Actions pour ${e.type}`} />
+                        </div>
                       </CardContent>
                     </Card>
                   )
