@@ -196,8 +196,8 @@ export function Sidebar({ space, user }: SidebarProps) {
           {superAdminSections.map((section) => (
             <div key={section.id} aria-labelledby={isCollapsed ? undefined : `section-${section.id}`} className={cn("space-y-1", !isCollapsed && "pt-2")}>
               {!isCollapsed && (
-                <h2 id={`section-${section.id}`} className="flex items-center gap-2 px-3 text-xs uppercase font-bold tracking-widest text-warning/60">
-                  <Shield className="size-3" />
+                <h2 id={`section-${section.id}`} className="flex items-center gap-2 px-3 text-xs uppercase font-bold tracking-widest text-muted-foreground">
+                  <Shield className="size-3 text-warning" aria-hidden="true" />
                   {section.label}
                 </h2>
               )}
