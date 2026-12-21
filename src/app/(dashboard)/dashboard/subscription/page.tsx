@@ -354,6 +354,45 @@ export default function SubscriptionPage() {
       )}
 
       {/* ══════════════════════════════════════════════════════════════
+          HISTORIQUE DES DEMANDES
+      ══════════════════════════════════════════════════════════════ */}
+      {accessRequests.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">
+            Historique
+          </h2>
+          <Card>
+            <CardContent className="p-0 divide-y divide-border/50">
+              {[...accessRequests]
+                .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+                .map((r) => {
+                  const statusLabel = r.status === "APPROVED" ? "Approuvé" : r.status === "REJECTED" ? "Refusé" : "En attente"
+                  const statusClass = r.status === "APPROVED"
+                    ? "bg-success/10 text-success border-success/25"
+                    : r.status === "REJECTED"
+                      ? "bg-destructive/10 text-destructive border-destructive/25"
+                      : "bg-warning/15 text-warning-foreground border-warning/30"
+                  return (
+                    <div key={r.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground truncate">{r.plan.name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          Demandé le {new Date(r.createdAt).toLocaleDateString("fr-FR")}
+                          {r.reviewedAt ? ` · traité le ${new Date(r.reviewedAt).toLocaleDateString("fr-FR")}` : ""}
+                        </p>
+                      </div>
+                      <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${statusClass}`}>
+                        {statusLabel}
+                      </span>
+                    </div>
+                  )
+                })}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* ══════════════════════════════════════════════════════════════
           DEMANDES REFUSÉES — contact admin
       ══════════════════════════════════════════════════════════════ */}
       {rejected.length > 0 && (

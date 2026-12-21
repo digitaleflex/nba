@@ -490,7 +490,7 @@ export default function MessagesPage() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="grid md:grid-cols-[320px_1fr] min-h-[70vh]">
+          <div className={`grid min-h-[70vh] ${filteredConversations.length > 0 ? "md:grid-cols-[320px_1fr]" : ""}`}>
             {/* Liste des conversations */}
             <div className={`border-r border-border/60 flex flex-col max-h-[70vh] ${selectedId ? "hidden md:flex" : ""}`}>
               <div className="p-3 border-b border-border/60 space-y-2">
@@ -570,7 +570,8 @@ export default function MessagesPage() {
               </div>
             </div>
 
-            {/* Fil de discussion */}
+            {/* Fil de discussion : uniquement s'il y a au moins une conversation à afficher */}
+            {filteredConversations.length > 0 && (
             <div className={`flex flex-col min-h-[70vh] ${!selectedId ? "hidden md:flex" : ""}`}>
               {!selected ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center text-muted-foreground">
@@ -669,6 +670,7 @@ export default function MessagesPage() {
                 </>
               )}
             </div>
+            )}
           </div>
         </CardContent>
       </Card>
