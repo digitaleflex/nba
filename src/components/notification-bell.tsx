@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { Bell, Loader2, CheckCheck, Clock, Wifi, WifiOff } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@nba/design-system";
 import { useSocket } from "@nba/lib/hooks/use-socket";
 import { useNotificationSound } from "@nba/lib/hooks/use-notification-sound";
 import { motion, useReducedMotion } from "motion/react";
@@ -220,46 +221,52 @@ export function NotificationBell() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <button
-        onClick={() => setOpen(!open)}
-        className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
-        title={
-          wsStatus === "connected"
-            ? "Notifications (temps réel actif)"
-            : "Notifications (polling de secours)"
-        }
-        aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} non lues)` : ""}`}
-      >
-        <Bell className="size-4" />
-        {unreadCount > 0 && (
-          <motion.span
-            key={unreadCount}
-            initial={{ scale: reduce ? 1 : 1.5 }}
-            animate={{ scale: 1 }}
-            transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 300, damping: 12 }}
-            className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground leading-none"
-          >
-            {unreadCount > 9 ? "9+" : unreadCount}
-          </motion.span>
-        )}
-        {/* Indicateur de connexion WS (dot dans le coin) */}
-        {wsStatus === "connected" ? (
-          <span
-            className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-background"
-            aria-hidden="true"
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <button
+                onClick={() => setOpen(!open)}
+                className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors"
+                aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} non lues)` : ""}`}
+              >
+                <Bell className="size-4" aria-hidden="true" />
+                {unreadCount > 0 && (
+                  <motion.span
+                    key={unreadCount}
+                    initial={{ scale: reduce ? 1 : 1.5 }}
+                    animate={{ scale: 1 }}
+                    transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 300, damping: 12 }}
+                    className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground leading-none"
+                  >
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </motion.span>
+                )}
+                {/* Indicateur de connexion WS (dot dans le coin) */}
+                {wsStatus === "connected" ? (
+                  <span
+                    className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-background"
+                    aria-hidden="true"
+                  />
+                ) : wsStatus === "connecting" ? (
+                  <span
+                    className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-amber-500 ring-2 ring-background animate-pulse"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span
+                    className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-muted ring-2 ring-background"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            }
           />
-        ) : wsStatus === "connecting" ? (
-          <span
-            className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-amber-500 ring-2 ring-background animate-pulse"
-            aria-hidden="true"
-          />
-        ) : (
-          <span
-            className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-muted ring-2 ring-background"
-            aria-hidden="true"
-          />
-        )}
-      </button>
+          <TooltipContent>
+            {wsStatus === "connected" ? "Notifications (temps réel)" : "Notifications"}
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
 
       {open && (
         <div className="absolute right-0 top-full mt-2 w-80 rounded-md border bg-popover text-popover-foreground shadow-lg z-50 overflow-hidden">

@@ -43,10 +43,14 @@ interface ReportBugDialogProps {
   size?: "icon" | "sm" | "default"
   label?: string
   onOpenChange?: (open: boolean) => void
+  /** Ouvre le dialogue depuis l'extérieur (ex. item d'un menu) sans rendre le bouton déclencheur. */
+  open?: boolean
+  hideTrigger?: boolean
 }
 
-export function ReportBugDialog({ className, variant = "ghost", size, label, onOpenChange }: ReportBugDialogProps) {
-  const [open, setOpen] = useState(false)
+export function ReportBugDialog({ className, variant = "ghost", size, label, onOpenChange, open: controlledOpen, hideTrigger = false }: ReportBugDialogProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
+  const open = controlledOpen ?? uncontrolledOpen
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
   const [severity, setSeverity] = useState<"low" | "medium" | "high">("medium")
@@ -63,7 +67,7 @@ export function ReportBugDialog({ className, variant = "ghost", size, label, onO
   }
 
   const handleOpenChange = (next: boolean) => {
-    setOpen(next)
+    if (controlledOpen === undefined) setUncontrolledOpen(next)
     if (!next) reset()
     onOpenChange?.(next)
   }
@@ -94,17 +98,19 @@ export function ReportBugDialog({ className, variant = "ghost", size, label, onO
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <Button
-        type="button"
-        variant={variant}
-        size={size}
-        className={cn("cursor-pointer gap-2", className)}
-        onClick={() => setOpen(true)}
-        aria-label="Signaler un bug"
-      >
-        <Bug className="size-4" />
-        {label && <span>{label}</span>}
-      </Button>
+      {!hideTrigger && (
+        <Button
+          type="button"
+          variant={variant}
+          size={size}
+          className={cn("cursor-pointer gap-2", className)}
+          onClick={() => handleOpenChange(true)}
+          aria-label="Signaler un bug"
+        >
+          <Bug className="size-4" />
+          {label && <span>{label}</span>}
+        </Button>
+      )}
 
       <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto" role="region" aria-label="Formulaire de signalement" tabIndex={0}>
         <DialogHeader>
@@ -125,7 +131,7 @@ export function ReportBugDialog({ className, variant = "ghost", size, label, onO
             <p className="text-sm text-muted-foreground">
               Merci pour ton retour. Notre équipe va examiner ce bug.
             </p>
-            <Button variant="outline" size="sm" className="cursor-pointer" onClick={() => setOpen(false)}>Fermer</Button>
+            <Button variant="outline" size="sm" className="cursor-pointer" onClick={() => handleOpenChange(false)}>Fermer</Button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -182,7 +188,7 @@ export function ReportBugDialog({ className, variant = "ghost", size, label, onO
             </div>
 
             <DialogFooter className="gap-2">
-              <Button type="button" variant="ghost" size="sm" className="cursor-pointer" onClick={() => setOpen(false)}>Annuler</Button>
+              <Button type="button" variant="ghost" size="sm" className="cursor-pointer" onClick={() => handleOpenChange(false)}>Annuler</Button>
               <Button
                 type="submit"
                 size="sm"
