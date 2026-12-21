@@ -19,6 +19,50 @@ interface MembresTabProps {
   initialSearch?: string
 }
 
+/**
+ * Statut d'ACCÈS réel (abonnement en cours / override), distinct du statut du
+ * compte (`isActive`). Un prospect sans abonnement ne doit jamais apparaître
+ * « Actif ».
+ */
+interface MemberAccessInfo {
+  isActive?: boolean
+  signalsAccessOverride?: boolean | null
+  subscriptions?: { remainingDays?: number | null }[]
+}
+
+function MemberAccessBadge({ member: m }: { member: MemberAccessInfo }) {
+  const subscriptions = m.subscriptions ?? []
+  const hasActiveSubscription = subscriptions.some((s) => (s.remainingDays ?? 0) > 0)
+  const hasExpiredSubscription = subscriptions.length > 0 && !hasActiveSubscription
+
+  if (!m.isActive) {
+    return (
+      <StatusBadge tone="warning" title="Compte suspendu : aucun accès aux signaux">
+        <XCircle className="size-3" /> Suspendu
+      </StatusBadge>
+    )
+  }
+  if (hasActiveSubscription || m.signalsAccessOverride) {
+    return (
+      <StatusBadge tone="success" title={m.signalsAccessOverride && !hasActiveSubscription ? "Accès accordé par override" : "Abonnement en cours"}>
+        <CheckCircle2 className="size-3" /> Actif
+      </StatusBadge>
+    )
+  }
+  if (hasExpiredSubscription) {
+    return (
+      <StatusBadge tone="destructive" title="Abonnement expiré : accès aux signaux coupé">
+        <AlertTriangle className="size-3" /> Expiré
+      </StatusBadge>
+    )
+  }
+  return (
+    <StatusBadge tone="neutral" title="Aucun abonnement ni override : pas d'accès aux signaux">
+      <XCircle className="size-3" /> Sans accès
+    </StatusBadge>
+  )
+}
+
 export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch, initialSearch = "" }: MembresTabProps) {
   const { confirm, node: confirmNode } = useConfirm()
 
@@ -639,22 +683,21 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
                           <OnboardingBadge status={m.onboardingStatus} />
                         </td>
                         <td className="px-4 py-3">
-                          <button
-                            onClick={() => updateMember(m.id, { isActive: !m.isActive })}
-                            className="cursor-pointer"
-                            title={m.isActive ? "Désactiver" : "Activer"}
-                            aria-label={m.isActive ? "Désactiver ce membre" : "Activer ce membre"}
-                          >
-                            {m.isActive ? (
-                              <StatusBadge tone="success">
-                                <ToggleRight className="size-3" /> Actif
-                              </StatusBadge>
-                            ) : (
-                              <StatusBadge tone="neutral">
-                                <ToggleLeft className="size-3" /> Inactif
-                              </StatusBadge>
-                            )}
-                          </button>
+                          <div className="flex items-center gap-1">
+                            <MemberAccessBadge member={m} />
+                            <button
+                              onClick={() => updateMember(m.id, { isActive: !m.isActive })}
+                              className="inline-flex items-center justify-center size-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer"
+                              title={m.isActive ? "Suspendre le compte (coupe l'accès et les sessions)" : "Réactiver le compte"}
+                              aria-label={m.isActive ? "Suspendre ce membre" : "Réactiver ce membre"}
+                            >
+                              {m.isActive ? (
+                                <ToggleRight className="size-4" />
+                              ) : (
+                                <ToggleLeft className="size-4" />
+                              )}
+                            </button>
+                          </div>
                         </td>
                         <td className="px-4 py-3 hidden lg:table-cell">
                           {(() => {
@@ -903,15 +946,7 @@ function MemberCard({
           </div>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          {m.isActive ? (
-            <StatusBadge tone="success">
-              <CheckCircle2 className="size-3" /> Actif
-            </StatusBadge>
-          ) : (
-            <StatusBadge tone="neutral">
-              <XCircle className="size-3" /> Inactif
-            </StatusBadge>
-          )}
+          <MemberAccessBadge member={m} />
         </div>
       </div>
 
@@ -960,7 +995,7 @@ function MemberCard({
           <button
             onClick={() => onUpdate(m.id, { isActive: !m.isActive })}
             className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all cursor-pointer"
-            aria-label={m.isActive ? "Désactiver" : "Activer"}
+            aria-label={m.isActive ? "Suspendre le compte" : "Réactiver le compte"}
           >
             {m.isActive ? <ToggleRight className="size-4" /> : <ToggleLeft className="size-4" />}
           </button>

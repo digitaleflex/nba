@@ -20,12 +20,31 @@ export interface OnboardingState {
   brokerFeedback: string | null;
 }
 
+// Échelle : Inscrit 20 → E-mail vérifié 40 → KYC 60 → Broker 80 → Actif 100.
+// La validation finale (reviewed) ne pèse que si l'onboarding est ACTIVE :
+// sinon un dossier encore en cours d'examen afficherait déjà 100 %.
+const BASE_PROGRESS = 20;
 const STEP_PROGRESS: Record<string, number> = {
   emailVerified: 20,
-  kycSubmitted: 40,
-  brokerSubmitted: 40,
+  kycSubmitted: 20,
+  brokerSubmitted: 20,
   reviewed: 0,
 };
+const MAX_UNREVIEWED_PROGRESS = 80;
+
+function computeProgress(
+  checklist: OnboardingChecklist,
+  onboardingStatus: OnboardingStatus,
+): number {
+  if (onboardingStatus === "ACTIVE") return 100;
+  const completedWeight = Object.entries(checklist)
+    .filter(([, done]) => done)
+    .reduce((sum, [key]) => sum + (STEP_PROGRESS[key] ?? 0), 0);
+  return Math.min(
+    MAX_UNREVIEWED_PROGRESS,
+    BASE_PROGRESS + completedWeight,
+  );
+}
 
 export async function getOnboardingState(
   userId: string,
@@ -58,11 +77,7 @@ export async function getOnboardingState(
     reviewed: user.onboardingStatus === "ACTIVE",
   };
 
-  const completedWeight = Object.entries(checklist)
-    .filter(([, done]) => done)
-    .reduce((sum, [key]) => sum + (STEP_PROGRESS[key] ?? 0), 0);
-
-  const progress = user.onboardingStatus === "ACTIVE" ? 100 : Math.min(100, completedWeight);
+  const progress = computeProgress(checklist, user.onboardingStatus);
 
   const steps: Record<string, string> = {
     emailVerified: "Vérifier votre email",
@@ -137,11 +152,7 @@ export async function getOnboardingStateForUsers(
       reviewed: user.onboardingStatus === "ACTIVE",
     };
 
-    const completedWeight = Object.entries(checklist)
-      .filter(([, done]) => done)
-      .reduce((sum, [key]) => sum + (STEP_PROGRESS[key] ?? 0), 0);
-
-    const progress = user.onboardingStatus === "ACTIVE" ? 100 : Math.min(100, completedWeight);
+    const progress = computeProgress(checklist, user.onboardingStatus);
 
     const steps: Record<string, string> = {
       emailVerified: "Vérifier votre email",
