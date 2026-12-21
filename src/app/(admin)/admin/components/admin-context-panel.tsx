@@ -8,6 +8,7 @@ import { KycPanelContent } from "./kyc-panel-content"
 import { BrokerPanelContent } from "./broker-panel-content"
 import { SignalPanelContent } from "./signal-panel-content"
 import { useResponsivePanel } from "../hooks/use-responsive-panel"
+import { useFocusTrap } from "../hooks/use-focus-trap"
 
 interface AdminContextPanelProps {
   isOpen: boolean
@@ -33,7 +34,7 @@ export function AdminContextPanel({
   const variant = useResponsivePanel()
   const isFullscreen = variant === "fullscreen"
   const panelRef = useRef<HTMLDivElement>(null)
-  const previousFocus = useRef<HTMLElement | null>(null)
+  const viewerRef = useRef<HTMLDivElement>(null)
 
   // Verrouiller le scroll de la page quand ouvert — uniquement desktop
   // (sur mobile le push plein écran gère nativement le scroll)
@@ -48,58 +49,10 @@ export function AdminContextPanel({
     }
   }, [isOpen, isFullscreen])
 
-  // Gérer la touche Escape pour fermer
-  useEffect(() => {
-    if (!isOpen) return
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-    }
-    document.addEventListener("keydown", handleEscape)
-    return () => document.removeEventListener("keydown", handleEscape)
-  }, [isOpen, onClose])
-
-  // Focus management : capture le focus précédent, place le focus initial dans
-  // le panneau à l'ouverture, piège Tab dans le panneau, et le restaure à la fermeture.
-  useEffect(() => {
-    if (!isOpen) return
-    previousFocus.current = document.activeElement as HTMLElement | null
-    const panel = panelRef.current
-    const focusable = () =>
-      panel
-        ? Array.from(
-            panel.querySelectorAll<HTMLElement>(
-              'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
-            ),
-          ).filter((el) => el.offsetParent !== null)
-        : []
-    // focus initial sur le premier élément focusable (ou le panneau lui-même)
-    const first = focusable()[0]
-    ;(first ?? panel)?.focus()
-
-    const handleTab = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return
-      const items = focusable()
-      if (items.length === 0) {
-        e.preventDefault()
-        panel?.focus()
-        return
-      }
-      const firstEl = items[0]
-      const lastEl = items[items.length - 1]
-      if (e.shiftKey && document.activeElement === firstEl) {
-        e.preventDefault()
-        lastEl.focus()
-      } else if (!e.shiftKey && document.activeElement === lastEl) {
-        e.preventDefault()
-        firstEl.focus()
-      }
-    }
-    document.addEventListener("keydown", handleTab)
-    return () => {
-      document.removeEventListener("keydown", handleTab)
-      previousFocus.current?.focus?.()
-    }
-  }, [isOpen])
+  // Focus piégé dans le panneau (#285) ; suspendu quand la visionneuse
+  // plein écran est ouverte (elle a son propre trap).
+  useFocusTrap(panelRef, isOpen && zoomedImage === null, { onEscape: onClose })
+  useFocusTrap(viewerRef, isOpen && zoomedImage !== null, { onEscape: () => setZoomedImage(null) })
 
   if (!isOpen || !type || !data) return null
 
@@ -181,6 +134,11 @@ export function AdminContextPanel({
       {/* Visionneuse plein écran de photo zoomée */}
       {zoomedImage && (
         <div
+          ref={viewerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Aperçu du document"
+          tabIndex={-1}
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-200 select-none"
           onClick={() => setZoomedImage(null)}
         >
@@ -196,6 +154,7 @@ export function AdminContextPanel({
             </a>
             <button
               onClick={() => setZoomedImage(null)}
+              aria-label="Fermer l'aperçu"
               className="size-9 rounded-md bg-neutral-900/80 border border-neutral-800 text-white flex items-center justify-center hover:bg-neutral-850 transition-colors cursor-pointer"
             >
               <X className="size-5" />
