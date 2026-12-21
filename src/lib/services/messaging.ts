@@ -168,7 +168,7 @@ export async function getConversationMessages(
   conversationId: string,
   userId: string,
   opts?: { before?: string | null; limit?: number },
-): Promise<{ messages: MessageDTO[]; hasMore: boolean }> {
+): Promise<{ messages: MessageDTO[]; hasMore: boolean; firstUnreadId: string | null }> {
   const conversation = await prisma.conversation.findFirst({
     where: { id: conversationId, participants: { some: { userId } } },
   })
@@ -178,8 +178,11 @@ export async function getConversationMessages(
   // en temps réel (accusé de lecture).
   const toMark = await prisma.message.findMany({
     where: { conversationId, senderId: { not: userId }, readAt: null },
+    orderBy: { createdAt: "asc" },
     select: { id: true, senderId: true },
   })
+  // Premier message non lu (avant marquage) : le client affiche un séparateur.
+  const firstUnreadId = toMark[0]?.id ?? null
 
   if (toMark.length > 0) {
     await prisma.message.updateMany({
@@ -252,7 +255,7 @@ export async function getConversationMessages(
     createdAt: m.createdAt.toISOString(),
   }))
 
-  return { messages, hasMore }
+  return { messages, hasMore, firstUnreadId }
 }
 
 /**

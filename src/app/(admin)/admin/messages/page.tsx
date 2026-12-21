@@ -46,6 +46,7 @@ export default function AdminMessagesPage() {
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessageData[]>([])
+  const [firstUnreadId, setFirstUnreadId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [hasMore, setHasMore] = useState(false)
@@ -104,6 +105,7 @@ export default function AdminMessagesPage() {
     setSelectedId(id)
     setPeerTyping(false)
     setMessages([])
+    setFirstUnreadId(null)
     setHiddenForMe(new Set())
     setQuoted(null)
     setComposerQuoted(null)
@@ -114,6 +116,7 @@ export default function AdminMessagesPage() {
       const data = await res.json()
       setMessages(Array.isArray(data.messages) ? data.messages : [])
       setHasMore(!!data.hasMore)
+      setFirstUnreadId(data.firstUnreadId ?? null)
       scrollIntentRef.current = "bottom"
       setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)))
     }
@@ -617,6 +620,13 @@ export default function AdminMessagesPage() {
                             {showDay && (
                               <div className="text-center text-xs text-muted-foreground my-2">
                                 {formatDay(m.createdAt)}
+                              </div>
+                            )}
+                            {firstUnreadId === m.id && (
+                              <div className="flex items-center gap-2 my-2 text-xs font-medium text-primary" role="separator" aria-label="Premiers messages non lus">
+                                <span className="h-px flex-1 bg-primary/30" />
+                                Nouveaux messages
+                                <span className="h-px flex-1 bg-primary/30" />
                               </div>
                             )}
                             <ChatMessage
