@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useMemo, useState } from "react"
 import {
   Dialog,
   DialogContent,
@@ -10,96 +10,61 @@ import {
   Button,
 } from "@nba/design-system"
 import { SlidersHorizontal, X } from "lucide-react"
-
-type FilterKey = "all" | "unread" | "today" | "week" | "forex" | "indices" | "forex+indices" | "favorite" | "archive" | "taken"
-
-interface FilterGroup {
-  label: string
-  filters: { key: FilterKey; label: string }[]
-}
-
-const FILTER_GROUPS: FilterGroup[] = [
-  {
-    label: "Statut",
-    filters: [
-      { key: "all", label: "Tous" },
-      { key: "unread", label: "Non lus" },
-      { key: "taken", label: "Tradés" },
-      { key: "favorite", label: "Favoris" },
-      { key: "archive", label: "Archives" },
-    ],
-  },
-  {
-    label: "Période",
-    filters: [
-      { key: "today", label: "Aujourd'hui" },
-      { key: "week", label: "Cette semaine" },
-    ],
-  },
-  {
-    label: "Marché",
-    filters: [
-      { key: "forex", label: "Forex" },
-      { key: "indices", label: "Deriv" },
-      { key: "forex+indices", label: "Forex + Deriv" },
-    ],
-  },
-]
+import {
+  DEFAULT_FILTERS,
+  MARKET_OPTIONS,
+  PERIOD_OPTIONS,
+  STATUS_OPTIONS,
+  countActiveFilters,
+  type SignalFilters,
+} from "./signal-filters"
 
 interface MobileFilterSheetProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  activeFilter: FilterKey
-  onFilterChange: (filter: FilterKey) => void
+  filters: SignalFilters
+  onApply: (filters: SignalFilters) => void
   group?: string | null
 }
 
 export function MobileFilterSheet({
   open,
   onOpenChange,
-  activeFilter,
-  onFilterChange,
+  filters,
+  onApply,
   group = null,
 }: MobileFilterSheetProps) {
-  const [tempFilter, setTempFilter] = useState<FilterKey>(activeFilter)
+  const [tempFilters, setTempFilters] = useState<SignalFilters>(filters)
 
-  const filterGroups = useMemo(() => {
-    if (!group || group === "Tous les signaux") {
-      return FILTER_GROUPS
-    }
+  const handleOpenChange = (next: boolean) => {
+    // Réaligne la sélection sur les filtres actifs à chaque ouverture,
+    // sans effet ni setState dans un effet.
+    if (next) setTempFilters(filters)
+    onOpenChange(next)
+  }
 
+  const availableMarkets = useMemo(() => {
+    if (!group || group === "Tous les signaux") return MARKET_OPTIONS
     const groupStr = group.toLowerCase()
     const hasForex = groupStr.includes("forex")
     const hasDeriv = groupStr.includes("deriv")
-
-    return FILTER_GROUPS.map((g) => {
-      if (g.label !== "Marché") return g
-
-      return {
-        ...g,
-        filters: g.filters.filter((f) => {
-          if (f.key === "forex" && !hasForex) return false
-          if (f.key === "indices" && !hasDeriv) return false
-          if (f.key === "forex+indices" && (!hasForex || !hasDeriv)) return false
-          return true
-        }),
-      }
-    }).filter((g) => g.filters.length > 0)
+    return MARKET_OPTIONS.filter((m) => {
+      if (m.key === "forex" && !hasForex) return false
+      if (m.key === "indices" && !hasDeriv) return false
+      if (m.key === "forex+indices" && (!hasForex || !hasDeriv)) return false
+      return true
+    })
   }, [group])
 
   const handleApply = () => {
-    onFilterChange(tempFilter)
+    onApply(tempFilters)
     onOpenChange(false)
   }
 
-  const handleReset = () => {
-    setTempFilter("all")
-  }
-
-  const activeCount = tempFilter === "all" ? 0 : 1
+  const activeCount = countActiveFilters(tempFilters)
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         className="bottom-0 top-auto left-0 right-0 translate-x-0 translate-y-0 rounded-t-md rounded-b-none max-w-full sm:max-w-sm data-open:slide-in-from-bottom data-closed:slide-out-to-bottom"
         showCloseButton={false}
@@ -126,34 +91,31 @@ export function MobileFilterSheet({
         </DialogHeader>
 
         <div className="space-y-5 py-4 max-h-[50vh] overflow-y-auto" role="region" aria-label="Options de filtre" tabIndex={0}>
-          {filterGroups.map((group) => (
-            <div key={group.label} className="space-y-2.5">
-              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                {group.label}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.filters.map((f) => (
-                  <button
-                    key={f.key}
-                    onClick={() => setTempFilter(f.key)}
-                    className={`px-3 py-2 text-sm font-medium rounded-lg border transition-all duration-150 ${tempFilter === f.key
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
-                      }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+          <FilterGroup
+            label="Statut"
+            options={STATUS_OPTIONS}
+            value={tempFilters.status}
+            onChange={(status) => setTempFilters((prev) => ({ ...prev, status }))}
+          />
+          <FilterGroup
+            label="Période"
+            options={PERIOD_OPTIONS}
+            value={tempFilters.period}
+            onChange={(period) => setTempFilters((prev) => ({ ...prev, period }))}
+          />
+          <FilterGroup
+            label="Marché"
+            options={availableMarkets}
+            value={tempFilters.market}
+            onChange={(market) => setTempFilters((prev) => ({ ...prev, market }))}
+          />
         </div>
 
         <DialogFooter className="flex flex-row gap-3 pt-4 border-t border-border">
           <Button
             variant="outline"
-            onClick={handleReset}
-            disabled={tempFilter === "all"}
+            onClick={() => setTempFilters(DEFAULT_FILTERS)}
+            disabled={activeCount === 0}
             className="flex-1"
           >
             Réinitialiser
@@ -164,5 +126,39 @@ export function MobileFilterSheet({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function FilterGroup<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string
+  options: { key: T; label: string }[]
+  value: T
+  onChange: (value: T) => void
+}) {
+  return (
+    <div className="space-y-2.5">
+      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{label}</h3>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <button
+            key={option.key}
+            onClick={() => onChange(option.key)}
+            aria-pressed={value === option.key}
+            className={`px-3 py-2 text-sm font-medium rounded-lg border transition-all duration-150 ${
+              value === option.key
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

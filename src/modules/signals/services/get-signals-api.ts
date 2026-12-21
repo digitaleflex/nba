@@ -3,11 +3,17 @@ import { prisma } from "@nba/lib/db"
 import { getServerSession } from "@nba/lib/get-session"
 import { AuthError } from "@nba/lib/auth-utils"
 
-type SignalFilter = "all" | "unread" | "today" | "week" | "forex" | "indices" | "forex+indices" | "favorite" | "archive"
+export type SignalFilter = "all" | "unread" | "today" | "week" | "forex" | "indices" | "forex+indices" | "favorite" | "archive" | "taken"
+export type SignalPeriod = "today" | "week"
+export type SignalMarket = "forex" | "indices" | "forex+indices"
 
 interface GetSignalsParams {
   search?: string
   filter?: SignalFilter
+  /** Filtre de période indépendant du statut (#332). */
+  period?: SignalPeriod
+  /** Filtre de marché indépendant du statut (#332). */
+  market?: SignalMarket
   page?: number
   limit?: number
   planId?: string
@@ -23,6 +29,8 @@ interface SignalListItem {
   creatorName: string
   audience: string[]
   read: boolean
+  /** Non lu et publié il y a moins d'une heure (#332). */
+  isNew: boolean
   viewCount: number
   favorited: boolean
   archived: boolean
@@ -56,7 +64,7 @@ export async function getSignalsApi(params: GetSignalsParams): Promise<GetSignal
     throw new AuthError(msg.auth.UNAUTHORIZED, 401)
   }
 
-  const { search = "", filter = "all", page = 1, limit = 20, planId } = params
+  const { search = "", filter = "all", period, market, page = 1, limit = 20, planId } = params
   const skip = (page - 1) * limit
   const actualLimit = Math.min(50, Math.max(1, limit))
 
@@ -123,23 +131,36 @@ export async function getSignalsApi(params: GetSignalsParams): Promise<GetSignal
   }
 
   const now = new Date()
-  if (filter === "today") {
+  // #332 : statut, période et marché sont combinables. On normalise les
+  // anciens paramètres `filter` monolithiques vers ces trois axes.
+  const effectivePeriod =
+    period ?? (filter === "today" ? "today" : filter === "week" ? "week" : undefined)
+  const effectiveMarket =
+    market ?? (filter === "forex" || filter === "indices" || filter === "forex+indices" ? filter : undefined)
+  const effectiveStatus =
+    filter === "unread" || filter === "favorite" || filter === "archive" || filter === "taken" ? filter : "all"
+
+  if (effectivePeriod === "today") {
     const start = new Date(now)
     start.setHours(0, 0, 0, 0)
     where.publishedAt = { gte: start }
-  } else if (filter === "week") {
+  } else if (effectivePeriod === "week") {
     const weekAgo = new Date(now)
     weekAgo.setDate(weekAgo.getDate() - 7)
     where.publishedAt = { gte: weekAgo }
-  } else if (filter === "unread") {
-    where.reads = { none: { userId: session.user.id } }
-  } else if (filter === "favorite") {
-    where.favorites = { some: { userId: session.user.id } }
   }
 
-  if (filter === "archive") {
+  if (effectiveStatus === "unread") {
+    where.reads = { none: { userId: session.user.id } }
+  } else if (effectiveStatus === "favorite") {
+    where.favorites = { some: { userId: session.user.id } }
+  } else if (effectiveStatus === "taken") {
+    where.takens = { some: { userId: session.user.id } }
+  }
+
+  if (effectiveStatus === "archive") {
     where.archives = { some: { userId: session.user.id } }
-  } else if (filter !== "favorite") {
+  } else if (effectiveStatus !== "favorite") {
     where.archives = { none: { userId: session.user.id } }
   }
 
@@ -151,25 +172,17 @@ export async function getSignalsApi(params: GetSignalsParams): Promise<GetSignal
     where.audience = { some: { planId } }
   }
 
-  if (filter === "forex") {
+  if (effectiveMarket) {
+    const audienceSome = (where.audience as { some?: Record<string, unknown> } | undefined)?.some ?? {}
     where.audience = {
       some: {
-        ...((where.audience as any)?.some ?? {}),
-        plan: { name: { contains: "Forex", mode: "insensitive" } },
-      },
-    }
-  } else if (filter === "indices") {
-    where.audience = {
-      some: {
-        ...((where.audience as any)?.some ?? {}),
-        plan: { name: { contains: "Deriv", mode: "insensitive" } },
-      },
-    }
-  } else if (filter === "forex+indices") {
-    where.audience = {
-      some: {
-        ...((where.audience as any)?.some ?? {}),
-        plan: { name: { in: ["Forex", "Deriv"] } },
+        ...audienceSome,
+        plan:
+          effectiveMarket === "forex"
+            ? { name: { contains: "Forex", mode: "insensitive" } }
+            : effectiveMarket === "indices"
+              ? { name: { contains: "Deriv", mode: "insensitive" } }
+              : { name: { in: ["Forex", "Deriv"] } },
       },
     }
   }
@@ -222,6 +235,7 @@ export async function getSignalsApi(params: GetSignalsParams): Promise<GetSignal
     }),
   ])
 
+  const oneHourAgo = now.getTime() - 60 * 60 * 1000
   const signalsWithStatus: SignalListItem[] = signals.map((sig) => ({
     id: sig.id,
     content: sig.content,
@@ -232,6 +246,7 @@ export async function getSignalsApi(params: GetSignalsParams): Promise<GetSignal
     creatorName: sig.creator.name,
     audience: sig.audience.map((a) => a.plan.name),
     read: readMap.has(sig.id),
+    isNew: !readMap.has(sig.id) && new Date(sig.publishedAt ?? sig.createdAt).getTime() >= oneHourAgo,
     viewCount: readMap.get(sig.id)?.viewCount ?? 0,
     favorited: favoriteSet.has(sig.id),
     archived: archiveSet.has(sig.id),
