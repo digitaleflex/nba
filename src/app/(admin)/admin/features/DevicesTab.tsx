@@ -182,9 +182,9 @@ export function DevicesTab() {
               <div key={i} className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
                 <div className="flex items-center gap-2 mb-2">
                   <span className={`text-xs font-bold uppercase px-2 py-0.5 rounded ${
-                    alert.severity === "high" ? "text-red-600 bg-red-100" :
+                    alert.severity === "high" ? "text-destructive bg-destructive/10" :
                     alert.severity === "medium" ? "text-amber-600 bg-amber-100" :
-                    "text-blue-600 bg-blue-100"
+                    "text-primary bg-primary/10"
                   }`}>{alert.severity === "high" ? "Critique" : alert.severity === "medium" ? "Moyen" : "Faible"}</span>
                   <span className="text-sm font-semibold">{alert.title}</span>
                 </div>

@@ -31,8 +31,8 @@ interface Trade {
 }
 
 const RESULT_COLORS: Record<string, { dot: string; border: string; pnl: string }> = {
-  WIN: { dot: "bg-emerald-500", border: "border-l-emerald-500", pnl: "text-success" },
-  LOSS: { dot: "bg-rose-500", border: "border-l-rose-500", pnl: "text-rose-400" },
+  WIN: { dot: "bg-success", border: "border-l-success", pnl: "text-success" },
+  LOSS: { dot: "bg-destructive", border: "border-l-destructive", pnl: "text-destructive" },
   BREAKEVEN: { dot: "bg-amber-500", border: "border-l-amber-500", pnl: "text-amber-400" },
 }
 
@@ -104,7 +104,7 @@ export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelet
           <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
             <span>E {trade.entryPrice}</span>
             <span>S {trade.exitPrice}</span>
-            {hasSL && <span className="text-rose-400/70">SL {trade.stopLoss}</span>}
+            {hasSL && <span className="text-destructive/70">SL {trade.stopLoss}</span>}
             {hasTP && <span className="text-success">TP {trade.takeProfit}</span>}
             <span>Lot {trade.lotSize}</span>
             {trade.rrRatio != null && <span>R:R {trade.rrRatio.toFixed(1)}</span>}
@@ -151,7 +151,7 @@ export function TradeCard({ trade, onDelete, currency }: { trade: Trade; onDelet
         </div>
 
         <div className="flex flex-col gap-1">
-          <button onClick={handleDelete} className="size-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors" aria-label="Supprimer ce trade">
+          <button onClick={handleDelete} className="size-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors" aria-label="Supprimer ce trade">
             <Trash2 className="size-4" />
           </button>
         </div>

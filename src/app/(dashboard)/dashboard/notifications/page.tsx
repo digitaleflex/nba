@@ -336,7 +336,7 @@ export default function NotificationsPage() {
       title: "Notifications autorisées",
       desc: "Ton navigateur affichera les notifications système.",
       color: "text-success",
-      bg: "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900",
+      bg: "bg-success/10 dark:bg-success/10 border-success dark:border-success",
       pulse: false,
     },
     denied: {

@@ -54,7 +54,7 @@ export function DeveloperConsole() {
         description="Contrôle total de la plateforme"
         actions={
           <>
-            {isDegraded && <Badge className="text-xs bg-red-500/10 text-red-500 border-red-500/20">⚠ Circuits dégradés</Badge>}
+            {isDegraded && <Badge className="text-xs bg-destructive/10 text-destructive border-destructive/20">⚠ Circuits dégradés</Badge>}
             <Button size="sm" variant="outline" onClick={loadAll}><RefreshCw className="size-4 mr-1" /> Rafraîchir</Button>
           </>
         }
@@ -181,9 +181,9 @@ export function DeveloperConsole() {
                 {Object.entries(circuits).map(([name, state]: any) => (
                   <div key={name} className="flex items-center justify-between text-xs py-2 px-3 rounded-lg border">
                     <div className="flex items-center gap-2">
-                      <span className={`size-2 rounded-full ${state === "open" ? "bg-red-500" : state === "half-open" ? "bg-amber-500" : "bg-emerald-500"}`} />
+                      <span className={`size-2 rounded-full ${state === "open" ? "bg-destructive" : state === "half-open" ? "bg-amber-500" : "bg-success"}`} />
                       <span className="font-medium">{name}</span>
-                      <Badge variant="outline" className={`text-xs ${state === "open" ? "text-red-500" : "text-success"}`}>{state}</Badge>
+                      <Badge variant="outline" className={`text-xs ${state === "open" ? "text-destructive" : "text-success"}`}>{state}</Badge>
                     </div>
                     {state !== "closed" && (
                       <button onClick={() => resetCircuit(name)} className="text-xs text-primary hover:underline cursor-pointer">Reset</button>

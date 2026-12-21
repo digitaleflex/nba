@@ -192,7 +192,7 @@ export function LotCalculator({
         </div>
         <div className="rounded bg-background/60 p-1.5">
           <div className="text-xs uppercase text-muted-foreground">Perte SL</div>
-          <div className="text-xs font-mono font-bold text-rose-500">-{result.lossIfSl.toFixed(2)}{currency}</div>
+          <div className="text-xs font-mono font-bold text-destructive">-{result.lossIfSl.toFixed(2)}{currency}</div>
         </div>
         <div className="rounded bg-background/60 p-1.5">
           <div className="text-xs uppercase text-muted-foreground">R:R</div>
@@ -255,7 +255,7 @@ export function LotCalculatorFull({
             className={cn(
               "flex-1 py-2.5 rounded-lg text-sm font-medium border transition-colors",
               direction === d
-                ? d === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-success" : "bg-rose-500/10 border-rose-500/30 text-rose-500"
+                ? d === "BUY" ? "bg-success/10 border-success/30 text-success" : "bg-destructive/10 border-destructive/30 text-destructive"
                 : "border-border text-muted-foreground"
             )}
           >

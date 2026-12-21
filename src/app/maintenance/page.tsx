@@ -84,7 +84,7 @@ export default function MaintenancePage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070B18] p-4 py-10 text-slate-100 antialiased selection:bg-blue-500/30">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070B18] p-4 py-10 text-slate-100 antialiased selection:bg-primary/30">
       {/* ── Background ── */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -125,17 +125,17 @@ export default function MaintenancePage() {
           <div className="pointer-events-none absolute inset-0 rounded-[24px] bg-[radial-gradient(600px_200px_at_50%_0%,rgba(255,255,255,0.06),transparent_70%)]" />
 
           {/* Badge */}
-          <div className="animate-slide-up mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/15 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-blue-300">
-            <span className="relative size-[7px] rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]">
-              <span className="absolute inset-[-4px] animate-ping rounded-full border border-blue-500/40" />
+          <div className="animate-slide-up mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
+            <span className="relative size-[7px] rounded-full bg-primary shadow-[0_0_10px_rgba(59,130,246,0.6)]">
+              <span className="absolute inset-[-4px] animate-ping rounded-full border border-primary/40" />
             </span>
             Mise à jour en cours
           </div>
 
           {/* Icon */}
           <div className="animate-slide-up stagger-2 relative mx-auto mb-[22px] flex size-[72px] items-center justify-center">
-            <div className="absolute inset-[-6px] animate-[spin_12s_linear_infinite] rounded-[22px] border border-indigo-500/15">
-              <span className="absolute -top-[3px] left-[22%] size-1.5 rounded-full bg-blue-300 shadow-[0_0_8px_#3B82F6]" />
+            <div className="absolute inset-[-6px] animate-[spin_12s_linear_infinite] rounded-[22px] border border-primary/15">
+              <span className="absolute -top-[3px] left-[22%] size-1.5 rounded-full bg-primary shadow-[0_0_8px_#3B82F6]" />
             </div>
             <div className="absolute inset-0 rounded-[20px] bg-[linear-gradient(135deg,#2563EB_0%,#6366F1_55%,#8B5CF6_100%)] shadow-[0_8px_32px_rgba(59,130,246,0.35),0_2px_8px_rgba(0,0,0,0.2)]">
               <div className="absolute inset-px rounded-[19px] bg-[linear-gradient(180deg,rgba(255,255,255,0.14),transparent)]" />
@@ -164,18 +164,18 @@ export default function MaintenancePage() {
 
           {/* Status */}
           <div
-            className={`animate-slide-up stagger-5 mt-6 rounded-md border p-4 pb-3.5 text-left transition-colors ${done ? "border-emerald-500/20 bg-emerald-500/5" : "border-white/10 bg-white/[0.04]"}`}
+            className={`animate-slide-up stagger-5 mt-6 rounded-md border p-4 pb-3.5 text-left transition-colors ${done ? "border-success/20 bg-success/5" : "border-white/10 bg-white/[0.04]"}`}
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-200">
                 {done ? (
-                  <span className="flex size-4 items-center justify-center rounded-full bg-emerald-500 text-white">
+                  <span className="flex size-4 items-center justify-center rounded-full bg-success text-white">
                     <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12l5 5l10 -10" />
                     </svg>
                   </span>
                 ) : (
-                  <span className="size-4 animate-spin rounded-full border-2 border-white/15 border-t-blue-400" aria-hidden />
+                  <span className="size-4 animate-spin rounded-full border-2 border-white/15 border-t-primary" aria-hidden />
                 )}
                 {label}
               </div>
@@ -198,7 +198,7 @@ export default function MaintenancePage() {
               role="status"
               aria-live="polite"
             >
-              <span className={`size-1 rounded-full ${done ? "bg-emerald-500" : "animate-pulse bg-slate-500"}`} />
+              <span className={`size-1 rounded-full ${done ? "bg-success" : "animate-pulse bg-slate-500"}`} />
               {message}
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function MaintenancePage() {
           <div className="animate-slide-up stagger-6 mt-5 flex gap-2.5 max-[480px]:flex-col">
             <button
               onClick={handleManualRetry}
-              className="relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-md bg-[linear-gradient(135deg,#2563EB_0%,#4F46E5_50%,#7C3AED_100%)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(37,99,235,0.35),0_1px_0_rgba(255,255,255,0.15)_inset] transition-all hover:-translate-y-px hover:brightness-[1.06] active:translate-y-0 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 max-[480px]:w-full"
+              className="relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-md bg-[linear-gradient(135deg,#2563EB_0%,#4F46E5_50%,#7C3AED_100%)] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(37,99,235,0.35),0_1px_0_rgba(255,255,255,0.15)_inset] transition-all hover:-translate-y-px hover:brightness-[1.06] active:translate-y-0 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary max-[480px]:w-full"
             >
               <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),transparent)]" />
               <RefreshCw className="size-4" />
@@ -244,8 +244,8 @@ export default function MaintenancePage() {
         </div>
 
         {/* Subtle reassurance */}
-        <div className="animate-slide-up stagger-8 mt-4 flex items-start gap-2.5 rounded-md border border-indigo-500/10 bg-indigo-500/5 p-3 text-left backdrop-blur">
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-indigo-500/15 bg-indigo-500/10 text-indigo-300">
+        <div className="animate-slide-up stagger-8 mt-4 flex items-start gap-2.5 rounded-md border border-primary/10 bg-primary/5 p-3 text-left backdrop-blur">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/10 text-primary">
             <Sparkles className="size-4" />
           </span>
           <p className="text-xs leading-5 text-slate-300">

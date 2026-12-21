@@ -245,7 +245,7 @@ export function NotificationBell() {
                 {/* Indicateur de connexion WS (dot dans le coin) */}
                 {wsStatus === "connected" ? (
                   <span
-                    className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-background"
+                    className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-success ring-2 ring-background"
                     aria-hidden="true"
                   />
                 ) : wsStatus === "connecting" ? (

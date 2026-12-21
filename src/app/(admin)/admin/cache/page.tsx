@@ -64,9 +64,9 @@ function timeAgo(iso: string) {
 }
 
 function healthColor(level: string) {
-  if (level === "healthy") return "text-success bg-emerald-500/5 border-emerald-500/20"
+  if (level === "healthy") return "text-success bg-success/5 border-success/20"
   if (level === "degraded") return "text-amber-600 bg-amber-500/5 border-amber-500/20"
-  return "text-rose-600 bg-rose-500/5 border-rose-500/20"
+  return "text-destructive bg-destructive/5 border-destructive/20"
 }
 
 export default function CacheStatusPage() {
@@ -134,12 +134,12 @@ export default function CacheStatusPage() {
               variant="outline"
               className={cn(
                 "text-xs py-0.5 px-2 flex items-center gap-1.5",
-                pulse ? "border-emerald-500/40 text-success bg-emerald-500/5" : "border-border text-muted-foreground",
+                pulse ? "border-success/40 text-success bg-success/5" : "border-border text-muted-foreground",
               )}
             >
               <span
                 className={cn(
-                  "size-1.5 rounded-full bg-emerald-500",
+                  "size-1.5 rounded-full bg-success",
                   pulse ? "animate-ping" : "animate-pulse",
                 )}
               />
@@ -159,8 +159,8 @@ export default function CacheStatusPage() {
       />
 
       {error && (
-        <Card className="border-rose-500/30 bg-rose-500/5">
-          <CardContent className="p-3 text-xs text-rose-700 flex items-center gap-2">
+        <Card className="border-destructive/30 bg-destructive/5">
+          <CardContent className="p-3 text-xs text-destructive flex items-center gap-2">
             <AlertTriangle className="size-4" /> {error}
           </CardContent>
         </Card>
@@ -168,7 +168,7 @@ export default function CacheStatusPage() {
 
       {/* Statut général */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className={cn("border", redisStatus === "healthy" ? "border-emerald-500/40 bg-emerald-500/5" : "border-rose-500/40 bg-rose-500/5")}>
+        <Card className={cn("border", redisStatus === "healthy" ? "border-success/40 bg-success/5" : "border-destructive/40 bg-destructive/5")}>
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">Redis</p>
@@ -178,7 +178,7 @@ export default function CacheStatusPage() {
                 <p className="text-xs text-muted-foreground mt-1">Depuis {lastCheck} · <a className="underline hover:text-foreground" href="/admin/audit">Voir les logs</a></p>
               )}
             </div>
-            <Database className={cn("size-5", redisStatus === "healthy" ? "text-success" : "text-rose-500")} />
+            <Database className={cn("size-5", redisStatus === "healthy" ? "text-success" : "text-destructive")} />
           </CardContent>
         </Card>
         <Card className={cn("border", anyQueueFailed ? "border-amber-500/40 bg-amber-500/5" : "border-border")}>
@@ -195,7 +195,7 @@ export default function CacheStatusPage() {
           <CardContent className="p-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground uppercase">WebSocket</p>
-              <p className={cn("text-xl font-bold", wsHealthy ? "text-success" : "text-rose-600")}>
+              <p className={cn("text-xl font-bold", wsHealthy ? "text-success" : "text-destructive")}>
                 {wsHealthy ? "OK" : "Indisponible"}
               </p>
               {!wsHealthy && (
@@ -252,7 +252,7 @@ export default function CacheStatusPage() {
             <div className="pt-3 space-y-3 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Hit ratio</span>
-                <span className={cn("font-bold", cache && cache.ratio !== "N/A" && parseFloat(cache.ratio) < 50 ? "text-rose-600" : "text-foreground")}>
+                <span className={cn("font-bold", cache && cache.ratio !== "N/A" && parseFloat(cache.ratio) < 50 ? "text-destructive" : "text-foreground")}>
                   {cache?.ratio ?? "N/A"}
                 </span>
               </div>
@@ -293,12 +293,12 @@ export default function CacheStatusPage() {
                   <div className="flex items-center gap-2">
                     <span className={cn(
                       "size-2 rounded-full",
-                      q.failed > 0 ? "bg-rose-500" : q.waiting > 0 ? "bg-amber-500" : "bg-emerald-500",
+                      q.failed > 0 ? "bg-destructive" : q.waiting > 0 ? "bg-amber-500" : "bg-success",
                     )} />
                     <span className="font-medium text-foreground">{queueLabel(q.name)}</span>
                   </div>
                   <div className="flex items-center gap-3 text-muted-foreground">
-                    <span className={q.failed > 0 ? "text-rose-600 font-bold" : ""}>{q.failed} échec</span>
+                    <span className={q.failed > 0 ? "text-destructive font-bold" : ""}>{q.failed} échec</span>
                     <span>{q.waiting} attente</span>
                     <span>{q.active} actif</span>
                     <span>{q.delayed} différé</span>
@@ -322,8 +322,8 @@ export default function CacheStatusPage() {
               className={cn(
                 "text-xs py-0 px-2",
                 wsHealthy
-                  ? "text-success border-emerald-500/20"
-                  : "text-rose-600 border-rose-500/20",
+                  ? "text-success border-success/20"
+                  : "text-destructive border-destructive/20",
               )}
             >
               {wsHealthy ? (
@@ -366,7 +366,7 @@ export default function CacheStatusPage() {
             <div className="pt-3 max-h-[300px] overflow-y-auto space-y-2" role="region" aria-label="Problèmes de livraison" tabIndex={0}>
               {issues.recentFailedDeliveries.map((d: any) => (
                 <div key={d.id} className="flex items-start gap-2 text-xs p-2 rounded bg-background/50">
-                  <XCircle className="size-4 text-rose-500 mt-0.5 shrink-0" />
+                  <XCircle className="size-4 text-destructive mt-0.5 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <span className="font-medium text-foreground">
                       {d.channel === "EMAIL" ? "Email" : d.channel}

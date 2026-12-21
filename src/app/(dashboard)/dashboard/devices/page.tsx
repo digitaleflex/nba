@@ -229,7 +229,7 @@ export default function DevicesPage() {
                         {device.name || "Appareil"}
                       </span>
                       {device.trusted ? (
-                        <Badge variant="default" className="bg-emerald-600 text-white">
+                        <Badge variant="default" className="bg-success text-white">
                           <ShieldCheck className="size-3" />
                           De confiance
                         </Badge>

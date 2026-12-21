@@ -22,9 +22,9 @@ interface SmartSuggestionsProps {
 }
 
 const TYPE_STYLES: Record<string, { icon: any; bg: string; border: string }> = {
-  action: { icon: AlertTriangle, bg: "bg-red-500/5", border: "border-red-500/20" },
+  action: { icon: AlertTriangle, bg: "bg-destructive/5", border: "border-destructive/20" },
   warning: { icon: AlertTriangle, bg: "bg-amber-500/5", border: "border-amber-500/20" },
-  info: { icon: Info, bg: "bg-blue-500/5", border: "border-blue-500/20" },
+  info: { icon: Info, bg: "bg-primary/5", border: "border-primary/20" },
 }
 
 export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
@@ -83,9 +83,9 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
               <div className="flex items-start gap-3">
                 <Icon className={cn(
                   "size-4 shrink-0 mt-0.5",
-                  suggestion.type === "action" && "text-red-500",
+                  suggestion.type === "action" && "text-destructive",
                   suggestion.type === "warning" && "text-amber-500",
-                  suggestion.type === "info" && "text-blue-500",
+                  suggestion.type === "info" && "text-primary",
                 )} />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">{suggestion.title}</p>
@@ -136,7 +136,7 @@ export function SmartSuggestions({ events = [] }: SmartSuggestionsProps) {
                       }}
                       className={cn(
                         "px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer",
-                        action.variant === "destructive" && "bg-red-500/10 text-red-600 hover:bg-red-500/20",
+                        action.variant === "destructive" && "bg-destructive/10 text-destructive hover:bg-destructive/20",
                         action.variant === "outline" && "border border-border hover:bg-muted/50 text-muted-foreground",
                         (!action.variant || action.variant === "default") && "bg-primary/10 text-primary hover:bg-primary/20",
                       )}

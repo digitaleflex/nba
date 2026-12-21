@@ -708,7 +708,7 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
                                 return (
                                   <button
                                     onClick={() => updateMember(m.id, { signalsAccessOverride: false })}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors bg-rose-500/10 text-rose-600"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium cursor-pointer transition-colors bg-destructive/10 text-destructive"
                                     title="Incohérent : ce membre a déjà un abonnement, l'override est inutile. Clique pour remettre à l'état normal."
                                   >
                                     <Radio className="size-3" />
@@ -776,7 +776,7 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
                                 })
                               }}
                               disabled={updating === m.email}
-                              className="p-1.5 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-rose-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer disabled:opacity-50"
+                              className="p-1.5 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-destructive hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer disabled:opacity-50"
                               title="Bannir et blacklisted L'utilisateur. Supprime également le compte de manière permanente"
                               aria-label={`Bannir ${m.email} et blacklisted`}
                             >
@@ -818,7 +818,7 @@ export function MembresTab({ cachedGet, invalidate, onOpenPanel, registerRefetch
                                 {!m.isActive && (
                                   <button
                                     onClick={() => deleteMember(m.id)}
-                                    className="flex items-center gap-2 w-full px-3 py-2 text-xs text-rose-500 hover:bg-rose-500/10 text-left cursor-pointer"
+                                    className="flex items-center gap-2 w-full px-3 py-2 text-xs text-destructive hover:bg-destructive/10 text-left cursor-pointer"
                                     title="Supprime le compte définitivement et désactive immédiatement toute l'activité"
                                   >
                                     <Trash2 className="size-3" /> Supprimer
@@ -1026,7 +1026,7 @@ function MemberCard({
                   {!m.isActive && (
                     <button
                       onClick={() => { onDelete(m.id); setMenuOpen(false) }}
-                      className="flex items-center gap-2 w-full px-3 py-2.5 text-xs text-rose-500 hover:bg-rose-500/10 text-left cursor-pointer"
+                      className="flex items-center gap-2 w-full px-3 py-2.5 text-xs text-destructive hover:bg-destructive/10 text-left cursor-pointer"
                     >
                       <Trash2 className="size-3" /> Supprimer
                     </button>
@@ -1040,7 +1040,7 @@ function MemberCard({
                                   onConfirm: () => { onBan(m.email); setMenuOpen(false) },
                                 })
                     }}
-                    className="flex items-center gap-2 w-full px-3 py-2.5 text-xs text-rose-500 hover:bg-rose-500/10 text-left cursor-pointer"
+                    className="flex items-center gap-2 w-full px-3 py-2.5 text-xs text-destructive hover:bg-destructive/10 text-left cursor-pointer"
                   >
                     <Ban className="size-3" /> Bannir
                   </button>
@@ -1077,7 +1077,7 @@ function ExpiryBadge({ expiresAt, remainingDays }: { expiresAt: string; remainin
   const label = date.toLocaleDateString("fr-FR")
   if (remainingDays <= 0) {
     return (
-      <span className="w-fit inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-rose-500/10 text-rose-600" title="Abonnement expiré">
+      <span className="w-fit inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-destructive/10 text-destructive" title="Abonnement expiré">
         Échu le {label}
       </span>
     )

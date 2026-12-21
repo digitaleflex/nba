@@ -47,7 +47,7 @@ export default function SupportPage() {
         <CardContent className="p-6">
           {sent ? (
             <div className="flex flex-col items-center gap-3 py-8 text-center">
-              <div className="size-12 rounded-full bg-emerald-500/10 flex items-center justify-center">
+              <div className="size-12 rounded-full bg-success/10 flex items-center justify-center">
                 <Check className="size-6 text-success" />
               </div>
               <p className="font-semibold text-foreground">Message envoyé !</p>

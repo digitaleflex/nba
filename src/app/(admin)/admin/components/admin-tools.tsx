@@ -105,7 +105,7 @@ export function AdminTools() {
                   key={q.name}
                   className="text-xs px-2 py-1 rounded bg-muted/50 border border-border"
                 >
-                  {q.name}: <b className={q.failed ? "text-rose-500" : ""}>{q.failed ?? 0}</b> échec /{" "}
+                  {q.name}: <b className={q.failed ? "text-destructive" : ""}>{q.failed ?? 0}</b> échec /{" "}
                   {q.waiting ?? 0} attente / {q.active ?? 0} actif
                 </span>
               ))}

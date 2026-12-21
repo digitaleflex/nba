@@ -54,7 +54,7 @@ function RedpillCard({ pill, onRead }: { pill: RedpillData; onRead: (id: string)
             <Badge variant="outline" className="text-xs">{FORMAT_LABEL[pill.format]}</Badge>
           )}
           {pill.series && (
-            <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">
+            <span className="text-xs font-semibold text-primary dark:text-primary">
               📚 {pill.series}{pill.episode != null ? ` · ép. ${pill.episode}` : ""}
             </span>
           )}

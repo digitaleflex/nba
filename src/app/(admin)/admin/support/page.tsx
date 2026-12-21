@@ -24,8 +24,8 @@ interface SupportTicket {
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: typeof Circle }> = {
   OPEN: { label: "Ouvert", color: "text-amber-600 border-amber-500/20 bg-amber-500/10", icon: Circle },
-  IN_PROGRESS: { label: "En cours", color: "text-blue-600 border-blue-500/20 bg-blue-500/10", icon: Clock },
-  CLOSED: { label: "Fermé", color: "text-success border-emerald-500/20 bg-emerald-500/10", icon: CheckCircle2 },
+  IN_PROGRESS: { label: "En cours", color: "text-primary border-primary/20 bg-primary/10", icon: Clock },
+  CLOSED: { label: "Fermé", color: "text-success border-success/20 bg-success/10", icon: CheckCircle2 },
 }
 
 function formatDate(dateStr: string) {
@@ -139,7 +139,7 @@ export default function AdminSupportPage() {
           </Card>
 
           {(d.adminResponse as string) && (
-            <Card className="border-emerald-500/20 bg-emerald-500/5">
+            <Card className="border-success/20 bg-success/5">
               <CardContent className="p-5 space-y-1.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-success">
                   Réponse de {d.respondedBy as string || "Admin"} · {d.respondedAt ? formatDate(d.respondedAt as string) : ""}

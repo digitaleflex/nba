@@ -16,7 +16,7 @@ function MissionItem({ mission }: { mission: Mission }) {
       className={cn(
         "flex items-start gap-3 rounded-md border p-3 transition-all",
         mission.completed
-          ? "border-emerald-500/30 bg-emerald-500/5"
+          ? "border-success/30 bg-success/5"
           : "border-border bg-card"
       )}
     >
@@ -77,7 +77,7 @@ export function MissionsPanel() {
                     Missions J1-J6
                   </h3>
                   {allDone && (
-                    <span className="text-xs font-bold text-success bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-success bg-success/10 px-2 py-0.5 rounded-full">
                       Complété !
                     </span>
                   )}

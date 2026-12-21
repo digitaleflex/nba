@@ -139,7 +139,7 @@ export function StepContent({
         <CardContent className="p-4 space-y-3">
           <div className="flex items-center justify-between border-b pb-2 border-border/50 text-xs text-muted-foreground">
             <span className="flex items-center gap-1 font-bold">
-              <span className="size-1 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="size-1 rounded-full bg-success animate-pulse" />
               NBA VIP
             </span>
             <span>Aujourd'hui</span>

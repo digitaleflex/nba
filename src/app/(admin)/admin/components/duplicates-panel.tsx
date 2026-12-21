@@ -100,8 +100,8 @@ export function DuplicatesPanel() {
       </div>
 
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1"><User className="w-3 h-3 text-sky-500" /> même nom</span>
-        <span className="flex items-center gap-1"><Mail className="w-3 h-3 text-violet-500" /> email similaire</span>
+        <span className="flex items-center gap-1"><User className="w-3 h-3 text-primary" /> même nom</span>
+        <span className="flex items-center gap-1"><Mail className="w-3 h-3 text-primary" /> email similaire</span>
         <span className="flex items-center gap-1"><Globe className="w-3 h-3 text-orange-500" /> même IP</span>
       </div>
 
@@ -142,19 +142,19 @@ export function DuplicatesPanel() {
                     </span>
                     <span className="text-xs text-muted-foreground shrink-0">({g.count} comptes)</span>
                     <span className="flex items-center gap-0.5 shrink-0">
-                      {g.detectedBy?.includes("nom") && <User className="w-3 h-3 text-sky-500" />}
-                      {g.detectedBy?.includes("email") && <Mail className="w-3 h-3 text-violet-500" />}
+                      {g.detectedBy?.includes("nom") && <User className="w-3 h-3 text-primary" />}
+                      {g.detectedBy?.includes("email") && <Mail className="w-3 h-3 text-primary" />}
                       {g.detectedBy?.includes("IP partagée") && <Globe className="w-3 h-3 text-orange-500" />}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {g.totalPaid > 0 && (
-                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/10 text-success">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-success/10 text-success">
                         {g.totalPaid.toLocaleString("fr-FR")} F
                       </span>
                     )}
                     {g.approvedCount > 1 && (
-                      <span className="px-2 py-0.5 flex items-center gap-1 text-xs font-bold bg-rose-500/10 text-rose-600">
+                      <span className="px-2 py-0.5 flex items-center gap-1 text-xs font-bold bg-destructive/10 text-destructive">
                         <UserCheck className="w-2.5 h-2.5" /> Multi
                       </span>
                     )}
@@ -172,14 +172,14 @@ export function DuplicatesPanel() {
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           {a.isActive ? (
-                            <span className="px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-success">Actif</span>
+                            <span className="px-2 py-0.5 rounded text-xs font-medium bg-success/10 text-success">Actif</span>
                           ) : (
                             <span className="px-2 py-0.5 rounded text-xs font-medium bg-muted/50 text-muted-foreground">Inactif</span>
                           )}
                           <button
                             onClick={() => revokeDuplicates(g, a.id)}
                             disabled={revoking || g.accounts.length < 2}
-                            className="p-1.5 rounded-md text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                            className="p-1.5 rounded-md text-destructive hover:bg-destructive/10 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                             title={`Garder ${a.email} et révoquer les autres comptes du groupe`}
                             aria-label={`Garder ${a.email} et révoquer les autres comptes du groupe`}
                           >

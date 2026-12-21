@@ -4,7 +4,7 @@ export const SEVERITY_STYLE: Record<string, { label: string; dot: string; text: 
   CRITICAL: { label: "Critique", dot: "bg-destructive", text: "text-destructive", badge: "text-destructive border-destructive/30" },
   HIGH: { label: "Élevée", dot: "bg-orange-500", text: "text-orange-600", badge: "text-orange-600 border-orange-500/30" },
   WARNING: { label: "Moyenne", dot: "bg-amber-500", text: "text-amber-600", badge: "text-amber-600 border-amber-500/30" },
-  INFO: { label: "Info", dot: "bg-success", text: "text-success", badge: "text-success border-emerald-500/30" },
+  INFO: { label: "Info", dot: "bg-success", text: "text-success", badge: "text-success border-success/30" },
 }
 
 export function severityStyle(severity: string) {

@@ -234,6 +234,8 @@ export default async function SignalTrackerPage({
   )
 
   const { deliveryRate, openRate, bounceRate } = computeDeliveryRates(totals)
+  const hasSends = totals.sent > 0
+  const hasDelivered = totals.delivered > 0
 
   // Part rapportée au total envoyé — pour que les barres de l'entonnoir soient
   // comparables entre elles (le taux d'ouverture, lui, reste calculé sur les
@@ -333,8 +335,8 @@ export default async function SignalTrackerPage({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <WorkerKpi label="Worker signaux" value={workerHealth.signalWorker} />
               <WorkerKpi label="Worker emails" value={workerHealth.notifWorker} />
-              <WorkerKpi label="Jobs en attente" value={String(workerHealth.pendingJobs)} />
-              <WorkerKpi label="Signaux analysés" value={String(signalTotal)} />
+              <WorkerKpi label="Jobs en attente" value={String(workerHealth.pendingJobs)} neutral={workerHealth.pendingJobs === 0} />
+              <WorkerKpi label="Signaux analysés" value={String(signalTotal)} neutral />
             </div>
 
             {/* Alerts */}
@@ -363,10 +365,10 @@ export default async function SignalTrackerPage({
                 { label: "Signaux", value: signalTotal },
                 { label: "Destinataires", value: totals.recipients },
                 { label: "Délivrés", value: totals.delivered, tone: "success" },
-                { label: "Taux délivrabilité", value: deliveryRate, suffix: "%", tone: deliveryRate >= 95 ? "success" : deliveryRate >= 80 ? "info" : "danger" },
-                { label: "Taux d'ouverture", value: openRate, suffix: "%", tone: openRate >= 40 ? "success" : openRate >= 20 ? "info" : "danger" },
+                { label: "Taux délivrabilité", value: hasSends ? deliveryRate : "—", suffix: "%", hint: hasSends ? undefined : "Aucun envoi sur la période", tone: deliveryRate >= 95 ? "success" : deliveryRate >= 80 ? "info" : "danger" },
+                { label: "Taux d'ouverture", value: hasDelivered ? openRate : "—", suffix: "%", hint: hasDelivered ? undefined : "Aucun envoi sur la période", tone: openRate >= 40 ? "success" : openRate >= 20 ? "info" : "danger" },
                 { label: "Bounces", value: totals.bounced, tone: "danger" },
-                { label: "Taux de bounce", value: bounceRate, suffix: "%", tone: bounceRate <= 2 ? "success" : bounceRate <= 5 ? "info" : "danger" },
+                { label: "Taux de bounce", value: hasSends ? bounceRate : "—", suffix: "%", hint: hasSends ? undefined : "Aucun envoi sur la période", tone: bounceRate <= 2 ? "success" : bounceRate <= 5 ? "info" : "danger" },
                 { label: "Plaintes", value: totals.complained, tone: "danger" },
                 { label: "Emails envoyés", value: totals.sent },
                 { label: "Ouverts", value: totals.opened, tone: "info" },
@@ -532,12 +534,23 @@ export default async function SignalTrackerPage({
   )
 }
 
-function Kpi({ label, value, tone, suffix }: { label: string; value: number; tone?: string; suffix?: string }) {
-  const color =
-    tone === "success" ? "text-success" : tone === "info" ? "text-info" : tone === "danger" ? "text-destructive" : "text-foreground"
+function Kpi({ label, value, tone, suffix, hint }: {
+  label: string
+  value: number | string
+  tone?: string
+  suffix?: string
+  hint?: string
+}) {
+  // Zéro ou « — » (pas de données) reste neutre : la couleur ne sert qu'au seuil franchi.
+  const isEmpty = value === 0 || value === "—"
+  const color = isEmpty
+    ? "text-muted-foreground"
+    : tone === "success" ? "text-success" : tone === "info" ? "text-info" : tone === "danger" ? "text-destructive" : "text-foreground"
   return (
-    <div className="rounded-md border border-border bg-card p-3">
-      <div className={`text-2xl font-bold tabular-nums ${color}`}>{value}{suffix ?? ""}</div>
+    <div className="rounded-md border border-border bg-card p-3" title={hint}>
+      <div className={`text-2xl font-bold tabular-nums ${color}`}>
+        {value}{typeof value === "number" ? suffix ?? "" : ""}
+      </div>
       <div className="text-xs text-muted-foreground mt-0.5">{label}</div>
     </div>
   )
@@ -557,13 +570,17 @@ function FunnelBar({ label, value, pct, color }: { label: string; value: number;
 }
 
 
-function WorkerKpi({ label, value }: { label: string; value: string }) {
+function WorkerKpi({ label, value, neutral = false }: { label: string; value: string; neutral?: boolean }) {
   const ok = value === "actif"
+  // Un compteur (0 job en attente, N signaux analysés) n'est pas une alerte.
+  const isNeutral = neutral || value === "0"
+  const text = isNeutral ? "text-muted-foreground" : ok ? "text-success" : "text-destructive"
+  const dot = isNeutral ? "bg-muted-foreground" : ok ? "bg-success" : "bg-destructive"
   return (
     <div className="rounded-md border border-border bg-card px-3 py-2.5 flex items-center justify-between gap-2">
       <span className="text-xs text-muted-foreground">{label}</span>
-      <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", ok ? "text-success" : "text-destructive")}>
-        <span className={cn("h-2 w-2 rounded-full", ok ? "bg-success" : "bg-destructive")} />
+      <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", text)}>
+        <span className={cn("h-2 w-2 rounded-full", dot)} />
         {value}
       </span>
     </div>
@@ -571,7 +588,7 @@ function WorkerKpi({ label, value }: { label: string; value: string }) {
 }
 
 function MobileKpis({ items }: {
-  items: { label: string; value: number; tone?: string; suffix?: string }[]
+  items: { label: string; value: number | string; tone?: string; suffix?: string; hint?: string }[]
 }) {
   return (
     <>

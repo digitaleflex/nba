@@ -158,7 +158,7 @@ export function ReflectionsTab({ currency }: { currency?: string } = {}) {
               {r.note && <p className="text-xs text-muted-foreground line-clamp-3">{r.note}</p>}
               <div className="flex gap-3 text-xs text-muted-foreground mt-1">
                 <span>{r.wins}W {r.losses}L</span>
-                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-success" : "text-rose-400"}>{formatSignedPnl(r.totalPnl, currency)}</span>}
+                {r.totalPnl && <span className={Number(r.totalPnl) >= 0 ? "text-success" : "text-destructive"}>{formatSignedPnl(r.totalPnl, currency)}</span>}
               </div>
             </div>
           ))}

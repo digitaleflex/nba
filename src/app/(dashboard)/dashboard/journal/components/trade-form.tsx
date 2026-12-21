@@ -14,13 +14,13 @@ import { LotCalculator } from "@nba/components/lot-calculator"
 import { formatSignedPnl } from "@nba/lib/format-currency"
 
 const MOODS = [
-  { value: "CONFIDENT", emoji: "😊", label: "Confiant", color: "bg-emerald-500/20 hover:bg-emerald-500/30" },
+  { value: "CONFIDENT", emoji: "😊", label: "Confiant", color: "bg-success/20 hover:bg-success/30" },
   { value: "NEUTRAL", emoji: "😐", label: "Neutre", color: "bg-muted hover:bg-muted/80" },
   { value: "ANXIOUS", emoji: "😰", label: "Anxieux", color: "bg-amber-500/20 hover:bg-amber-500/30" },
   { value: "STRESSED", emoji: "😟", label: "Stressé", color: "bg-amber-500/20 hover:bg-amber-500/30" },
-  { value: "FEARFUL", emoji: "😨", label: "Peur", color: "bg-rose-500/20 hover:bg-rose-500/30" },
-  { value: "GREEDY", emoji: "🤑", label: "Gourmand", color: "bg-purple-500/20 hover:bg-purple-500/30" },
-  { value: "REVENGE", emoji: "😡", label: "Revenge", color: "bg-red-500/20 hover:bg-red-500/30" },
+  { value: "FEARFUL", emoji: "😨", label: "Peur", color: "bg-destructive/20 hover:bg-destructive/30" },
+  { value: "GREEDY", emoji: "🤑", label: "Gourmand", color: "bg-primary/20 hover:bg-primary/30" },
+  { value: "REVENGE", emoji: "😡", label: "Revenge", color: "bg-destructive/20 hover:bg-destructive/30" },
 ]
 
 interface FieldErrors {
@@ -318,7 +318,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
   function FieldError({ error }: { error?: string }) {
     if (!error) return null
     return (
-      <p className="text-xs text-rose-400 mt-1 flex items-center gap-1">
+      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
         <AlertTriangle className="size-3 shrink-0" />
         {error}
       </p>
@@ -352,7 +352,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
                 setPairSuggestionIndex(-1)
               }
             }}
-            className={cn("font-mono uppercase", errors.pair && touched.pair && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+            className={cn("font-mono uppercase", errors.pair && touched.pair && "border-destructive/50 focus-visible:ring-destructive/20")}
             maxLength={20}
             aria-autocomplete="list"
             aria-expanded={filteredPairSuggestions.length > 0}
@@ -386,7 +386,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             onClick={() => setDirection("BUY")}
             className={cn(
               "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium border transition-colors",
-              direction === "BUY" ? "bg-emerald-500/10 border-emerald-500/30 text-success" : "border-border text-muted-foreground hover:border-emerald-500/30",
+              direction === "BUY" ? "bg-success/10 border-success/30 text-success" : "border-border text-muted-foreground hover:border-success/30",
             )}
           >
             <ArrowUp className="size-4" /> BUY
@@ -395,7 +395,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             onClick={() => setDirection("SELL")}
             className={cn(
               "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium border transition-colors",
-              direction === "SELL" ? "bg-rose-500/10 border-rose-500/30 text-rose-500" : "border-border text-muted-foreground hover:border-rose-500/30",
+              direction === "SELL" ? "bg-destructive/10 border-destructive/30 text-destructive" : "border-border text-muted-foreground hover:border-destructive/30",
             )}
           >
             <ArrowDown className="size-4" /> SELL
@@ -413,8 +413,8 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
               className={cn(
                 "flex-1 py-2 rounded-lg text-sm font-medium border transition-colors",
                 result === r
-                  ? r === "WIN" ? "bg-emerald-500/10 border-emerald-500/30 text-success"
-                    : r === "LOSS" ? "bg-rose-500/10 border-rose-500/30 text-rose-500"
+                  ? r === "WIN" ? "bg-success/10 border-success/30 text-success"
+                    : r === "LOSS" ? "bg-destructive/10 border-destructive/30 text-destructive"
                     : "bg-amber-500/10 border-amber-500/30 text-amber-500"
                   : "border-border text-muted-foreground hover:border-primary/30",
               )}
@@ -434,7 +434,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             value={entryPrice}
             onChange={(e) => { setEntryPrice(e.target.value); markTouched("entryPrice") }}
             onBlur={() => markTouched("entryPrice")}
-            className={cn("font-mono", errors.entryPrice && touched.entryPrice && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+            className={cn("font-mono", errors.entryPrice && touched.entryPrice && "border-destructive/50 focus-visible:ring-destructive/20")}
             inputMode="decimal"
           />
           <FieldError error={errors.entryPrice} />
@@ -446,7 +446,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             value={exitPrice}
             onChange={(e) => { setExitPrice(e.target.value); markTouched("exitPrice") }}
             onBlur={() => markTouched("exitPrice")}
-            className={cn("font-mono", errors.exitPrice && touched.exitPrice && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+            className={cn("font-mono", errors.exitPrice && touched.exitPrice && "border-destructive/50 focus-visible:ring-destructive/20")}
             inputMode="decimal"
           />
           <FieldError error={errors.exitPrice} />
@@ -462,7 +462,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
               value={stopLoss}
               onChange={(e) => { setStopLoss(e.target.value); markTouched("stopLoss") }}
               onBlur={() => markTouched("stopLoss")}
-              className={cn("font-mono", errors.stopLoss && touched.stopLoss && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+              className={cn("font-mono", errors.stopLoss && touched.stopLoss && "border-destructive/50 focus-visible:ring-destructive/20")}
               inputMode="decimal"
             />
             <FieldError error={errors.stopLoss} />
@@ -474,7 +474,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
               value={takeProfit}
               onChange={(e) => { setTakeProfit(e.target.value); markTouched("takeProfit") }}
               onBlur={() => markTouched("takeProfit")}
-              className={cn("font-mono", errors.takeProfit && touched.takeProfit && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+              className={cn("font-mono", errors.takeProfit && touched.takeProfit && "border-destructive/50 focus-visible:ring-destructive/20")}
               inputMode="decimal"
             />
             <FieldError error={errors.takeProfit} />
@@ -531,7 +531,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             value={lotSize}
             onChange={(e) => { setLotSize(e.target.value); markTouched("lotSize") }}
             onBlur={() => markTouched("lotSize")}
-            className={cn("font-mono", errors.lotSize && touched.lotSize && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+            className={cn("font-mono", errors.lotSize && touched.lotSize && "border-destructive/50 focus-visible:ring-destructive/20")}
             inputMode="decimal"
           />
           <FieldError error={errors.lotSize} />
@@ -551,7 +551,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             value={spread}
             onChange={(e) => { setSpread(e.target.value); markTouched("spread") }}
             onBlur={() => markTouched("spread")}
-            className={cn("font-mono", errors.spread && touched.spread && "border-rose-500/50 focus-visible:ring-rose-500/20")}
+            className={cn("font-mono", errors.spread && touched.spread && "border-destructive/50 focus-visible:ring-destructive/20")}
             inputMode="decimal"
           />
           <FieldError error={errors.spread} />
@@ -607,7 +607,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
         <div className="grid grid-cols-3 gap-2">
           <div className="flex flex-col items-center justify-center rounded-lg bg-muted/30 p-2">
             <span className="text-xs text-muted-foreground uppercase">PnL net</span>
-            <span className={cn("text-sm font-mono font-bold", pnl >= 0 ? "text-success" : "text-rose-400")}>
+            <span className={cn("text-sm font-mono font-bold", pnl >= 0 ? "text-success" : "text-destructive")}>
               {formatSignedPnl(pnl, currency, 2)}
             </span>
           </div>
@@ -688,7 +688,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
             <span key={t} className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
               <Tag className="size-3" />
               {t}
-              <button onClick={() => removeTag(t)} className="hover:text-rose-400 ml-0.5" aria-label={`Retirer le tag ${t}`}>×</button>
+              <button onClick={() => removeTag(t)} className="hover:text-destructive ml-0.5" aria-label={`Retirer le tag ${t}`}>×</button>
             </span>
           ))}
         </div>

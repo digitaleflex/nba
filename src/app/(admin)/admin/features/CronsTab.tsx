@@ -124,7 +124,7 @@ export function CronsTab() {
             : job.lastStatus === "failed" ? XCircle
             : HelpCircle
           const statusColor = job.lastStatus === "success" ? "text-success"
-            : job.lastStatus === "failed" ? "text-rose-500"
+            : job.lastStatus === "failed" ? "text-destructive"
             : "text-muted-foreground"
 
           return (
@@ -135,8 +135,8 @@ export function CronsTab() {
                     <StatusIcon className={cn("size-5", statusColor)} />
                     <div className={cn(
                       "size-1.5 rounded-full",
-                      job.lastStatus === "success" ? "bg-emerald-500"
-                        : job.lastStatus === "failed" ? "bg-rose-500"
+                      job.lastStatus === "success" ? "bg-success"
+                        : job.lastStatus === "failed" ? "bg-destructive"
                         : "bg-muted-foreground/30"
                     )} />
                   </div>

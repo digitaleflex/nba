@@ -125,10 +125,10 @@ export default function FraudDashboard() {
       />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <StatCard icon={ShieldAlert} label="Evenements HAUT" value={summary?.highEvents ?? 0} color="text-red-500" />
+        <StatCard icon={ShieldAlert} label="Evenements HAUT" value={summary?.highEvents ?? 0} color="text-destructive" />
         <StatCard icon={Ban} label="Echecs connexion/h" value={summary?.failedLogins ?? 0} color="text-orange-500" />
-        <StatCard icon={Globe} label="IPs bloquees" value={summary?.blockedIps ?? 0} color="text-purple-500" />
-        <StatCard icon={Users} label="Comptes suspendus" value={summary?.suspendedAccounts ?? 0} color="text-rose-500" />
+        <StatCard icon={Globe} label="IPs bloquees" value={summary?.blockedIps ?? 0} color="text-primary" />
+        <StatCard icon={Users} label="Comptes suspendus" value={summary?.suspendedAccounts ?? 0} color="text-destructive" />
         <StatCard icon={Ban} label="Appareils bloques" value={summary?.blockedDevices ?? 0} color="text-amber-500" />
       </div>
 
@@ -139,7 +139,7 @@ export default function FraudDashboard() {
           <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Suspendre un compte</h2>
           <div className="flex gap-2">
             <input className="flex-1 px-3 py-2 text-sm rounded-lg border bg-background" placeholder="Email de l'utilisateur" value={suspendEmail} onChange={e => setSuspendEmail(e.target.value)} />
-            <button onClick={suspendUser} className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 cursor-pointer">Suspendre</button>
+            <button onClick={suspendUser} className="px-4 py-2 text-sm font-medium text-white bg-destructive rounded-lg hover:bg-destructive cursor-pointer">Suspendre</button>
           </div>
         </div>
 
@@ -156,7 +156,7 @@ export default function FraudDashboard() {
               <option value="">Choisir un playbook...</option>
               {playbooks.map(p => <option key={p.id} value={p.detectType || p.id}>{p.name} ({p.severity})</option>)}
             </select>
-            <button onClick={executePlaybook} aria-label="Exécuter le playbook" className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 cursor-pointer"><Play className="size-4" /></button>
+            <button onClick={executePlaybook} aria-label="Exécuter le playbook" className="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary cursor-pointer"><Play className="size-4" /></button>
           </div>
         </div>
       </div>
@@ -174,7 +174,7 @@ export default function FraudDashboard() {
                   <tr key={e.id} className="hover:bg-accent/30">
                     <td className="px-3 py-2 text-muted-foreground">{new Date(e.createdAt).toLocaleString("fr-FR")}</td>
                     <td className="px-3 py-2 font-medium">{e.type}</td>
-                    <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded text-xs font-bold ${e.severity === "CRITICAL" ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span></td>
+                    <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded text-xs font-bold ${e.severity === "CRITICAL" ? "bg-destructive/10 text-destructive" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span></td>
                     <td className="px-3 py-2">{e.user ? `${e.user.name} (${e.user.email})` : "—"}</td>
                     <td className="px-3 py-2 text-muted-foreground font-mono text-xs">{e.ipAddress || "—"}</td>
                   </tr>
@@ -205,7 +205,7 @@ export default function FraudDashboard() {
             {playbooks.map(p => (
               <div key={p.id} className="flex items-center justify-between p-2 rounded-lg text-xs">
                 <span>{p.name}</span>
-                <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${p.severity === "P0" ? "bg-red-100 text-red-700" : "bg-yellow-100 text-yellow-700"}`}>{p.severity}</span>
+                <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${p.severity === "P0" ? "bg-destructive/10 text-destructive" : "bg-yellow-100 text-yellow-700"}`}>{p.severity}</span>
               </div>
             ))}
           </div>
@@ -216,12 +216,14 @@ export default function FraudDashboard() {
 }
 
 function StatCard({ icon: Icon, label, value, color }: { icon: ComponentType<{ className?: string }>; label: string; value: number; color: string }) {
+  // Un compteur à zéro n'est pas un incident : couleur neutre.
+  const tone = value > 0 ? color : "text-muted-foreground"
   return (
     <div className="rounded-md border p-4 flex items-center gap-3">
-      <div className={`p-2 rounded-lg bg-accent/30 ${color}`}><Icon className="size-5" /></div>
+      <div className={`p-2 rounded-lg bg-accent/30 ${tone}`}><Icon className="size-5" /></div>
       <div>
         <p className="text-xs text-muted-foreground">{label}</p>
-        <p className={`text-xl font-bold ${color}`}>{value}</p>
+        <p className={`text-xl font-bold ${tone}`}>{value}</p>
       </div>
     </div>
   )

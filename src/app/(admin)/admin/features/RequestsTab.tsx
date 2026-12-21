@@ -293,14 +293,14 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             <div className="flex items-center gap-1">
               <button
                 onClick={() => batchReview("APPROVED")}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer min-h-11 md:min-h-0"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-success text-white hover:bg-success transition-colors cursor-pointer min-h-11 md:min-h-0"
               >
                 <CheckCircle2 className="size-3" />
                 Tout approuver
               </button>
               <button
                 onClick={() => batchReview("REJECTED")}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer min-h-11 md:min-h-0"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium bg-destructive text-white hover:bg-destructive transition-colors cursor-pointer min-h-11 md:min-h-0"
               >
                 <XCircle className="size-3" />
                 Tout refuser
@@ -447,7 +447,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                       <Button
                         variant="default"
                         size="sm"
-                        className="text-xs h-7 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0 cursor-pointer"
+                        className="text-xs h-7 px-3.5 bg-success hover:bg-success text-white border-0 cursor-pointer"
                         onClick={() => handleApprove(req.id)}
                       >
                         Approuver
@@ -468,7 +468,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                 leftActions={
                   <button
                     onClick={() => openReject(req.id)}
-                    className="flex h-full w-full items-center justify-center gap-2 bg-rose-600/90 text-white text-xs font-medium"
+                    className="flex h-full w-full items-center justify-center gap-2 bg-destructive/90 text-white text-xs font-medium"
                   >
                     ← Refuser
                   </button>
@@ -476,7 +476,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                 rightActions={
                   <button
                     onClick={() => swipeApprove(req.id)}
-                    className="flex h-full w-full items-center justify-center gap-2 bg-emerald-600/90 text-white text-xs font-medium"
+                    className="flex h-full w-full items-center justify-center gap-2 bg-success/90 text-white text-xs font-medium"
                   >
                     Approuver →
                   </button>
@@ -523,7 +523,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             )}
             <Button
               variant="default"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white border-0 cursor-pointer"
+              className="bg-success hover:bg-success text-white border-0 cursor-pointer"
               onClick={() => handleReexamine("APPROVED")}
             >
               Réapprouver
@@ -569,7 +569,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                     className={cn(
                       "text-xs px-3 py-1.5 rounded-full border transition-colors cursor-pointer",
                       rejectReason === r
-                        ? "bg-rose-600 text-white border-rose-600"
+                        ? "bg-destructive text-white border-destructive"
                         : "border-border text-muted-foreground hover:bg-muted/50"
                     )}
                   >
@@ -632,7 +632,7 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                 </div>
                 {batchResult.failed > 0 && (
                   <div className="flex items-center gap-2 text-sm">
-                    <XCircle className="size-4 text-rose-500" />
+                    <XCircle className="size-4 text-destructive" />
                     <span>{batchResult.failed} échec{batchResult.failed > 1 ? "s" : ""}</span>
                   </div>
                 )}

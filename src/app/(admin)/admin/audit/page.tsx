@@ -31,9 +31,9 @@ const RESOURCE_ROUTES: Record<string, string> = {
 }
 
 const SEVERITY_CONFIG = {
-  error: { label: "Erreur", color: "bg-rose-500", textColor: "text-rose-600 dark:text-rose-400", bgColor: "bg-rose-50/50 dark:bg-rose-950/10" },
+  error: { label: "Erreur", color: "bg-destructive", textColor: "text-destructive dark:text-destructive", bgColor: "bg-destructive/10 dark:bg-destructive/10" },
   warning: { label: "Avertissement", color: "bg-amber-500", textColor: "text-amber-600 dark:text-amber-400", bgColor: "bg-amber-50/50 dark:bg-amber-950/10" },
-  info: { label: "Information", color: "bg-blue-500", textColor: "text-blue-600 dark:text-blue-400", bgColor: "bg-blue-50/50 dark:bg-blue-950/10" },
+  info: { label: "Information", color: "bg-primary", textColor: "text-primary dark:text-primary", bgColor: "bg-primary/10 dark:bg-primary/10" },
 } as const
 
 function timeAgo(dateStr: string): string {
@@ -496,17 +496,17 @@ export default function AuditCenterPage() {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {errorCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 dark:text-rose-400">
-                <span className="size-1.5 rounded-full bg-rose-500" />
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive dark:text-destructive">
+                <span className="size-1.5 rounded-full bg-destructive" />
                 {errorCount} erreur{errorCount > 1 ? "s" : ""}
               </span>
             )}
             {/* Live indicator */}
           {newEventCount > 0 && (
             <button onClick={acceptLiveEvents}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/10 text-success border border-emerald-200/50 dark:border-emerald-900/30 hover:bg-emerald-500/20 transition-colors animate-pulse"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-success/10 text-success border border-success/50 dark:border-success/30 hover:bg-success/20 transition-colors animate-pulse"
             >
-              <span className="size-1.5 rounded-full bg-emerald-500" />
+              <span className="size-1.5 rounded-full bg-success" />
               {newEventCount} nouveau{newEventCount > 1 ? "x" : ""}
             </button>
           )}
@@ -579,17 +579,17 @@ export default function AuditCenterPage() {
               <button onClick={fetchIntegrity} disabled={integrityLoading}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                   integrity.verified
-                    ? "border-emerald-200/50 dark:border-emerald-900/30 text-success bg-emerald-50/50 dark:bg-emerald-950/10"
+                    ? "border-success/50 dark:border-success/30 text-success bg-success/10 dark:bg-success/10"
                     : "border-amber-200/50 dark:border-amber-900/30 text-amber-600 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-950/10"
                 }`}
                 title={integrity.verified ? "Chaîne d'intégrité vérifiée" : "Problème d'intégrité détecté"}
               >
-                <span className={`size-1.5 rounded-full ${integrity.verified ? "bg-emerald-500" : "bg-amber-500"}`} />
+                <span className={`size-1.5 rounded-full ${integrity.verified ? "bg-success" : "bg-amber-500"}`} />
                 <span className="hidden sm:inline">{integrity.verified ? "Intégrité OK" : `${integrity.unhashedEntries ?? 0} anomalie(s)`}</span>
               </button>
             )}
             <button onClick={() => setShowPurgeModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-rose-200/50 text-rose-600 hover:bg-rose-50/50 dark:border-rose-900/30 dark:text-rose-400 dark:hover:bg-rose-950/20 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-destructive/50 text-destructive hover:bg-destructive/10 dark:border-destructive/30 dark:text-destructive dark:hover:bg-destructive/10 transition-colors"
             >
               <Trash2 className="size-4" />
               <span className="hidden sm:inline">Purger</span>
@@ -652,11 +652,11 @@ export default function AuditCenterPage() {
             <button onClick={() => updateParams({ severity: severityFilter === "error" ? null : "error", page: "1" })}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors inline-flex items-center gap-1 ${
                 severityFilter === "error"
-                  ? "bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border-rose-200/50 dark:border-rose-900/30"
+                  ? "bg-destructive/10 dark:bg-destructive/10 text-destructive dark:text-destructive border-destructive/50 dark:border-destructive/30"
                   : "border-border/50 text-muted-foreground hover:bg-muted/50"
               }`}
             >
-              <span className="size-1.5 rounded-full bg-rose-500" />
+              <span className="size-1.5 rounded-full bg-destructive" />
               Erreurs
             </button>
             <button onClick={() => updateParams({ severity: severityFilter === "warning" ? null : "warning", page: "1" })}
@@ -794,7 +794,7 @@ export default function AuditCenterPage() {
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-          <AlertCircle className="size-10 text-rose-500" />
+          <AlertCircle className="size-10 text-destructive" />
           <p className="text-sm text-muted-foreground">{error}</p>
           <button onClick={fetchLogs} className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-border/50 text-sm font-medium hover:bg-muted/50">
             <RefreshCw className="size-4" /> Réessayer
@@ -924,8 +924,8 @@ export default function AuditCenterPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowPurgeModal(false)}>
           <div className="bg-background rounded-md border border-border/50 shadow-lg p-6 max-w-sm w-full mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="size-10 rounded-full bg-rose-100 dark:bg-rose-950/30 flex items-center justify-center">
-                <Trash2 className="size-5 text-rose-600 dark:text-rose-400" />
+              <div className="size-10 rounded-full bg-destructive/10 dark:bg-destructive/10 flex items-center justify-center">
+                <Trash2 className="size-5 text-destructive dark:text-destructive" />
               </div>
               <div>
                 <h3 className="font-semibold text-sm">Confirmer la purge</h3>
@@ -955,7 +955,7 @@ export default function AuditCenterPage() {
                     toast.error("Erreur lors de la purge")
                   }
                 }}
-                className="px-4 py-2 text-xs font-medium rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition-colors"
+                className="px-4 py-2 text-xs font-medium rounded-lg bg-destructive text-white hover:bg-destructive transition-colors"
               >
                 Confirmer la purge
               </button>

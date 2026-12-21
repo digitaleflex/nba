@@ -57,7 +57,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
           <div>
             <span className="text-xs text-muted-foreground uppercase">Compte Actif</span>
             <div className="mt-0.5">
-              <Badge variant="outline" className={cn(data.isActive ? "bg-emerald-500/10 text-success border-emerald-500/20" : "bg-rose-500/10 text-rose-400 border-rose-500/20")}>
+              <Badge variant="outline" className={cn(data.isActive ? "bg-success/10 text-success border-success/20" : "bg-destructive/10 text-destructive border-destructive/20")}>
                 {data.isActive ? "Actif" : "Suspendu"}
               </Badge>
             </div>
@@ -72,7 +72,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
             <span className="text-xs text-muted-foreground uppercase">Notifications Push</span>
             <div className="mt-0.5">
               {data._count?.pushSubscriptions ? (
-                <Badge variant="outline" className="bg-emerald-500/10 text-success border-emerald-500/20 inline-flex items-center gap-1">
+                <Badge variant="outline" className="bg-success/10 text-success border-success/20 inline-flex items-center gap-1">
                   <Bell className="size-3" /> {data._count.pushSubscriptions} appareil{data._count.pushSubscriptions > 1 ? "s" : ""}
                 </Badge>
               ) : (
@@ -120,7 +120,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   <Button
                     variant="default"
                     size="sm"
-                    className="w-full gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
+                    className="w-full gap-1.5 bg-success hover:bg-success text-white border-0"
                     onClick={() => onAction("reactivate", { id: data.id })}
                   >
                     <Check className="size-4" /> Réactiver
@@ -130,7 +130,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="w-full gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-success hover:bg-emerald-500/20"
+                    className="w-full gap-1.5 border-success/30 bg-success/10 text-success hover:bg-success/20"
                     onClick={() => onAction("force_onboarding", { id: data.id })}
                   >
                     <Check className="size-4" /> Forcer ACTIVE
@@ -274,8 +274,8 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   variant="outline"
                   className={cn(
                     "text-xs uppercase",
-                    data.kycDocuments[0].status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                    data.kycDocuments[0].status === "REJECTED" && "bg-rose-500/10 text-rose-600 border-rose-500/20",
+                    data.kycDocuments[0].status === "APPROVED" && "bg-success/10 text-success border-success/20",
+                    data.kycDocuments[0].status === "REJECTED" && "bg-destructive/10 text-destructive border-destructive/20",
                     data.kycDocuments[0].status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20"
                   )}
                 >
@@ -318,7 +318,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                     <Button
                       variant="default"
                       size="sm"
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white border-0"
+                      className="w-full bg-success hover:bg-success text-white border-0"
                       onClick={async () => {
                         await onAction("kyc_approve", { id: data.kycDocuments[0].id, notes: kycNotes })
                         setKycNotes("")
@@ -352,8 +352,8 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                   variant="outline"
                   className={cn(
                     "text-xs uppercase",
-                    data.brokerVerifications[0].status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                    data.brokerVerifications[0].status === "REJECTED" && "bg-rose-500/10 text-rose-600 border-rose-500/20",
+                    data.brokerVerifications[0].status === "APPROVED" && "bg-success/10 text-success border-success/20",
+                    data.brokerVerifications[0].status === "REJECTED" && "bg-destructive/10 text-destructive border-destructive/20",
                     data.brokerVerifications[0].status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20"
                   )}
                 >
@@ -384,7 +384,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
                     <Button
                       variant="default"
                       size="sm"
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white border-0"
+                      className="w-full bg-success hover:bg-success text-white border-0"
                       onClick={async () => {
                         await onAction("broker_approve", { id: data.brokerVerifications[0].id, notes: brokerNotes })
                         setBrokerNotes("")
@@ -445,7 +445,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
             <Button
               variant="destructive"
               size="sm"
-              className="w-full gap-1.5 bg-rose-950/20 hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-500/20"
+              className="w-full gap-1.5 bg-destructive/10 hover:bg-destructive/10 text-destructive dark:text-destructive border-destructive/20"
               onClick={() => confirmAction({
                 title: "Bannir & blacklister",
                 description: `Bannir ${data.email} ? Le compte sera supprimé, les sessions révoquées, et l'email blacklisté. Cette action est irréversible.`,
@@ -459,7 +459,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
             <Button
               variant="destructive"
               size="sm"
-              className="w-full gap-1.5 bg-rose-950/20 hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-500/20"
+              className="w-full gap-1.5 bg-destructive/10 hover:bg-destructive/10 text-destructive dark:text-destructive border-destructive/20"
               onClick={() => confirmAction({
                 title: "Supprimer le compte",
                 description: `Supprimer définitivement le compte de ${data.email} ? L'utilisateur ne pourra plus se connecter. Cette action est irréversible.`,
@@ -480,11 +480,11 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
 
 function EmailStatusBadge({ status }: { status: string | null | undefined }) {
   if (!status || status === "OK") {
-    return <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-emerald-500/10 text-success">OK</span>
+    return <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-success/10 text-success">OK</span>
   }
   const config: Record<string, { label: string; class: string }> = {
     BOUNCED: { label: "BOUNCED", class: "bg-amber-500/10 text-amber-600" },
-    INVALID: { label: "INVALID", class: "bg-rose-500/10 text-rose-600" },
+    INVALID: { label: "INVALID", class: "bg-destructive/10 text-destructive" },
   }
   const c = config[status] || { label: status, class: "bg-muted text-muted-foreground" }
   return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${c.class}`}>{c.label}</span>
@@ -551,8 +551,8 @@ function MiniTimeline({ data }: { data: any }) {
             <div key={i} className="relative flex items-start gap-3">
               <div className={cn(
                 "absolute -left-[13px] p-0.5 rounded-full ring-2 ring-card",
-                ev.status === "APPROVED" ? "bg-emerald-500/20 text-success" :
-                ev.status === "REJECTED" ? "bg-rose-500/20 text-rose-600" :
+                ev.status === "APPROVED" ? "bg-success/20 text-success" :
+                ev.status === "REJECTED" ? "bg-destructive/20 text-destructive" :
                 "bg-muted text-muted-foreground"
               )}>
                 <Icon className="size-3" />
