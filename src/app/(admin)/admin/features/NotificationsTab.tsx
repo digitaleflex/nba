@@ -172,7 +172,6 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
             title="Aucune notification envoyée"
             description="Rédigez et diffusez un message aux membres depuis le formulaire ci-dessus."
             shortcut="N"
-            action={{ label: "Rédiger une notification", onClick: () => document.getElementById("notif-compose")?.scrollIntoView({ behavior: "smooth", block: "start" }) }}
           />
         )}
       </div>

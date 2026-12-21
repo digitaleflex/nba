@@ -116,7 +116,6 @@ export function TradeList({ onNewTrade }: TradeListProps) {
           icon={BookOpen}
           title={search ? "Aucun résultat" : "Aucun trade"}
           description={search ? "Essaie d'autres termes de recherche." : "Enregistre ton premier trade pour suivre ta progression. Chaque trade est une opportunité d'apprendre."}
-          action={search ? undefined : { label: "Premier trade", onClick: () => onNewTrade() }}
         />
       ) : (
         <RuleList aria-label="Liste des trades">

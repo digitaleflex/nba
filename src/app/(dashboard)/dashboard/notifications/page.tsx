@@ -375,13 +375,22 @@ export default function NotificationsPage() {
 
   const PermIcon = permConfig.icon
 
+  // Le bandeau de permission et le compteur ne doivent pas se contredire :
+  // « Tout est à jour » n'a de sens que si les notifications sont autorisées.
+  const headerDescription =
+    permStatus === "denied"
+      ? "Les notifications sont bloquées dans ton navigateur."
+      : permStatus === "default"
+        ? "Active les notifications pour ne rien manquer."
+        : unreadCount > 0
+          ? `${unreadCount} notification${unreadCount > 1 ? "s" : ""} non lue${unreadCount > 1 ? "s" : ""}`
+          : "Tout est à jour"
+
   return (
     <Page maxWidth="2xl" gap={6}>
       <PageHeader
         title="Notifications"
-        description={unreadCount > 0
-          ? `${unreadCount} notification${unreadCount > 1 ? "s" : ""} non lue${unreadCount > 1 ? "s" : ""}`
-          : "Tout est à jour"}
+        description={headerDescription}
         actions={
           <div className="flex items-center gap-2 shrink-0">
             {unreadCount > 0 && (

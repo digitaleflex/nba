@@ -45,6 +45,8 @@ export default function AdminSupportPage() {
   const [sending, setSending] = useState(false)
 
   const fetchTickets = () => {
+    setLoading(true)
+    setError(null)
     fetch("/api/admin/support")
       .then((r) => { if (!r.ok) throw new Error("Erreur"); return r.json() })
       .then((data) => setTickets(Array.isArray(data?.messages) ? data.messages : []))
@@ -192,7 +194,9 @@ export default function AdminSupportPage() {
     <Page gap={6}>
       <PageHeader
         title="Support"
-        description={`${openCount} ticket${openCount !== 1 ? "s" : ""} ouvert${openCount !== 1 ? "s" : ""} — Messages des membres.`}
+        description={error
+          ? "Messages des membres."
+          : `${openCount} ticket${openCount !== 1 ? "s" : ""} ouvert${openCount !== 1 ? "s" : ""} — Messages des membres.`}
       />
 
       {loading ? (
@@ -201,6 +205,7 @@ export default function AdminSupportPage() {
         <Card className="border-border"><CardContent className="flex flex-col items-center gap-3 py-16 text-center">
           <AlertCircle className="size-10 text-destructive" />
           <p className="font-semibold text-foreground">{error}</p>
+          <Button variant="outline" size="sm" onClick={fetchTickets}>Réessayer</Button>
         </CardContent></Card>
       ) : tickets.length === 0 ? (
         <Card className="border-border"><CardContent className="flex flex-col items-center gap-3 py-16 text-center">

@@ -180,9 +180,11 @@ export function RedpillsView() {
     <Page gap={6}>
       <PageHeader
         title="Redpills d'Emerson"
-        description={unreadCount > 0
-          ? `${unreadCount} pilule${unreadCount > 1 ? "s" : ""} non lue${unreadCount > 1 ? "s" : ""} — la motivation d'Emerson`
-          : "Tu es à jour. Reviens demain pour la prochaine pilule."}
+        description={pills.length === 0
+          ? "Aucune pilule publiée pour le moment."
+          : unreadCount > 0
+            ? `${unreadCount} pilule${unreadCount > 1 ? "s" : ""} non lue${unreadCount > 1 ? "s" : ""} — la motivation d'Emerson`
+            : "Tu es à jour. Reviens demain pour la prochaine pilule."}
         actions={
           <Button variant="outline" size="sm" onClick={fetchPills}>
             <RefreshCw className="size-4 mr-1.5" />

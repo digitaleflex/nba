@@ -82,7 +82,7 @@ export default function SupportPage() {
                 />
               </div>
 
-              {savedAt && (
+              {savedAt && (subject.trim() || message.trim()) && (
                 <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                   <FileText className="size-3" />
                   Brouillon sauvegardé à {new Date(savedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}

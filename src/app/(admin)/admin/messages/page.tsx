@@ -504,7 +504,7 @@ export default function AdminMessagesPage() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="grid md:grid-cols-[320px_1fr] min-h-[70vh]">
+          <div className={`grid min-h-[70vh] ${filteredConversations.length > 0 ? "md:grid-cols-[320px_1fr]" : ""}`}>
             <div className="border-r border-border/60 flex flex-col max-h-[70vh]">
               <div className="p-3 border-b border-border/60 space-y-2">
                 <div className="relative">
@@ -581,6 +581,7 @@ export default function AdminMessagesPage() {
               </div>
             </div>
 
+            {filteredConversations.length > 0 && (
             <div className="flex flex-col min-h-[70vh]">
               {!selected ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center text-muted-foreground">
@@ -670,6 +671,7 @@ export default function AdminMessagesPage() {
                 </>
               )}
             </div>
+            )}
           </div>
         </CardContent>
       </Card>

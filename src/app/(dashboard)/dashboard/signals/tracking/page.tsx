@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ChevronLeft, Loader2 } from "lucide-react"
+import { ChevronLeft, Loader2, Activity } from "lucide-react"
 import {
   ResponsiveContainer,
   AreaChart,
@@ -14,7 +14,7 @@ import {
   BarChart,
   Bar,
 } from "recharts"
-import {Card, CardContent, Page, PageHeader} from "@nba/design-system"
+import {Card, CardContent, Button, EmptyState, Page, PageHeader} from "@nba/design-system"
 
 interface DayPoint {
   day: string
@@ -49,10 +49,13 @@ export default function SignalTrackingPage() {
   const [data, setData] = useState<TrackingData | null>(null)
   const [days, setDays] = useState(30)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [retryKey, setRetryKey] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
     setLoading(true)
+    setFailed(false)
     fetch(`/api/dashboard/signals/tracking?days=${days}`, { signal: controller.signal })
       .then((r) => {
         if (!r.ok) throw new Error("fetch failed")
@@ -62,13 +65,18 @@ export default function SignalTrackingPage() {
         if (!controller.signal.aborted) setData(d)
       })
       .catch((err) => {
-        if (err?.name !== "AbortError" && !controller.signal.aborted) setData(null)
+        if (err?.name !== "AbortError" && !controller.signal.aborted) {
+          setData(null)
+          setFailed(true)
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [days])
+  }, [days, retryKey])
+
+  const hasActivity = (data?.series ?? []).some((s) => s.pris > 0 || s.manques > 0)
 
   return (
     <Page maxWidth="4xl" gap={6}>
@@ -103,10 +111,11 @@ export default function SignalTrackingPage() {
         <div className="flex items-center justify-center py-20">
           <Loader2 className="size-8 animate-spin text-primary" />
         </div>
-      ) : !data ? (
+      ) : failed || !data ? (
         <Card>
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Impossible de charger le tracking.
+          <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+            <p className="text-sm text-muted-foreground">Impossible de charger le tracking.</p>
+            <Button variant="outline" size="sm" onClick={() => setRetryKey((k) => k + 1)}>Réessayer</Button>
           </CardContent>
         </Card>
       ) : (
@@ -132,6 +141,14 @@ export default function SignalTrackingPage() {
             </Card>
           </div>
 
+          {!hasActivity ? (
+            <EmptyState
+              icon={Activity}
+              title="Aucune activité sur la période"
+              description="Marque tes premiers signaux comme tradés pour voir ta courbe."
+            />
+          ) : (
+          <>
           <Card>
             <CardContent className="py-4 px-3">
               <h2 className="text-sm font-semibold mb-1 px-1">Courbe — jours où tu as tradé</h2>
@@ -181,6 +198,8 @@ export default function SignalTrackingPage() {
               </p>
             </CardContent>
           </Card>
+          </>
+          )}
 
           {data.takenSignals && data.takenSignals.length > 0 && (
             <Card>
