@@ -101,10 +101,11 @@ export const msg = {
     GROUP_MANAGE_FORBIDDEN: "Seul le créateur du groupe peut gérer ses participants",
     GROUP_LAST_PARTICIPANT: "Impossible de retirer le dernier participant",
     FORMAT_NOT_SUPPORTED: (type: string) =>
-      `Format non supporté : ${type}. Formats acceptés : images (JPEG, PNG, WebP, GIF) et vidéos (MP4, WebM, MOV).`,
+      `Format non supporté : ${type}. Formats acceptés : images (JPEG, PNG, WebP, GIF), vidéos (MP4, WebM, MOV), audio (WebM, OGG, MP4, MP3, WAV) et documents.`,
     IMAGE_TOO_LARGE: "Image trop volumineuse (max 10 Mo)",
     VIDEO_TOO_LARGE: "Vidéo trop volumineuse (max 50 Mo)",
     DOCUMENT_TOO_LARGE: "Document trop volumineux (max 20 Mo)",
+    AUDIO_TOO_LARGE: "Note vocale trop volumineuse (max 10 Mo)",
   },
 
   push: {

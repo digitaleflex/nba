@@ -5,7 +5,8 @@ import { Button } from "@nba/design-system"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@nba/design-system"
 import { EmojiPicker } from "@nba/components/emoji-picker"
 import { useFormDraft, getDraft } from "@nba/hooks/use-form-draft"
-import { MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
+import { MESSAGE_AUDIO_MIME, MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
+import { VoiceRecorder, formatTime } from "@nba/components/voice-recorder"
 import {
   Bold,
   Italic,
@@ -19,6 +20,8 @@ import {
   Smile,
   Video,
   FileText,
+  Mic,
+  AudioLines,
 } from "lucide-react"
 
 export interface AttachmentPayload {
@@ -26,10 +29,12 @@ export interface AttachmentPayload {
   mime: string
   name?: string
   size?: number
+  /** Durée en secondes (notes vocales). */
+  duration?: number
 }
 
 export interface SendPayload {
-  type: "TEXT" | "VIDEO" | "IMAGE" | "DOCUMENT"
+  type: "TEXT" | "VIDEO" | "IMAGE" | "AUDIO" | "DOCUMENT"
   content: string
   attachment: AttachmentPayload | null
   quotedMessageId?: string | null
@@ -71,6 +76,7 @@ export function MessageComposer({
     onExternalChange: (draft) => setText(draft.text ?? ""),
   })
   const [uploading, setUploading] = useState(false)
+  const [recorderOpen, setRecorderOpen] = useState(false)
   const [pending, setPending] = useState<AttachmentPayload | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [emojiOpen, setEmojiOpen] = useState(false)
@@ -156,14 +162,24 @@ export function MessageComposer({
     })
   }
 
-  const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime", ...MESSAGE_DOCUMENT_MIME]
+  const ALLOWED_MIME_TYPES = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "video/mp4",
+    "video/webm",
+    "video/quicktime",
+    ...MESSAGE_AUDIO_MIME,
+    ...MESSAGE_DOCUMENT_MIME,
+  ]
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = ""
     if (!file) return
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      setError("Format non supporté. Utilise une image, une vidéo, un PDF, un DOC/DOCX ou un TXT.")
+      setError("Format non supporté. Utilise une image, une vidéo, un audio, un PDF, un DOC/DOCX ou un TXT.")
       return
     }
     setError(null)
@@ -182,6 +198,32 @@ export function MessageComposer({
     }
   }
 
+  async function handleRecorded(blob: Blob, duration: number) {
+    setRecorderOpen(false)
+    const mime = blob.type?.split(";")[0]?.trim().toLowerCase() || "audio/webm"
+    const ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm"
+    setError(null)
+    setUploading(true)
+    try {
+      const form = new FormData()
+      form.append("file", new File([blob], `note-vocale.${ext}`, { type: mime }))
+      const res = await fetch(uploadUrl, { method: "POST", body: form })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || "Échec de l'envoi de la note vocale")
+      setPending({
+        url: data.path,
+        mime: data.mimeType,
+        name: data.name,
+        size: data.size,
+        duration,
+      })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Erreur")
+    } finally {
+      setUploading(false)
+    }
+  }
+
   function doSend() {
     if (!canSend) return
     const type: SendPayload["type"] = pending
@@ -189,7 +231,9 @@ export function MessageComposer({
         ? "VIDEO"
         : pending.mime.startsWith("image/")
           ? "IMAGE"
-          : "DOCUMENT"
+          : pending.mime.startsWith("audio/")
+            ? "AUDIO"
+            : "DOCUMENT"
       : "TEXT"
     onSend({
       type,
@@ -206,6 +250,7 @@ export function MessageComposer({
 
   const isImage = pending?.mime.startsWith("image/")
   const isVideo = pending?.mime.startsWith("video/")
+  const isAudio = pending?.mime.startsWith("audio/")
 
   return (
     <div className="border-t border-border/60 p-3">
@@ -236,11 +281,22 @@ export function MessageComposer({
             <img src={pending.url} alt={pending.name || "image"} className="size-12 rounded-lg object-cover shrink-0" />
           ) : isVideo ? (
             <Video className="size-5 text-primary shrink-0" />
+          ) : isAudio ? (
+            <AudioLines className="size-5 text-primary shrink-0" />
           ) : (
             <FileText className="size-5 text-primary shrink-0" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium truncate">{pending.name || (isImage ? "Image" : isVideo ? "Vidéo" : "Document")}</p>
+            <p className="text-xs font-medium truncate">
+              {pending.name ||
+                (isImage
+                  ? "Image"
+                  : isVideo
+                    ? "Vidéo"
+                    : isAudio
+                      ? `Note vocale${pending.duration ? ` · ${formatTime(pending.duration)}` : ""}`
+                      : "Document")}
+            </p>
             <p className="text-xs text-muted-foreground">Prêt à envoyer</p>
           </div>
           <button
@@ -303,6 +359,18 @@ export function MessageComposer({
         </button>
         <button
           type="button"
+          onClick={() => setRecorderOpen((v) => !v)}
+          disabled={uploading || !!pending}
+          title="Enregistrer une note vocale"
+          aria-label="Enregistrer une note vocale"
+          className={`flex size-10 md:size-8 items-center justify-center rounded-lg transition-colors disabled:opacity-40 ${
+            recorderOpen ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <Mic className="size-4" />
+        </button>
+        <button
+          type="button"
           onClick={() => setEmojiOpen((v) => !v)}
           title="Emojis"
           className={`flex size-10 md:size-8 items-center justify-center rounded-lg transition-colors disabled:opacity-40 ${
@@ -323,11 +391,17 @@ export function MessageComposer({
         <input
           ref={fileRef}
           type="file"
-          accept="image/*,video/*,application/pdf,.doc,.docx,.txt"
+          accept="image/*,video/*,audio/*,application/pdf,.doc,.docx,.txt"
           className="hidden"
           onChange={handleFile}
         />
       </div>
+
+      {recorderOpen && (
+        <div className="mb-2">
+          <VoiceRecorder onDone={handleRecorded} onCancel={() => setRecorderOpen(false)} />
+        </div>
+      )}
 
       {restored && text && (
         <p className="text-xs text-muted-foreground mb-2">Brouillon restauré</p>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { Card, CardContent, Input, Button, Badge, Page, PageHeader } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { Loader2, Plus, Pencil, Trash2, Flame, Upload, Mic, Video, Type, Image as ImageIcon } from "lucide-react"
-import { VoiceRecorder } from "./components/voice-recorder"
+import { VoiceRecorder } from "@nba/components/voice-recorder"
 import { VideoRecorder } from "./components/video-recorder"
 
 type RedpillFormat = "TEXT" | "IMAGE" | "AUDIO" | "VIDEO" | "MIXED"

@@ -18,14 +18,14 @@ function pickMime(): string | undefined {
   return undefined
 }
 
-function formatTime(sec: number) {
+export function formatTime(sec: number) {
   const m = Math.floor(sec / 60)
   const s = sec % 60
   return `${m}:${String(s).padStart(2, "0")}`
 }
 
 interface VoiceRecorderProps {
-  onDone: (blob: Blob) => void
+  onDone: (blob: Blob, durationSeconds: number) => void
   onCancel: () => void
 }
 
@@ -39,6 +39,7 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
   const streamRef = useRef<MediaStream | null>(null)
   const chunksRef = useRef<Blob[]>([])
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const secondsRef = useRef(0)
 
   useEffect(() => {
     start()
@@ -83,19 +84,21 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
         const blob = new Blob(chunksRef.current, { type: mime })
         stopAll()
         setRecording(false)
-        if (blob.size > 0) onDone(blob)
+        if (blob.size > 0) onDone(blob, secondsRef.current)
         else setError("Enregistrement vide, réessaie.")
       }
       recRef.current = rec
       rec.start()
       setRecording(true)
       setSeconds(0)
+      secondsRef.current = 0
       timerRef.current = setInterval(() => {
         setSeconds((s) => {
           if (s + 1 >= 600) {
             rec.stop()
             return s
           }
+          secondsRef.current = s + 1
           return s + 1
         })
       }, 1000)

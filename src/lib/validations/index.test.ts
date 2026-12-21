@@ -90,3 +90,26 @@ describe("messageSendSchema (#57)", () => {
     expect(messageSendSchema.safeParse({ content: "bonjour" }).success).toBe(true)
   })
 })
+
+describe("messageSendSchema (#49 notes vocales)", () => {
+  const voice = { url: "messages/note.webm", mime: "audio/webm", name: "note.webm", size: 1200, duration: 12 }
+
+  it("accepte une note vocale avec durée", () => {
+    const r = messageSendSchema.safeParse({ type: "AUDIO", attachment: voice })
+    expect(r.success).toBe(true)
+  })
+
+  it("refuse AUDIO sans pièce jointe", () => {
+    expect(messageSendSchema.safeParse({ type: "AUDIO" }).success).toBe(false)
+  })
+
+  it("refuse AUDIO avec une image", () => {
+    const r = messageSendSchema.safeParse({ type: "AUDIO", attachment: { ...voice, mime: "image/png" } })
+    expect(r.success).toBe(false)
+  })
+
+  it("refuse une durée négative ou trop longue", () => {
+    expect(messageSendSchema.safeParse({ type: "AUDIO", attachment: { ...voice, duration: -1 } }).success).toBe(false)
+    expect(messageSendSchema.safeParse({ type: "AUDIO", attachment: { ...voice, duration: 601 } }).success).toBe(false)
+  })
+})
