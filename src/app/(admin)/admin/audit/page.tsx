@@ -15,6 +15,7 @@ import { Page, PageHeader } from "@nba/design-system"
 import type { AuditEvent, AuditFilters, AuditView } from "@nba/lib/audit/types"
 import { getActionIcon, getActionLabel, getResourceIcon, getResourceLabel } from "@nba/lib/audit/labels"
 import { renderDescription } from "@nba/lib/audit/renderers"
+import { UserTimeline } from "@nba/components/audit/user-timeline"
 import { useSocket } from "@nba/lib/hooks/use-socket"
 
 const ITEMS_PER_PAGE = 30
@@ -132,6 +133,7 @@ export default function AuditCenterPage() {
   const [integrityLoading, setIntegrityLoading] = useState(false)
   const [showPurgeModal, setShowPurgeModal] = useState(false)
   const [focusIndex, setFocusIndex] = useState(-1)
+  const [userDayView, setUserDayView] = useState(false)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const query = searchParams.get("q") ?? ""
@@ -819,6 +821,31 @@ export default function AuditCenterPage() {
         </div>
       ) : view === "user" && groupedByUser ? (
         <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-muted-foreground">
+              Chronologie regroupée par session (connexion → déconnexion ou inactivité).
+            </p>
+            <div role="group" aria-label="Affichage de la vue par utilisateur" className="inline-flex rounded-md border border-border/50 p-0.5">
+              <button
+                onClick={() => setUserDayView(false)}
+                aria-pressed={!userDayView}
+                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors ${
+                  !userDayView ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/50"
+                }`}
+              >
+                Liste
+              </button>
+              <button
+                onClick={() => setUserDayView(true)}
+                aria-pressed={userDayView}
+                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors ${
+                  userDayView ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/50"
+                }`}
+              >
+                Vue Journée
+              </button>
+            </div>
+          </div>
           {groupedByUser.map(({ key, user, logs: groupLogs }) => {
             const uid = groupLogs.find((l) => l.userId)?.userId ?? null
             return (
@@ -837,9 +864,13 @@ export default function AuditCenterPage() {
                   )}
                   <span className="text-xs text-muted-foreground">{groupLogs.length} action{groupLogs.length > 1 ? "s" : ""}</span>
                 </div>
-                <div role="list" className="border-t border-border/40">
-                  {groupLogs.map((log) => <AuditCard key={log.id} log={log} />)}
-                </div>
+                {userDayView ? (
+                  <UserTimeline events={groupLogs} />
+                ) : (
+                  <div role="list" className="border-t border-border/40">
+                    {groupLogs.map((log) => <AuditCard key={log.id} log={log} />)}
+                  </div>
+                )}
               </div>
             )
           })}
