@@ -2,6 +2,7 @@ import { msg } from "../messages"
 import { prisma } from "@nba/lib/db"
 import { publishMessage, publishMessageRead } from "@nba/lib/redis-pubsub"
 import { getStorage } from "@nba/lib/storage"
+import { MESSAGE_DOCUMENT_MAX_SIZE, MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
 import { AuthError } from "@nba/lib/auth-utils"
 import { notify } from "@nba/lib/services/notifications"
 import { invalidatePrefix } from "@nba/lib/cache"
@@ -12,6 +13,7 @@ const log = logger.child({ module: "messaging" })
 export const MESSAGE_VIDEO_MIME = ["video/mp4", "video/webm", "video/quicktime"]
 export const MESSAGE_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"]
 export const MESSAGE_MAX_SIZE = 50 * 1024 * 1024 // 50 Mo (vidéos)
+export { MESSAGE_DOCUMENT_MIME, MESSAGE_DOCUMENT_MAX_SIZE } from "@nba/lib/constants"
 export const MESSAGE_IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 Mo (images)
 
 /**
@@ -21,12 +23,15 @@ export const MESSAGE_IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 Mo (images)
 export async function uploadMessageAttachment(file: File) {
   const isImage = MESSAGE_IMAGE_MIME.includes(file.type)
   const isVideo = MESSAGE_VIDEO_MIME.includes(file.type)
-  if (!isImage && !isVideo) {
+  const isDocument = (MESSAGE_DOCUMENT_MIME as readonly string[]).includes(file.type)
+  if (!isImage && !isVideo && !isDocument) {
     throw new Error(msg.support.FORMAT_NOT_SUPPORTED(file.type))
   }
-  const maxSize = isImage ? MESSAGE_IMAGE_MAX_SIZE : MESSAGE_MAX_SIZE
+  const maxSize = isImage ? MESSAGE_IMAGE_MAX_SIZE : isVideo ? MESSAGE_MAX_SIZE : MESSAGE_DOCUMENT_MAX_SIZE
   if (file.size > maxSize) {
-    throw new Error(isImage ? msg.support.IMAGE_TOO_LARGE : msg.support.VIDEO_TOO_LARGE)
+    if (isImage) throw new Error(msg.support.IMAGE_TOO_LARGE)
+    if (isVideo) throw new Error(msg.support.VIDEO_TOO_LARGE)
+    throw new Error(msg.support.DOCUMENT_TOO_LARGE)
   }
   const storage = getStorage()
   const result = await storage.upload(file, "messages")

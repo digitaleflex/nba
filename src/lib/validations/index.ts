@@ -57,7 +57,7 @@ export const messageAttachmentSchema = z.object({
 
 export const messageSendSchema = z
   .object({
-    type: z.enum(["TEXT", "VIDEO", "IMAGE"]).optional().default("TEXT"),
+    type: z.enum(["TEXT", "VIDEO", "IMAGE", "DOCUMENT"]).optional().default("TEXT"),
     content: z.string().trim().max(5000, "Message trop long").optional().default(""),
     attachment: messageAttachmentSchema.optional(),
     quotedMessageId: z.string().uuid("ID de message cité invalide").optional(),
@@ -80,6 +80,18 @@ export const messageSendSchema = z
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Seules les images sont autorisées",
+          path: ["attachment", "mime"],
+        })
+      }
+    } else if (val.type === "DOCUMENT") {
+      if (!val.attachment) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Document requis", path: ["attachment"] })
+      } else if (
+        !MESSAGE_DOCUMENT_MIME.includes(val.attachment.mime as (typeof MESSAGE_DOCUMENT_MIME)[number])
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Seuls les documents sont autorisés",
           path: ["attachment", "mime"],
         })
       }
@@ -259,6 +271,7 @@ export function validateOrThrow<T>(schema: z.ZodSchema<T>, data: unknown): T {
 
 import { AppError } from "../errors/app-error"
 import { ErrorCode } from "../errors/codes"
+import { MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
 
 export class ValidationError extends AppError {
   constructor(message: string) {
