@@ -13,6 +13,7 @@ import {
   Flag,
   X,
   Loader2,
+  FileText,
 } from "lucide-react"
 
 export interface Reaction {
@@ -50,6 +51,13 @@ export interface ChatMessageData {
 }
 
 const QUICK_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🎉"]
+
+function formatBytes(bytes?: number | null) {
+  if (!bytes || bytes <= 0) return "Document"
+  if (bytes < 1024) return `${bytes} o`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} Ko`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`
+}
 
 function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
@@ -160,7 +168,9 @@ export function ChatMessage({
                 ? "🖼️ Image"
                 : message.quoted.attachmentMime?.startsWith("video/")
                   ? "🎥 Vidéo"
-                  : plainPreview(message.quoted.content)}
+                  : message.quoted.attachmentMime
+                    ? "📄 Document"
+                    : plainPreview(message.quoted.content)}
             </p>
           </div>
         </button>
@@ -217,6 +227,22 @@ export function ChatMessage({
                   className="max-w-[260px] rounded-lg mb-1 cursor-pointer"
                   onClick={() => window.open(`/api/files/${message.attachmentUrl}`, "_blank")}
                 />
+              ) : null}
+              {message.type === "DOCUMENT" && message.attachmentUrl ? (
+                <a
+                  href={`/api/files/${message.attachmentUrl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 max-w-[260px] rounded-lg border border-border bg-background/40 p-2 mb-1 hover:bg-muted/40 transition-colors"
+                >
+                  <FileText className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block text-xs font-medium truncate">{message.attachmentName || "Document"}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {formatBytes(message.attachmentSize)} · Télécharger
+                    </span>
+                  </span>
+                </a>
               ) : null}
               {message.content.trim().length > 0 && (
                 <div className={message.type !== "TEXT" ? "mt-1" : ""}>

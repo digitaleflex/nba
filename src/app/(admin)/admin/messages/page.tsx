@@ -271,7 +271,9 @@ export default function AdminMessagesPage() {
       ? "🖼️ Image"
       : m.attachmentMime?.startsWith("video/")
         ? "🎥 Vidéo"
-        : plainPreview(m.content)
+        : m.attachmentMime
+          ? "📄 Document"
+          : plainPreview(m.content)
     setComposerQuoted({ id: m.id, senderName: m.senderName, preview })
     requestAnimationFrame(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }))
   }, [])
@@ -560,7 +562,9 @@ export default function AdminMessagesPage() {
                               ? "🎥 Vidéo"
                               : c.lastMessage.type === "IMAGE"
                                 ? "🖼️ Image"
-                                : plainPreview(c.lastMessage.content)
+                                : c.lastMessage.type === "DOCUMENT"
+                                  ? "📄 Document"
+                                  : plainPreview(c.lastMessage.content)
                             : "Pas encore de message"}
                         </p>
                       </div>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { profileSchema, selectPlanSchema, reviewAccessSchema, reviewDocumentSchema, validateOrThrow, ValidationError } from "./index"
+import { profileSchema, selectPlanSchema, reviewAccessSchema, reviewDocumentSchema, validateOrThrow, ValidationError, messageSendSchema } from "./index"
 
 describe("profileSchema", () => {
   it("accepts valid profile", () => {
@@ -67,5 +67,26 @@ describe("validateOrThrow", () => {
 
   it("throws ValidationError on failure", () => {
     expect(() => validateOrThrow(profileSchema, { country: "x".repeat(101) })).toThrow(ValidationError)
+  })
+})
+
+describe("messageSendSchema (#57)", () => {
+  const pdf = { url: "messages/doc.pdf", mime: "application/pdf", name: "doc.pdf", size: 1200 }
+
+  it("accepte un document PDF", () => {
+    expect(messageSendSchema.safeParse({ type: "DOCUMENT", attachment: pdf }).success).toBe(true)
+  })
+
+  it("refuse DOCUMENT sans pièce jointe", () => {
+    expect(messageSendSchema.safeParse({ type: "DOCUMENT" }).success).toBe(false)
+  })
+
+  it("refuse DOCUMENT avec une image", () => {
+    const r = messageSendSchema.safeParse({ type: "DOCUMENT", attachment: { ...pdf, mime: "image/png" } })
+    expect(r.success).toBe(false)
+  })
+
+  it("accepte toujours un message texte", () => {
+    expect(messageSendSchema.safeParse({ content: "bonjour" }).success).toBe(true)
   })
 })

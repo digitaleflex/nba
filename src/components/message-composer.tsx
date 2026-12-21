@@ -5,6 +5,7 @@ import { Button } from "@nba/design-system"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@nba/design-system"
 import { EmojiPicker } from "@nba/components/emoji-picker"
 import { useFormDraft, getDraft } from "@nba/hooks/use-form-draft"
+import { MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
 import {
   Bold,
   Italic,
@@ -16,6 +17,8 @@ import {
   Send,
   Quote,
   Smile,
+  Video,
+  FileText,
 } from "lucide-react"
 
 export interface AttachmentPayload {
@@ -26,7 +29,7 @@ export interface AttachmentPayload {
 }
 
 export interface SendPayload {
-  type: "TEXT" | "VIDEO" | "IMAGE"
+  type: "TEXT" | "VIDEO" | "IMAGE" | "DOCUMENT"
   content: string
   attachment: AttachmentPayload | null
   quotedMessageId?: string | null
@@ -153,14 +156,14 @@ export function MessageComposer({
     })
   }
 
-  const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime"]
+  const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime", ...MESSAGE_DOCUMENT_MIME]
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = ""
     if (!file) return
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      setError("Format non supporté. Utilise JPEG, PNG, WebP, GIF, MP4 ou WebM.")
+      setError("Format non supporté. Utilise une image, une vidéo, un PDF, un DOC/DOCX ou un TXT.")
       return
     }
     setError(null)
@@ -184,7 +187,9 @@ export function MessageComposer({
     const type: SendPayload["type"] = pending
       ? pending.mime.startsWith("video/")
         ? "VIDEO"
-        : "IMAGE"
+        : pending.mime.startsWith("image/")
+          ? "IMAGE"
+          : "DOCUMENT"
       : "TEXT"
     onSend({
       type,
@@ -200,6 +205,7 @@ export function MessageComposer({
   }
 
   const isImage = pending?.mime.startsWith("image/")
+  const isVideo = pending?.mime.startsWith("video/")
 
   return (
     <div className="border-t border-border/60 p-3">
@@ -228,11 +234,13 @@ export function MessageComposer({
           {isImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={pending.url} alt={pending.name || "image"} className="size-12 rounded-lg object-cover shrink-0" />
+          ) : isVideo ? (
+            <Video className="size-5 text-primary shrink-0" />
           ) : (
-            <Paperclip className="size-5 text-primary shrink-0" />
+            <FileText className="size-5 text-primary shrink-0" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium truncate">{pending.name || (isImage ? "Image" : "Vidéo")}</p>
+            <p className="text-xs font-medium truncate">{pending.name || (isImage ? "Image" : isVideo ? "Vidéo" : "Document")}</p>
             <p className="text-xs text-muted-foreground">Prêt à envoyer</p>
           </div>
           <button
@@ -315,7 +323,7 @@ export function MessageComposer({
         <input
           ref={fileRef}
           type="file"
-          accept="image/*,video/*"
+          accept="image/*,video/*,application/pdf,.doc,.docx,.txt"
           className="hidden"
           onChange={handleFile}
         />

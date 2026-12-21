@@ -99,6 +99,7 @@ export const msg = {
       `Format non supporté : ${type}. Formats acceptés : images (JPEG, PNG, WebP, GIF) et vidéos (MP4, WebM, MOV).`,
     IMAGE_TOO_LARGE: "Image trop volumineuse (max 10 Mo)",
     VIDEO_TOO_LARGE: "Vidéo trop volumineuse (max 50 Mo)",
+    DOCUMENT_TOO_LARGE: "Document trop volumineux (max 20 Mo)",
   },
 
   push: {
