@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { BellIcon, ChevronRightIcon, CheckIcon, XIcon, ClockIcon, SearchIcon } from "lucide-react"
+import { InboxIcon, ChevronRightIcon, CheckIcon, XIcon, ClockIcon, SearchIcon } from "lucide-react"
 
 import { cn } from "@nba/design-system/lib/utils"
-import { Button, Tabs, TabsList, TabsTrigger } from "@nba/design-system"
+import { Button, Tabs, TabsList, TabsTrigger, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@nba/design-system"
 import { useMediaQuery } from "@nba/design-system/hooks/use-media-query"
 import {
   BottomSheet,
@@ -169,22 +169,31 @@ export function AdminInbox() {
     return () => clearTimeout(t)
   }, [pulse])
 
-  const bell = (
+  const bellButton = (
     <button
       onClick={() => setOpen((v) => !v)}
       className={cn(
         "relative flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer",
         pulse && "animate-pulse text-success"
       )}
-      aria-label="Inbox admin"
+      aria-label={`Inbox admin${pending > 0 ? ` (${pending} en attente)` : ""}`}
     >
-      <BellIcon className="size-5" />
+      <InboxIcon className="size-5" aria-hidden="true" />
       {pending > 0 && (
         <span className="absolute -right-0.5 -top-0.5 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-xs font-semibold leading-4 text-white">
           {pending > 99 ? "99+" : pending}
         </span>
       )}
     </button>
+  )
+
+  const bell = (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger render={bellButton} />
+        <TooltipContent>Inbox admin{pending > 0 ? ` · ${pending} en attente` : ""}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   )
 
   if (!isDesktop) {

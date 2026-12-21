@@ -2,10 +2,9 @@
 
 import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { Search, Bell, CheckSquare, User, Loader2, ArrowRight } from "lucide-react"
-import { cn } from "@nba/design-system"
+import { Search, Loader2, ArrowRight } from "lucide-react"
 import { NotificationBell } from "@nba/components/notification-bell"
-import { PushStatusChip } from "@nba/components/push-status-chip"
+import { HeaderUserMenu } from "@nba/components/header-user-menu"
 import { AdminInbox } from "./admin-inbox"
 
 interface SearchResults {
@@ -131,28 +130,12 @@ export function AdminHeader({ user }: AdminHeaderProps) {
         </button>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => router.push("/admin?tab=dashboard")}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors relative cursor-pointer"
-            title="Operations Center"
-          >
-            <CheckSquare className="size-4" />
-          </button>
-
           <AdminInbox />
 
           <NotificationBell />
-          <PushStatusChip />
 
-          <div className="flex items-center gap-2 pl-3 border-l border-border/60">
-            <div className="flex items-center justify-center size-7 rounded-full bg-primary/10 border border-primary/20 shrink-0">
-              {user.image ? (
-                <img src={user.image} alt={user.name} loading="lazy" decoding="async" className="size-full rounded-full object-cover" />
-              ) : (
-                <User className="size-4 text-primary" />
-              )}
-            </div>
-            <span className="text-xs font-semibold text-foreground select-none">{user.name}</span>
+          <div className="pl-3 border-l border-border/60">
+            <HeaderUserMenu name={user.name} email={user.email} image={user.image} />
           </div>
         </div>
       </header>
