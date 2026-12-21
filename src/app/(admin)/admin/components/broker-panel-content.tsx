@@ -46,7 +46,7 @@ export function BrokerPanelContent({ data, onAction }: BrokerPanelContentProps) 
         <div>
           <span className="text-xs text-muted-foreground uppercase">Soumis le</span>
           <p className="font-semibold text-foreground mt-0.5">
-            {new Date(data.createdAt).toLocaleDateString()}
+            {new Date(data.createdAt).toLocaleDateString("fr-FR")}
           </p>
         </div>
       </div>

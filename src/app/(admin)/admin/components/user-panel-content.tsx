@@ -91,7 +91,7 @@ export function UserPanelContent({ data, onAction }: UserPanelContentProps) {
           <div>
             <span className="text-xs text-muted-foreground uppercase">Créé le</span>
             <p className="font-semibold text-foreground mt-0.5">
-              {new Date(data.createdAt).toLocaleDateString()}
+              {new Date(data.createdAt).toLocaleDateString("fr-FR")}
             </p>
           </div>
           <div>

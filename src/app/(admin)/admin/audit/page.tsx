@@ -713,6 +713,7 @@ export default function AuditCenterPage() {
             <label className="text-xs text-muted-foreground shrink-0">Du</label>
             <input
               type="date"
+              lang="fr-FR"
               aria-label="Date de début"
               value={startDate}
               onChange={(e) => updateParams({ startDate: e.target.value || null, page: "1" })}
@@ -721,6 +722,7 @@ export default function AuditCenterPage() {
             <label className="text-xs text-muted-foreground shrink-0">Au</label>
             <input
               type="date"
+              lang="fr-FR"
               aria-label="Date de fin"
               value={endDate}
               onChange={(e) => updateParams({ endDate: e.target.value || null, page: "1" })}

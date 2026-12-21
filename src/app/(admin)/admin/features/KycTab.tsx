@@ -120,7 +120,7 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
                     </div>
 
                     <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border/60 pt-3">
-                      <span>Reçu le : {new Date(doc.submittedAt || doc.createdAt).toLocaleDateString()}</span>
+                      <span>Reçu le : {new Date(doc.submittedAt || doc.createdAt).toLocaleDateString("fr-FR")}</span>
                       <Button
                         variant="outline"
                         size="sm"

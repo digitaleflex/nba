@@ -76,7 +76,7 @@ export function SignalTableClient({ rows }: { rows: SignalRow[] }) {
                   {r.hasImages && <Image className="size-4 text-muted-foreground" aria-hidden="true" />}
                 </div>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5 flex-wrap">
-                  <span>{r.publishedAt ? new Date(r.publishedAt).toLocaleString("fr-FR") : "—"}</span>
+                  <span>{r.publishedAt ? new Date(r.publishedAt).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
                   <span>Par {r.author}</span>
                 </div>
               </div>

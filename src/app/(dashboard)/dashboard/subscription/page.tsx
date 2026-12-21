@@ -7,6 +7,7 @@ import {
   Clock, ArrowRight, Zap,
 } from "lucide-react"
 import Link from "next/link"
+import { formatMoney } from "@nba/lib/format/money"
 import { toast } from "sonner"
 import { apiFetch, getErrorMessage } from "@nba/lib/fetch-client"
 
@@ -157,7 +158,7 @@ export default function SubscriptionPage() {
             <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="block">
               <Button className="w-full gap-2 cursor-pointer" size="lg">
                 <RefreshCw className="size-4" />
-                Renouveler maintenant — {currentPlan!.plan.price} {currentPlan!.plan.currency}
+                Renouveler maintenant — {formatMoney(currentPlan!.plan.price, currentPlan!.plan.currency)}
                 <ArrowRight className="size-4" />
               </Button>
             </a>
@@ -222,8 +223,7 @@ export default function SubscriptionPage() {
                 </div>
                 <div className="text-right">
                   <p className="text-2xl font-bold text-foreground tabular-nums">
-                    {currentPlan.plan.price}
-                    <span className="text-sm font-normal text-muted-foreground ml-1">{currentPlan.plan.currency}</span>
+                    {formatMoney(currentPlan.plan.price, currentPlan.plan.currency)}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {currentPlan.plan.durationDays} jours
@@ -324,7 +324,7 @@ export default function SubscriptionPage() {
                         )}
                       </div>
                       <p className="text-lg font-bold text-foreground tabular-nums shrink-0">
-                        {r.plan.price} <span className="text-xs font-normal text-muted-foreground">{r.plan.currency}</span>
+                        {formatMoney(r.plan.price, r.plan.currency)}
                       </p>
                     </div>
                     {rFeatures.length > 0 && (

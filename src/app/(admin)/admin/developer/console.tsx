@@ -141,14 +141,14 @@ export function DeveloperConsole() {
               {dbStats?.models && Object.entries(dbStats.models).map(([name, count]: any) => (
                 <div key={name} className="flex items-center justify-between text-xs py-1.5 px-2 rounded hover:bg-accent/30">
                   <span className="font-medium">{name}</span>
-                  <span className="font-mono text-muted-foreground">{count.toLocaleString()}</span>
+                  <span className="font-mono text-muted-foreground">{count.toLocaleString("fr-FR")}</span>
                 </div>
               ))}
             </div>
           </CardContent></Card>
           <Card><CardContent className="p-5 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Total lignes</h3>
-            <p className="text-2xl font-bold">{dbStats?.total?.toLocaleString() || 0}</p>
+            <p className="text-2xl font-bold">{dbStats?.total?.toLocaleString("fr-FR") || 0}</p>
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground pt-4">Actions</h3>
             <div className="space-y-2">
               <p className="text-xs text-muted-foreground">Migrations Prisma :</p>

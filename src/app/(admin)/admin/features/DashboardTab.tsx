@@ -18,6 +18,7 @@ import {
   Bar,
 } from "recharts"
 import { Card, CardContent, Badge, Page, PageHeader, cn } from "@nba/design-system"
+import { formatMoney } from "@nba/lib/format/money"
 import { AdminRecents } from "../components/AdminRecents"
 import { DashboardCustomizer } from "../components/DashboardCustomizer"
 import { useDashboardLayout } from "../hooks/useDashboardLayout"
@@ -120,8 +121,8 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
             <StatCard
               icon={Activity}
               label="MRR"
-              value={`${opsData.stats.mrr}`}
-              sub={opsData.stats.currency}
+              value={formatMoney(opsData.stats.mrr, opsData.stats.currency)}
+              sub="revenu mensuel récurrent"
             />
             <StatCard
               icon={ListTodo}
@@ -147,7 +148,7 @@ export function DashboardTab({ opsData, loadingOps, errorOps, router }: Dashboar
               <span className="inline-flex items-center gap-2 font-bold">Accès expirés actifs</span>
               <span>
                 <strong className="tabular-nums">{opsData.atRisk.members}</strong> membre(s) —{" "}
-                <strong className="tabular-nums">{opsData.atRisk.mrr}</strong> {opsData.stats.currency}/mois de revenu à risque
+                <strong className="tabular-nums">{formatMoney(opsData.atRisk.mrr, opsData.stats.currency)}</strong>/mois de revenu à risque
               </span>
             </div>
           )}
