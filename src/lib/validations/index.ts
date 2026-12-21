@@ -127,6 +127,32 @@ export const startMessageMemberSchema = z
   })
   .and(messageSendSchema)
 
+export const groupConversationSchema = z
+  .object({
+    title: z.string().trim().min(1, "Nom du groupe requis").max(120, "Nom du groupe trop long"),
+    participantIds: z
+      .array(z.string().uuid("ID de participant invalide"))
+      .min(1, "Au moins un participant est requis")
+      .max(49, "Trop de participants"),
+    content: z.string().trim().max(5000, "Message trop long").optional().default(""),
+  })
+  .strict()
+
+export const groupParticipantsSchema = z
+  .object({
+    userIds: z
+      .array(z.string().uuid("ID de participant invalide"))
+      .min(1, "Au moins un participant est requis")
+      .max(20, "Trop de participants d'un coup"),
+  })
+  .strict()
+
+export const removeGroupParticipantSchema = z
+  .object({
+    userId: z.string().uuid("ID de participant invalide"),
+  })
+  .strict()
+
 export const reviewAccessSchema = z.object({
   status: accessStatusSchema,
   notes: z.string().optional(),
