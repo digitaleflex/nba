@@ -2,7 +2,7 @@ import { msg } from "../messages"
 import { prisma } from "@nba/lib/db"
 import { publishMessage, publishMessageRead } from "@nba/lib/redis-pubsub"
 import { getStorage } from "@nba/lib/storage"
-import { MESSAGE_DOCUMENT_MAX_SIZE, MESSAGE_DOCUMENT_MIME } from "@nba/lib/constants"
+import { MESSAGE_DOCUMENT_MAX_SIZE, MESSAGE_DOCUMENT_MIME, MESSAGE_AUDIO_MAX_SIZE, MESSAGE_AUDIO_MIME } from "@nba/lib/constants"
 import { AuthError } from "@nba/lib/auth-utils"
 import { notify } from "@nba/lib/services/notifications"
 import { invalidatePrefix } from "@nba/lib/cache"
@@ -13,24 +13,46 @@ const log = logger.child({ module: "messaging" })
 export const MESSAGE_VIDEO_MIME = ["video/mp4", "video/webm", "video/quicktime"]
 export const MESSAGE_IMAGE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"]
 export const MESSAGE_MAX_SIZE = 50 * 1024 * 1024 // 50 Mo (vidéos)
-export { MESSAGE_DOCUMENT_MIME, MESSAGE_DOCUMENT_MAX_SIZE } from "@nba/lib/constants"
+export { MESSAGE_DOCUMENT_MIME, MESSAGE_DOCUMENT_MAX_SIZE, MESSAGE_AUDIO_MIME, MESSAGE_AUDIO_MAX_SIZE } from "@nba/lib/constants"
 export const MESSAGE_IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 Mo (images)
 
 /**
- * Valide et stocke une pièce jointe (vidéo ou image) à un message. Retourne le
- * chemin de stockage (à persister dans `attachmentUrl`) et l'URL publique.
+ * Type de message déduit du MIME de la pièce jointe. Fonction pure (testée).
+ */
+export function messageTypeForAttachment(
+  mime?: string | null,
+): "TEXT" | "VIDEO" | "IMAGE" | "AUDIO" | "DOCUMENT" {
+  if (!mime) return "TEXT"
+  if (mime.startsWith("video/")) return "VIDEO"
+  if (mime.startsWith("image/")) return "IMAGE"
+  if (mime.startsWith("audio/")) return "AUDIO"
+  return "DOCUMENT"
+}
+
+/**
+ * Valide et stocke une pièce jointe (image, vidéo, audio ou document) à un
+ * message. Retourne le chemin de stockage (à persister dans `attachmentUrl`)
+ * et l'URL publique.
  */
 export async function uploadMessageAttachment(file: File) {
   const isImage = MESSAGE_IMAGE_MIME.includes(file.type)
   const isVideo = MESSAGE_VIDEO_MIME.includes(file.type)
+  const isAudio = (MESSAGE_AUDIO_MIME as readonly string[]).includes(file.type)
   const isDocument = (MESSAGE_DOCUMENT_MIME as readonly string[]).includes(file.type)
-  if (!isImage && !isVideo && !isDocument) {
+  if (!isImage && !isVideo && !isAudio && !isDocument) {
     throw new Error(msg.support.FORMAT_NOT_SUPPORTED(file.type))
   }
-  const maxSize = isImage ? MESSAGE_IMAGE_MAX_SIZE : isVideo ? MESSAGE_MAX_SIZE : MESSAGE_DOCUMENT_MAX_SIZE
+  const maxSize = isImage
+    ? MESSAGE_IMAGE_MAX_SIZE
+    : isVideo
+      ? MESSAGE_MAX_SIZE
+      : isAudio
+        ? MESSAGE_AUDIO_MAX_SIZE
+        : MESSAGE_DOCUMENT_MAX_SIZE
   if (file.size > maxSize) {
     if (isImage) throw new Error(msg.support.IMAGE_TOO_LARGE)
     if (isVideo) throw new Error(msg.support.VIDEO_TOO_LARGE)
+    if (isAudio) throw new Error(msg.support.AUDIO_TOO_LARGE)
     throw new Error(msg.support.DOCUMENT_TOO_LARGE)
   }
   const storage = getStorage()
@@ -76,6 +98,8 @@ export interface MessageAttachment {
   mime: string
   name?: string | null
   size?: number | null
+  /** Durée en secondes (notes vocales). */
+  duration?: number | null
 }
 
 export interface MessageReactionDTO {
@@ -102,6 +126,7 @@ export interface MessageDTO {
   attachmentMime?: string | null
   attachmentName?: string | null
   attachmentSize?: number | null
+  attachmentDuration?: number | null
   readAt: string | null
   editedAt: string | null
   deletedAt: string | null
@@ -311,6 +336,7 @@ export async function getConversationMessages(
     attachmentMime: m.attachmentMime,
     attachmentName: m.attachmentName,
     attachmentSize: m.attachmentSize,
+    attachmentDuration: m.attachmentDuration,
     readAt: m.readAt ? m.readAt.toISOString() : null,
     editedAt: m.editedAt ? m.editedAt.toISOString() : null,
     deletedAt: m.deletedAt ? m.deletedAt.toISOString() : null,
@@ -347,9 +373,7 @@ export async function sendMessage(
   })
   if (!conversation) throw new AuthError(msg.support.CONVERSATION_NOT_FOUND, 404)
 
-  const isVideo = attachment?.mime?.startsWith("video/") ?? false
-  const isImage = attachment?.mime?.startsWith("image/") ?? false
-  const messageType = isVideo ? "VIDEO" : isImage ? "IMAGE" : "TEXT"
+  const messageType = messageTypeForAttachment(attachment?.mime)
 
   const message = await prisma.message.create({
     data: {
@@ -361,6 +385,7 @@ export async function sendMessage(
       attachmentMime: attachment?.mime ?? null,
       attachmentName: attachment?.name ?? null,
       attachmentSize: attachment?.size ?? null,
+      attachmentDuration: attachment?.duration ?? null,
       quotedMessageId: quotedMessageId ?? null,
     },
     include: {
@@ -401,6 +426,7 @@ export async function sendMessage(
       attachmentMime: message.attachmentMime,
       attachmentName: message.attachmentName,
       attachmentSize: message.attachmentSize,
+      attachmentDuration: message.attachmentDuration,
       quotedMessageId: message.quotedMessageId,
       createdAt: message.createdAt.toISOString(),
     },
@@ -420,7 +446,11 @@ export async function sendMessage(
       ? "🖼️ Image"
       : message.type === "VIDEO"
         ? "🎥 Vidéo"
-        : "Message"
+        : message.type === "AUDIO"
+          ? "🎤 Note vocale"
+          : message.type === "DOCUMENT"
+            ? "📄 Document"
+            : "Message"
   for (const p of others) {
     const recipientIsAdmin =
       p.user?.role?.name === "ADMIN" || p.user?.role?.name === "SUPER_ADMIN"
@@ -451,6 +481,7 @@ export async function sendMessage(
     attachmentMime: message.attachmentMime,
     attachmentName: message.attachmentName,
     attachmentSize: message.attachmentSize,
+    attachmentDuration: message.attachmentDuration,
     readAt: message.readAt ? message.readAt.toISOString() : null,
     editedAt: null,
     deletedAt: null,
@@ -575,6 +606,7 @@ export async function editMessage(
     attachmentMime: updated.attachmentMime,
     attachmentName: updated.attachmentName,
     attachmentSize: updated.attachmentSize,
+    attachmentDuration: updated.attachmentDuration,
     readAt: updated.readAt ? updated.readAt.toISOString() : null,
     editedAt: updated.editedAt ? updated.editedAt.toISOString() : null,
     deletedAt: updated.deletedAt ? updated.deletedAt.toISOString() : null,

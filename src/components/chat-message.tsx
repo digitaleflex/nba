@@ -41,6 +41,7 @@ export interface ChatMessageData {
   attachmentMime?: string | null
   attachmentName?: string | null
   attachmentSize?: number | null
+  attachmentDuration?: number | null
   readAt: string | null
   editedAt: string | null
   deletedAt: string | null
@@ -58,6 +59,13 @@ function formatBytes(bytes?: number | null) {
   if (bytes < 1024) return `${bytes} o`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} Ko`
   return `${(bytes / (1024 * 1024)).toFixed(1)} Mo`
+}
+
+function formatDuration(seconds?: number | null) {
+  if (!seconds || seconds <= 0) return null
+  const m = Math.floor(seconds / 60)
+  const sec = Math.round(seconds % 60)
+  return `${m}:${String(sec).padStart(2, "0")}`
 }
 
 function formatTime(iso: string) {
@@ -169,9 +177,11 @@ export function ChatMessage({
                 ? "🖼️ Image"
                 : message.quoted.attachmentMime?.startsWith("video/")
                   ? "🎥 Vidéo"
-                  : message.quoted.attachmentMime
-                    ? "📄 Document"
-                    : plainPreview(message.quoted.content)}
+                  : message.quoted.attachmentMime?.startsWith("audio/")
+                    ? "🎤 Note vocale"
+                    : message.quoted.attachmentMime
+                      ? "📄 Document"
+                      : plainPreview(message.quoted.content)}
             </p>
           </div>
         </button>
@@ -228,6 +238,22 @@ export function ChatMessage({
                   className="max-w-[260px] rounded-lg mb-1 cursor-pointer"
                   onClick={() => window.open(`/api/files/${message.attachmentUrl}`, "_blank")}
                 />
+              ) : null}
+              {message.type === "AUDIO" && message.attachmentUrl ? (
+                <div className="mb-1 max-w-[260px]">
+                  <audio
+                    src={`/api/files/${message.attachmentUrl}`}
+                    controls
+                    preload="metadata"
+                    className="w-full"
+                  />
+                  <p className="text-xs opacity-70 mt-0.5">
+                    Note vocale
+                    {formatDuration(message.attachmentDuration)
+                      ? ` · ${formatDuration(message.attachmentDuration)}`
+                      : ""}
+                  </p>
+                </div>
               ) : null}
               {message.type === "DOCUMENT" && message.attachmentUrl ? (
                 <a

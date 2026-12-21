@@ -53,11 +53,17 @@ export const messageAttachmentSchema = z.object({
   mime: z.string().min(1, "Type de fichier requis"),
   name: z.string().max(255).optional(),
   size: z.number().int().nonnegative().optional(),
+  duration: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(600, "Note vocale trop longue (max 10 minutes)")
+    .optional(),
 })
 
 export const messageSendSchema = z
   .object({
-    type: z.enum(["TEXT", "VIDEO", "IMAGE", "DOCUMENT"]).optional().default("TEXT"),
+    type: z.enum(["TEXT", "VIDEO", "IMAGE", "AUDIO", "DOCUMENT"]).optional().default("TEXT"),
     content: z.string().trim().max(5000, "Message trop long").optional().default(""),
     attachment: messageAttachmentSchema.optional(),
     quotedMessageId: z.string().uuid("ID de message cité invalide").optional(),
@@ -80,6 +86,16 @@ export const messageSendSchema = z
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Seules les images sont autorisées",
+          path: ["attachment", "mime"],
+        })
+      }
+    } else if (val.type === "AUDIO") {
+      if (!val.attachment) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Note vocale requise", path: ["attachment"] })
+      } else if (!val.attachment.mime.startsWith("audio/")) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Seuls les fichiers audio sont autorisés",
           path: ["attachment", "mime"],
         })
       }
