@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { MarkdownMessage, plainPreview } from "@nba/lib/markdown"
+import { LinkPreviewCard } from "@nba/components/link-preview"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@nba/design-system"
 import {
   Check,
@@ -247,6 +248,7 @@ export function ChatMessage({
               {message.content.trim().length > 0 && (
                 <div className={message.type !== "TEXT" ? "mt-1" : ""}>
                   <MarkdownMessage content={message.content} />
+                  <LinkPreviewCard content={message.content} />
                 </div>
               )}
               <p
