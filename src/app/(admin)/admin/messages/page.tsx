@@ -5,6 +5,7 @@ import { useMessagingUnread } from "@nba/lib/messaging-unread"
 import { authClient } from "@nba/lib/auth-client"
 import { plainPreview } from "@nba/lib/markdown"
 import { MessageComposer, type SendPayload } from "@nba/components/message-composer"
+import { ConversationExportButton } from "@nba/components/conversation-export"
 import { ChatMessage, type ChatMessageData, type QuotedRef } from "@nba/components/chat-message"
 import { Card, CardContent, Input, Button, Avatar, AvatarFallback, Badge, Dialog, DialogContent, DialogHeader, DialogTitle, Page, PageHeader } from "@nba/design-system"
 import { MessageSquare, Loader2, Search, Plus, X, Circle, Send, ShieldAlert } from "lucide-react"
@@ -603,6 +604,10 @@ export default function AdminMessagesPage() {
                         {peerTyping ? "en train d'écrire…" : onlineUsers.has(selected.other?.id ?? "") ? "en ligne" : selected.other?.email}
                       </p>
                     </div>
+                    <ConversationExportButton
+                      conversationId={selected.id}
+                      apiBase="/api/admin/messages"
+                    />
                   </div>
 
                   <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto p-4 space-y-3" role="region" aria-label="Fil de discussion" tabIndex={0}>
