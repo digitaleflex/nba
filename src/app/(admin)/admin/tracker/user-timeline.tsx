@@ -119,7 +119,7 @@ export function UserTimeline({ users }: { users: UserInfo[] }) {
                         <div className="min-w-0">
                           <p className="text-sm font-medium truncate">{s.signalTitle}</p>
                           <p className="text-xs text-muted-foreground">
-                            {new Date(s.publishedAt).toLocaleString("fr-FR")}
+                            {new Date(s.publishedAt).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
                           </p>
                         </div>
                         <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary shrink-0">

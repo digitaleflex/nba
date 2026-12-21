@@ -40,13 +40,13 @@ export function SignalPanelContent({ data, onZoomImage }: SignalPanelContentProp
         <div>
           <span className="text-xs text-muted-foreground uppercase">Date de création</span>
           <p className="font-semibold text-foreground mt-0.5">
-            {new Date(data.createdAt).toLocaleDateString()}
+            {new Date(data.createdAt).toLocaleDateString("fr-FR")}
           </p>
         </div>
         <div>
           <span className="text-xs text-muted-foreground uppercase">Date de publication</span>
           <p className="font-semibold text-foreground mt-0.5">
-            {data.publishedAt ? new Date(data.publishedAt).toLocaleDateString() : "Non publié"}
+            {data.publishedAt ? new Date(data.publishedAt).toLocaleDateString("fr-FR") : "Non publié"}
           </p>
         </div>
       </div>

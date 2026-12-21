@@ -158,7 +158,7 @@ export function NotificationsTab({ cachedGet, invalidate }: NotificationsTabProp
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-semibold text-foreground">{notif.title}</span>
                     <span className="text-xs text-muted-foreground">
-                      {new Date(notif.createdAt).toLocaleString()}
+                      {new Date(notif.createdAt).toLocaleString("fr-FR")}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground line-clamp-2">{notif.body}</p>

@@ -622,7 +622,7 @@ export function TradeForm({ signalId, onClose, onSaved, currency }: TradeFormPro
           </div>
           <div className="flex flex-col items-center justify-center rounded-lg bg-muted/30 p-2">
             <span className="text-xs text-muted-foreground uppercase">Contract</span>
-            <span className="text-sm font-mono font-bold">{contractSize.toLocaleString()}</span>
+            <span className="text-sm font-mono font-bold">{contractSize.toLocaleString("fr-FR")}</span>
           </div>
         </div>
       )}

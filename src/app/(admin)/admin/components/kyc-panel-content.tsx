@@ -43,7 +43,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
         <div className="col-span-2">
           <span className="text-xs text-muted-foreground uppercase">Soumis le</span>
           <p className="font-semibold text-foreground mt-0.5">
-            {new Date(data.createdAt).toLocaleString()}
+            {new Date(data.createdAt).toLocaleString("fr-FR")}
           </p>
         </div>
       </div>

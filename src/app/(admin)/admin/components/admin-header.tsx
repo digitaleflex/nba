@@ -253,7 +253,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
                               <p className="font-semibold truncate">{a.action}</p>
                               <p className="text-xs text-muted-foreground">{a.resourceType}</p>
                             </div>
-                            <span className="text-xs text-muted-foreground shrink-0">{new Date(a.createdAt).toLocaleDateString()}</span>
+                            <span className="text-xs text-muted-foreground shrink-0">{new Date(a.createdAt).toLocaleDateString("fr-FR")}</span>
                           </button>)
                         })}
                       </div>

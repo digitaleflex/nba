@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react"
 import { Loader2, Plus, Trash2, GripVertical, Package } from "lucide-react"
 import { toast } from "sonner"
+import { formatMoney } from "@nba/lib/format/money"
 import { Card, CardContent, Input, Button, cn, EmptyState, Page, PageHeader } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
 import { CachedGet } from "./types"
@@ -177,7 +178,7 @@ export function SettingsTab({ cachedGet }: SettingsTabProps) {
                       {!plan.isActive && <span className="text-xs text-muted-foreground">(inactif)</span>}
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {plan.price} {plan.currency} · {plan.durationDays} jours · ordre {plan.sortOrder}
+                      {formatMoney(plan.price, plan.currency)} · {plan.durationDays} jours · ordre {plan.sortOrder}
                     </p>
                   </div>
                   <button onClick={() => handleDeletePlan(plan.id)} className="p-1.5 text-muted-foreground hover:text-destructive transition-colors" aria-label={`Supprimer le plan ${plan.name}`} title="Supprimer">

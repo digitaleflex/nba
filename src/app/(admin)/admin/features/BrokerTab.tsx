@@ -109,7 +109,7 @@ export function BrokerTab({ cachedGet, onOpenPanel, registerRefetch }: BrokerTab
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-border/60 text-xs text-muted-foreground">
-                    <span>Soumis le : {new Date(doc.submittedAt || doc.createdAt).toLocaleDateString()}</span>
+                    <span>Soumis le : {new Date(doc.submittedAt || doc.createdAt).toLocaleDateString("fr-FR")}</span>
                     <Button
                       variant="outline"
                       size="sm"
