@@ -5,6 +5,9 @@ import { Card, CardContent, Button, Badge, Checkbox, Dialog, DialogContent, Dial
 import { readBatchStream } from "@nba/lib/batch-stream"
 import { Send, Loader2, Users, ChevronDown, Eye, AlertTriangle, CheckCircle2, Mail, XCircle } from "lucide-react"
 
+const MEMBERS_WORD = (n: number) =>
+  `${n} ${new Intl.PluralRules("fr-FR").select(n) === "one" ? "membre" : "membres"}`
+
 const PLACEHOLDER_MESSAGE = `Bonjour {prenom}, 👋
 
 J'ai une très bonne nouvelle pour vous.
@@ -43,7 +46,7 @@ export default function BulkMessagePage() {
   const [plans, setPlans] = useState<PlanStats[]>([])
   const [selectedPlanIds, setSelectedPlanIds] = useState<string[]>([])
   const [selectAll, setSelectAll] = useState(true)
-  const [content, setContent] = useState(PLACEHOLDER_MESSAGE)
+  const [content, setContent] = useState("")
   const [showPreview, setShowPreview] = useState(false)
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<{ succeeded: number; failed: number; total: number } | null>(null)
@@ -156,7 +159,7 @@ export default function BulkMessagePage() {
                 <Checkbox checked={selectAll} onCheckedChange={() => setSelectAll(!selectAll)} />
                 <span className="text-sm font-medium">Tous les groupes</span>
                 <Badge variant="outline" className="ml-auto text-xs">
-                  {plans.reduce((s, p) => s + p.count, 0)} membres
+                  {MEMBERS_WORD(plans.reduce((s, p) => s + p.count, 0))}
                 </Badge>
               </label>
 
@@ -170,7 +173,7 @@ export default function BulkMessagePage() {
                       />
                       <span className="text-sm">{plan.name}</span>
                       <Badge variant="secondary" className="ml-auto text-xs">
-                        {plan.count} membres
+                        {MEMBERS_WORD(plan.count)}
                       </Badge>
                     </label>
                   ))}
@@ -180,7 +183,7 @@ export default function BulkMessagePage() {
               {totalAudience > 0 && (
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/5 border border-primary/10 text-sm">
                   <Users className="size-4 text-primary shrink-0" />
-                  <span className="text-primary font-medium">{totalAudience} membres seront contactés</span>
+                  <span className="text-primary font-medium">{MEMBERS_WORD(totalAudience)} seront contactés</span>
                 </div>
               )}
             </CardContent>
@@ -209,8 +212,9 @@ export default function BulkMessagePage() {
                 value={content}
                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setContent(e.target.value)}
                 rows={14}
-                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 resize-y font-mono"
-                placeholder="Ton message..."
+                aria-label="Message à envoyer"
+                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50 resize-y"
+                placeholder={PLACEHOLDER_MESSAGE}
               />
 
               <div className="flex items-center gap-2">
@@ -262,7 +266,7 @@ export default function BulkMessagePage() {
               )}
               {loading
                 ? `Envoi en cours...`
-                : `⚠ Envoyer à ${totalAudience} membre${totalAudience > 1 ? "s" : ""}`}
+                : `Envoyer à ${MEMBERS_WORD(totalAudience)}`}
             </Button>
           </div>
         </>

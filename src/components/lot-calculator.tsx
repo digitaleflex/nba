@@ -150,12 +150,12 @@ export function LotCalculator({
         <p className="text-xs font-medium text-primary mb-2">Calculateur de lot</p>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="text-xs text-muted-foreground block">Solde ({currency})</label>
-            <Input value={balance} onChange={(e) => setBalance(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
+            <label htmlFor="lot-balance" className="text-xs text-muted-foreground block">Solde ({currency})</label>
+            <Input id="lot-balance" value={balance} onChange={(e) => setBalance(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
           </div>
           <div>
-            <label className="text-xs text-muted-foreground block">Risk (%)</label>
-            <Input value={riskPct} onChange={(e) => setRiskPct(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
+            <label htmlFor="lot-risk" className="text-xs text-muted-foreground block">Risque (%)</label>
+            <Input id="lot-risk" value={riskPct} onChange={(e) => setRiskPct(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
           </div>
         </div>
       </div>
@@ -167,12 +167,12 @@ export function LotCalculator({
       {!compact && <p className="text-xs font-medium text-primary">Calculateur de lot</p>}
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-xs text-muted-foreground block">Solde ({currency})</label>
-          <Input value={balance} onChange={(e) => setBalance(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
+          <label htmlFor="lot-balance" className="text-xs text-muted-foreground block">Solde ({currency})</label>
+          <Input id="lot-balance" value={balance} onChange={(e) => setBalance(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
         </div>
         <div>
-          <label className="text-xs text-muted-foreground block">Risk (%)</label>
-          <Input value={riskPct} onChange={(e) => setRiskPct(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
+          <label htmlFor="lot-risk" className="text-xs text-muted-foreground block">Risque (%)</label>
+          <Input id="lot-risk" value={riskPct} onChange={(e) => setRiskPct(e.target.value)} className="h-8 text-xs font-mono" inputMode="decimal" />
         </div>
       </div>
       {result.issues.length > 0 && (
@@ -187,7 +187,7 @@ export function LotCalculator({
       </p>
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded bg-background/60 p-1.5">
-          <div className="text-xs uppercase text-muted-foreground">Risk</div>
+          <div className="text-xs uppercase text-muted-foreground">Risque</div>
           <div className="text-xs font-mono font-bold">{result.riskAmount.toFixed(2)}{currency}</div>
         </div>
         <div className="rounded bg-background/60 p-1.5">
@@ -241,8 +241,8 @@ export function LotCalculatorFull({
   return (
     <div className="space-y-4">
       <div>
-        <label className="text-xs font-medium text-muted-foreground mb-1 block">Paire</label>
-        <Input list="lot-pairs" value={pair} onChange={(e) => setPair(e.target.value.toUpperCase())} className="font-mono uppercase" placeholder="EURUSD / XAUUSD / V75" />
+        <label htmlFor="lot-pair" className="text-xs font-medium text-muted-foreground mb-1 block">Paire</label>
+        <Input id="lot-pair" list="lot-pairs" value={pair} onChange={(e) => setPair(e.target.value.toUpperCase())} className="font-mono uppercase" placeholder="EURUSD / XAUUSD / V75" />
         <datalist id="lot-pairs">
           {KNOWN_PAIRS.map((p) => <option key={p} value={p} />)}
         </datalist>
@@ -265,16 +265,16 @@ export function LotCalculatorFull({
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className="text-xs font-medium text-muted-foreground mb-1 block">Entrée</label>
-          <Input value={entry} onChange={(e) => setEntry(e.target.value)} className="font-mono" inputMode="decimal" placeholder="1.08500" />
+          <label htmlFor="lot-entry" className="text-xs font-medium text-muted-foreground mb-1 block">Entrée</label>
+          <Input id="lot-entry" value={entry} onChange={(e) => setEntry(e.target.value)} className="font-mono placeholder:font-sans placeholder:text-muted-foreground/60" inputMode="decimal" placeholder="ex. 1.0850" />
         </div>
         <div>
-          <label className="text-xs font-medium text-muted-foreground mb-1 block">Stop Loss</label>
-          <Input value={sl} onChange={(e) => setSl(e.target.value)} className="font-mono" inputMode="decimal" placeholder="1.08200" />
+          <label htmlFor="lot-sl" className="text-xs font-medium text-muted-foreground mb-1 block">Stop Loss</label>
+          <Input id="lot-sl" value={sl} onChange={(e) => setSl(e.target.value)} className="font-mono placeholder:font-sans placeholder:text-muted-foreground/60" inputMode="decimal" placeholder="ex. 1.0820" />
         </div>
         <div>
-          <label className="text-xs font-medium text-muted-foreground mb-1 block">Take Profit (optionnel)</label>
-          <Input value={tp} onChange={(e) => setTp(e.target.value)} className="font-mono" inputMode="decimal" placeholder="1.09500" />
+          <label htmlFor="lot-tp" className="text-xs font-medium text-muted-foreground mb-1 block">Take Profit (optionnel)</label>
+          <Input id="lot-tp" value={tp} onChange={(e) => setTp(e.target.value)} className="font-mono placeholder:font-sans placeholder:text-muted-foreground/60" inputMode="decimal" placeholder="ex. 1.0950" />
         </div>
       </div>
       {entryN > 0 && slN > 0 ? (

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { Card, CardContent, Input, Button, Badge, Page, PageHeader } from "@nba/design-system"
 import { useConfirm } from "@nba/components/confirm-dialog"
-import { Loader2, Plus, Pencil, Trash2, Flame, Upload, Mic, Video } from "lucide-react"
+import { Loader2, Plus, Pencil, Trash2, Flame, Upload, Mic, Video, Type, Image as ImageIcon } from "lucide-react"
 import { VoiceRecorder } from "./components/voice-recorder"
 import { VideoRecorder } from "./components/video-recorder"
 
@@ -25,11 +25,11 @@ interface RedpillAdmin {
   _count?: { reads: number }
 }
 
-const FORMATS: { key: RedpillFormat; label: string; emoji: string; desc: string }[] = [
-  { key: "TEXT", label: "Texte", emoji: "📝", desc: "Message écrit" },
-  { key: "IMAGE", label: "Image", emoji: "🖼️", desc: "Visuel + légende" },
-  { key: "AUDIO", label: "Audio", emoji: "🎙️", desc: "Note vocale" },
-  { key: "VIDEO", label: "Vidéo", emoji: "🎬", desc: "Face caméra" },
+const FORMATS: { key: RedpillFormat; label: string; icon: typeof Type; desc: string }[] = [
+  { key: "TEXT", label: "Texte", icon: Type, desc: "Message écrit" },
+  { key: "IMAGE", label: "Image", icon: ImageIcon, desc: "Visuel + légende" },
+  { key: "AUDIO", label: "Audio", icon: Mic, desc: "Note vocale" },
+  { key: "VIDEO", label: "Vidéo", icon: Video, desc: "Face caméra" },
 ]
 
 const emptyForm = { title: "", content: "", audioUrl: "", imageUrl: "", videoUrl: "", format: "TEXT" as RedpillFormat, series: "", episode: "", isPublished: true }
@@ -222,7 +222,7 @@ export default function AdminRedpillsPage() {
     <Page maxWidth="4xl" className="p-6" gap={6}>
       <PageHeader
         title="Redpills d'Emerson"
-        description="Publie : texte motivation + note vocale (audio) + image. Vidéo : champ prévu, bientôt."
+        description="Publie : texte motivation + note vocale (audio) + image + vidéo."
       />
 
       {error && (
@@ -237,44 +237,57 @@ export default function AdminRedpillsPage() {
             {editingId ? "Modifier la pilule" : "Nouvelle pilule"}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-3">
-            <Input
-              value={form.title}
-              onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-              placeholder="Titre de la pilule *"
-              className="h-10 text-sm"
-            />
+            <div className="space-y-1">
+              <label htmlFor="redpill-title" className="text-xs font-medium text-muted-foreground">Titre de la pilule *</label>
+              <Input
+                id="redpill-title"
+                value={form.title}
+                onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+                placeholder="Ex : La discipline paie toujours"
+                className="h-10 text-sm"
+              />
+            </div>
             {/* ── Choix du format ── */}
             <div>
               <p className="text-xs font-medium text-muted-foreground mb-1.5">Format de la pilule</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {FORMATS.map((f) => (
-                  <button
-                    key={f.key}
-                    type="button"
-                    onClick={() => setForm((prev) => ({ ...prev, format: f.key }))}
-                    className={`rounded-md border p-2.5 text-left transition-all ${
-                      form.format === f.key
-                        ? "border-primary bg-primary/10 ring-1 ring-primary/40"
-                        : "border-border hover:border-primary/40"
-                    }`}
-                  >
-                    <div className="text-lg">{f.emoji}</div>
-                    <div className="text-xs font-bold">{f.label}</div>
-                    <div className="text-xs text-muted-foreground">{f.desc}</div>
-                  </button>
-                ))}
+                {FORMATS.map((f) => {
+                  const FormatIcon = f.icon
+                  return (
+                    <button
+                      key={f.key}
+                      type="button"
+                      onClick={() => setForm((prev) => ({ ...prev, format: f.key }))}
+                      className={`rounded-md border p-2.5 text-left transition-all ${
+                        form.format === f.key
+                          ? "border-primary bg-primary/10 ring-1 ring-primary/40"
+                          : "border-border hover:border-primary/40"
+                      }`}
+                    >
+                      <FormatIcon className="size-4 text-primary" aria-hidden="true" />
+                      <div className="text-xs font-bold">{f.label}</div>
+                      <div className="text-xs text-muted-foreground">{f.desc}</div>
+                    </button>
+                  )
+                })}
               </div>
             </div>
 
             {/* ── Titre + texte (toujours utiles : titre + légende/texte) ── */}
             {(form.format === "TEXT" || form.format === "IMAGE") && (
+              <div className="space-y-1">
+              <label htmlFor="redpill-content" className="text-xs font-medium text-muted-foreground">
+                {form.format === "IMAGE" ? "Légende de l'image (optionnel)" : "Texte motivation"}
+              </label>
               <textarea
+                id="redpill-content"
                 value={form.content}
                 onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
-                placeholder={form.format === "IMAGE" ? "Légende de l'image (optionnel)…" : "Texte motivation…"}
+                placeholder={form.format === "IMAGE" ? "Décris l'image en une phrase…" : "Écris ton message motivationnel…"}
                 rows={4}
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
+              </div>
             )}
 
             {/* ── Image ── */}
@@ -283,7 +296,7 @@ export default function AdminRedpillsPage() {
                 <Input
                   value={form.imageUrl}
                   onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))}
-                  placeholder="URL image ou chemin uploadé"
+                  aria-label="URL de l'image" placeholder="URL image ou chemin uploadé"
                   className="h-9 text-xs"
                 />
                 <label className="inline-flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer hover:text-foreground">
@@ -353,7 +366,7 @@ export default function AdminRedpillsPage() {
                     <Input
                       value={form.audioUrl}
                       onChange={(e) => setForm((f) => ({ ...f, audioUrl: e.target.value }))}
-                      placeholder="URL audio ou chemin uploadé"
+                      aria-label="URL de l'audio" placeholder="URL audio ou chemin uploadé"
                       className="h-9 text-xs"
                     />
                     {form.audioUrl && (
@@ -386,7 +399,7 @@ export default function AdminRedpillsPage() {
                 <textarea
                   value={form.content}
                   onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
-                  placeholder="Transcription / texte d'accompagnement (optionnel)…"
+                  aria-label="Transcription / texte d'accompagnement" placeholder="Transcription / texte d'accompagnement (optionnel)…"
                   rows={2}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
@@ -425,7 +438,7 @@ export default function AdminRedpillsPage() {
                   <Input
                     value={form.videoUrl}
                     onChange={(e) => setForm((f) => ({ ...f, videoUrl: e.target.value }))}
-                    placeholder="URL vidéo ou chemin uploadé"
+                    aria-label="URL de la vidéo" placeholder="URL vidéo ou chemin uploadé"
                     className="h-9 text-xs"
                   />
                 )}
@@ -449,7 +462,7 @@ export default function AdminRedpillsPage() {
                 <textarea
                   value={form.content}
                   onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
-                  placeholder="Description (optionnel)…"
+                  aria-label="Description de la vidéo" placeholder="Description (optionnel)…"
                   rows={2}
                   className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
@@ -458,11 +471,13 @@ export default function AdminRedpillsPage() {
 
             {/* ── Série (optionnel) ── */}
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>
+              <div className="space-y-1">
+                <label htmlFor="redpill-series" className="text-xs font-medium text-muted-foreground">Série (optionnel)</label>
                 <Input
+                  id="redpill-series"
                   value={form.series}
                   onChange={(e) => setForm((f) => ({ ...f, series: e.target.value }))}
-                  placeholder="Série (ex : Discipline 7 jours)"
+                  placeholder="Ex : Discipline 7 jours"
                   className="h-9 text-xs"
                   list="redpill-series"
                 />
@@ -472,11 +487,13 @@ export default function AdminRedpillsPage() {
                   ))}
                 </datalist>
               </div>
-              <div>
+              <div className="space-y-1">
+                <label htmlFor="redpill-episode" className="text-xs font-medium text-muted-foreground">Épisode (optionnel)</label>
                 <Input
+                  id="redpill-episode"
                   value={form.episode}
                   onChange={(e) => setForm((f) => ({ ...f, episode: e.target.value.replace(/\D/g, "") }))}
-                  placeholder="Épisode n° (optionnel)"
+                  placeholder="Ex : 3"
                   className="h-9 text-xs"
                   inputMode="numeric"
                 />
