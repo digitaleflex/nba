@@ -676,7 +676,7 @@ export default function AdminMessagesPage() {
                           <AvatarFallback>{initials(conversationLabel(c))}</AvatarFallback>
                         </Avatar>
                         {!c.isGroup && c.other && onlineUsers.has(c.other.id) && (
-                          <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-green-500 border-2 border-background" />
+                          <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-success border-2 border-background" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -719,7 +719,7 @@ export default function AdminMessagesPage() {
                         <AvatarFallback>{initials(conversationLabel(selected))}</AvatarFallback>
                       </Avatar>
                       {!selected.isGroup && selected.other && onlineUsers.has(selected.other.id) && (
-                        <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-green-500 border-2 border-background" />
+                        <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-success border-2 border-background" />
                       )}
                     </div>
                     <div className="min-w-0">

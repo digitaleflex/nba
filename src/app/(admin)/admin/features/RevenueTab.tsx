@@ -211,7 +211,7 @@ export function RevenueTab({ cachedGet }: { cachedGet: CachedGet }) {
               <SectionTitle index={3}>Plan le plus rentable</SectionTitle>
               <div className="pt-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-md bg-emerald-500/10">
+                  <div className="flex size-12 items-center justify-center rounded-md bg-success/10">
                     <ArrowUpRight className="size-5 text-success" />
                   </div>
                   <div>

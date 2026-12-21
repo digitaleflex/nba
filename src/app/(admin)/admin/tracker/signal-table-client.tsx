@@ -148,19 +148,19 @@ export function SignalTableClient({ rows }: { rows: SignalRow[] }) {
                     <div className="text-xs text-muted-foreground">Emails envoyés</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
-                    <div className="text-xs font-semibold text-success">{r.delivered}</div>
+                    <div className={cn("text-xs font-semibold", r.delivered > 0 && "text-success")}>{r.delivered}</div>
                     <div className="text-xs text-muted-foreground">Délivrés</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
-                    <div className="text-xs font-semibold text-info">{r.opened}</div>
+                    <div className={cn("text-xs font-semibold", r.opened > 0 && "text-primary")}>{r.opened}</div>
                     <div className="text-xs text-muted-foreground">Ouverts</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
-                    <div className="text-xs font-semibold text-destructive">{r.bounced}</div>
+                    <div className={cn("text-xs font-semibold", r.bounced > 0 && "text-destructive")}>{r.bounced}</div>
                     <div className="text-xs text-muted-foreground">Bounces</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
-                    <div className="text-xs font-semibold text-destructive">{r.complained}</div>
+                    <div className={cn("text-xs font-semibold", r.complained > 0 && "text-destructive")}>{r.complained}</div>
                     <div className="text-xs text-muted-foreground">Plaintes</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
@@ -168,7 +168,7 @@ export function SignalTableClient({ rows }: { rows: SignalRow[] }) {
                     <div className="text-xs text-muted-foreground">Push envoyés</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">
-                    <div className="text-xs font-semibold text-destructive">{r.pushFailed}</div>
+                    <div className={cn("text-xs font-semibold", r.pushFailed > 0 && "text-destructive")}>{r.pushFailed}</div>
                     <div className="text-xs text-muted-foreground">Push échoués</div>
                   </div>
                   <div className="bg-card/50 px-4 py-2">

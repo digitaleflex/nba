@@ -30,7 +30,7 @@ interface HistoryResponse {
 interface PlaybookOption { id: string; name: string; severity: string; detectType: string; steps: number }
 
 const STATUS_STYLE: Record<ExecutionStatus, { label: string; badge: string; icon: typeof CheckCircle2 }> = {
-  SUCCESS: { label: "Succès", badge: "text-success border-emerald-500/30", icon: CheckCircle2 },
+  SUCCESS: { label: "Succès", badge: "text-success border-success/30", icon: CheckCircle2 },
   PARTIAL: { label: "Partiel", badge: "text-amber-600 border-amber-500/30", icon: MinusCircle },
   FAILED: { label: "Échec", badge: "text-destructive border-destructive/30", icon: XCircle },
 }

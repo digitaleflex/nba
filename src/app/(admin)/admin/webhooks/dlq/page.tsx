@@ -110,7 +110,7 @@ export default function DlqPage() {
               <p className="text-xs uppercase font-bold text-muted-foreground tracking-wider">
                 Abandonns
               </p>
-              <p className="text-2xl font-bold text-rose-600 mt-1">{stats.abandoned}</p>
+              <p className="text-2xl font-bold text-destructive mt-1">{stats.abandoned}</p>
             </CardContent>
           </Card>
         </div>
@@ -161,8 +161,8 @@ export default function DlqPage() {
                       className={cn(
                         "text-xs",
                         it.status === "PENDING" && "text-amber-600 border-amber-500/30",
-                        it.status === "REPLAYED" && "text-success border-emerald-500/30",
-                        it.status === "ABANDONED" && "text-rose-600 border-rose-500/30",
+                        it.status === "REPLAYED" && "text-success border-success/30",
+                        it.status === "ABANDONED" && "text-destructive border-destructive/30",
                       )}
                     >
                       {it.status}
@@ -178,7 +178,7 @@ export default function DlqPage() {
                     </span>
                   </div>
                   {it.lastError && (
-                    <p className="text-xs text-rose-600 mt-1 truncate font-mono">
+                    <p className="text-xs text-destructive mt-1 truncate font-mono">
                       {it.lastError}
                     </p>
                   )}

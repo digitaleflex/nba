@@ -225,10 +225,10 @@ export function StatsDashboard({ refreshKey = 0, currency }: { refreshKey?: numb
                 <div key={p.pair} className="flex items-center gap-2 sm:gap-3 text-sm">
                   <span className="font-mono font-medium w-14 sm:w-16 truncate text-xs sm:text-sm">{p.pair}</span>
                   <div className="flex-1 h-2 rounded-full bg-muted/50 overflow-hidden">
-                    <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${p.winRate}%` }} />
+                    <div className="h-full rounded-full bg-success transition-all" style={{ width: `${p.winRate}%` }} />
                   </div>
                   <span className="w-10 text-right text-xs tabular-nums shrink-0">{p.winRate}%</span>
-                  <span className={`w-14 sm:w-16 text-right text-xs font-mono tabular-nums shrink-0 ${p.pnl >= 0 ? "text-success" : "text-rose-400"}`}>
+                  <span className={`w-14 sm:w-16 text-right text-xs font-mono tabular-nums shrink-0 ${p.pnl >= 0 ? "text-success" : "text-destructive"}`}>
                     {formatSignedPnl(p.pnl, currency)}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export function StatsDashboard({ refreshKey = 0, currency }: { refreshKey?: numb
                 <div key={m.mood} className="flex items-center gap-3 text-sm">
                   <span className="w-8">{MOOD_EMOJI[m.mood] ?? "—"}</span>
                   <div className="flex-1 h-2 rounded-full bg-muted/50 overflow-hidden">
-                    <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${Math.min(m.winRate, 100)}%` }} />
+                    <div className="h-full rounded-full bg-success transition-all" style={{ width: `${Math.min(m.winRate, 100)}%` }} />
                   </div>
                   <span className="w-10 text-right text-xs tabular-nums">{m.winRate}%</span>
                   <span className="w-8 text-right text-xs text-muted-foreground">{m.count}</span>
@@ -258,16 +258,16 @@ export function StatsDashboard({ refreshKey = 0, currency }: { refreshKey?: numb
       {/* Meilleur / Pire trade */}
       <div className="grid grid-cols-2 gap-3 text-sm">
         {stats.bestTrade && (
-          <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
+          <div className="rounded-lg border border-success/20 bg-success/5 p-3">
             <span className="text-xs text-muted-foreground">Meilleur trade</span>
             <p className="font-mono font-bold text-success">{formatSignedPnl(stats.bestTrade.pnl, currency, 2)}</p>
             <p className="text-xs text-muted-foreground">{stats.bestTrade.pair}</p>
           </div>
         )}
         {stats.worstTrade && (
-          <div className="rounded-lg border border-rose-500/20 bg-rose-500/5 p-3">
+          <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3">
             <span className="text-xs text-muted-foreground">Pire trade</span>
-            <p className="font-mono font-bold text-rose-400">{formatPnl(stats.worstTrade.pnl, currency, 2)}</p>
+            <p className="font-mono font-bold text-destructive">{formatPnl(stats.worstTrade.pnl, currency, 2)}</p>
             <p className="text-xs text-muted-foreground">{stats.worstTrade.pair}</p>
           </div>
         )}
@@ -277,7 +277,7 @@ export function StatsDashboard({ refreshKey = 0, currency }: { refreshKey?: numb
 }
 
 function KPI({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
-  const colorClass = color === "emerald" ? "text-success" : color === "rose" ? "text-rose-400" : "text-foreground"
+  const colorClass = color === "emerald" ? "text-success" : color === "rose" ? "text-destructive" : "text-foreground"
   return (
     <div className="rounded-lg border bg-card p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
@@ -288,7 +288,7 @@ function KPI({ label, value, sub, color }: { label: string; value: string; sub?:
 }
 
 function RiskMetric({ label, value, tone }: { label: string; value: string; tone: "emerald" | "rose" | "neutral" }) {
-  const toneClass = tone === "emerald" ? "text-success" : tone === "rose" ? "text-rose-400" : "text-foreground"
+  const toneClass = tone === "emerald" ? "text-success" : tone === "rose" ? "text-destructive" : "text-foreground"
   return (
     <div className="rounded-lg border bg-background/50 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>

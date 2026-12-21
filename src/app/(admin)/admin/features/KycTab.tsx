@@ -105,8 +105,8 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
                       variant="outline"
                       className={cn(
                         "absolute top-3 right-3 text-xs uppercase",
-                        doc.status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                        doc.status === "REJECTED" && "bg-rose-500/10 text-rose-600 border-rose-500/20",
+                        doc.status === "APPROVED" && "bg-success/10 text-success border-success/20",
+                        doc.status === "REJECTED" && "bg-destructive/10 text-destructive border-destructive/20",
                         doc.status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20"
                       )}
                     >
@@ -153,7 +153,7 @@ export function KycTab({ cachedGet, onOpenPanel, registerRefetch }: KycTabProps)
                   rightActions={
                     <button
                       onClick={() => approveKyc(doc.id)}
-                      className="flex h-full w-full items-center justify-center gap-2 bg-emerald-600/90 text-white text-xs font-medium"
+                      className="flex h-full w-full items-center justify-center gap-2 bg-success/90 text-white text-xs font-medium"
                     >
                       Approuver →
                     </button>

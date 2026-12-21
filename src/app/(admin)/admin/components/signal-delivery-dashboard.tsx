@@ -39,8 +39,8 @@ const CHANNEL_LABELS: Record<string, string> = {
 }
 
 const CHANNEL_COLORS: Record<string, string> = {
-  EMAIL: "bg-blue-500",
-  PUSH: "bg-violet-500",
+  EMAIL: "bg-primary",
+  PUSH: "bg-primary",
 }
 
 export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
@@ -95,7 +95,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
 
   if (error) {
     return (
-      <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-400">
+      <div className="rounded-md border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive">
         {error}
       </div>
     )
@@ -117,7 +117,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
           <span
             className={cn(
               "inline-block h-1.5 w-1.5 rounded-full",
-              status === "connected" ? "bg-emerald-400 animate-pulse" : "bg-neutral-500",
+              status === "connected" ? "bg-success animate-pulse" : "bg-neutral-500",
             )}
           />
           {live ? "Mis à jour en direct" : status === "connected" ? "En direct" : "Hors ligne"}
@@ -173,7 +173,7 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
                 <span className="text-muted-foreground">
                   {c.sent}/{sum} ·{" "}
                   {c.failed + c.bounced > 0 && (
-                    <span className="text-rose-400">{c.failed + c.bounced} échec</span>
+                    <span className="text-destructive">{c.failed + c.bounced} échec</span>
                   )}
                   {(c.failed + c.bounced > 0) && c.pending > 0 && " · "}
                   {c.pending > 0 && <span className="text-amber-400">{c.pending} att</span>}
@@ -212,15 +212,15 @@ export function SignalDeliveryDashboard({ signalId }: { signalId: string }) {
                   </p>
                   <p className="truncate text-muted-foreground">{f.userEmail}</p>
                   {f.errorMessage && (
-                    <p className="truncate text-rose-400/80">{f.errorMessage}</p>
+                    <p className="truncate text-destructive/80">{f.errorMessage}</p>
                   )}
                 </div>
                 <Badge
                   variant="outline"
                   className={cn(
                     "shrink-0",
-                    f.channel === "EMAIL" && "bg-blue-500/10 text-blue-400 border-blue-500/20",
-                    f.channel === "PUSH" && "bg-violet-500/10 text-violet-400 border-violet-500/20",
+                    f.channel === "EMAIL" && "bg-primary/10 text-primary border-primary/20",
+                    f.channel === "PUSH" && "bg-primary/10 text-primary border-primary/20",
                   )}
                 >
                   {CHANNEL_LABELS[f.channel] || f.channel}
@@ -251,7 +251,7 @@ function Metric({
         className={cn(
           "text-base font-bold",
           tone === "ok" && "text-success",
-          tone === "bad" && "text-rose-400",
+          tone === "bad" && "text-destructive",
           tone === "warn" && "text-amber-400",
           tone === "neutral" && "text-foreground",
         )}

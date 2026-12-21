@@ -226,7 +226,7 @@ export default function AdminRedpillsPage() {
       />
 
       {error && (
-        <p role="alert" className="text-xs text-rose-600 border border-rose-500/30 bg-rose-500/5 rounded-lg px-4 py-3">
+        <p role="alert" className="text-xs text-destructive border border-destructive/30 bg-destructive/5 rounded-lg px-4 py-3">
           {error}
         </p>
       )}
@@ -541,7 +541,7 @@ export default function AdminRedpillsPage() {
                       {p.format === "TEXT" ? "📝 Texte" : p.format === "IMAGE" ? "🖼️ Image" : p.format === "AUDIO" ? "🎙️ Audio" : p.format === "VIDEO" ? "🎬 Vidéo" : "📦 Mixte"}
                     </Badge>
                     {p.series && (
-                      <span className="text-xs font-semibold text-violet-600 dark:text-violet-400">
+                      <span className="text-xs font-semibold text-primary dark:text-primary">
                         📚 {p.series}{p.episode != null ? ` · ép. ${p.episode}` : ""}
                       </span>
                     )}
@@ -562,7 +562,7 @@ export default function AdminRedpillsPage() {
                     <Pencil className="size-4" />
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleDelete(p.id)} aria-label="Supprimer">
-                    <Trash2 className="size-4 text-rose-500" />
+                    <Trash2 className="size-4 text-destructive" />
                   </Button>
                 </div>
               </CardContent>

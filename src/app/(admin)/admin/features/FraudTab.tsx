@@ -464,7 +464,7 @@ export function FraudTab() {
                 <tr key={e.id} className={cn("hover:bg-accent/30", (acknowledged || actedIds.has(e.id)) ? "opacity-60" : "", e.severity === "CRITICAL" && !acknowledged && "alert-pulse")}>
                   <td className="px-3 py-2 text-muted-foreground">{new Date(e.createdAt).toLocaleString("fr-FR")}</td>
                   <td className="px-3 py-2 font-medium">{e.type}</td>
-                  <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded text-xs font-bold ${e.severity === "CRITICAL" ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span></td>
+                  <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded text-xs font-bold ${e.severity === "CRITICAL" ? "bg-destructive/10 text-destructive" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span></td>
                   <td className="px-3 py-2">{e.user ? `${e.user.email}` : "—"}</td>
                   <td className="px-3 py-2 text-muted-foreground font-mono text-xs">{e.ipAddress || "—"}</td>
                   <td className="px-3 py-2 text-right">
@@ -508,7 +508,7 @@ export function FraudTab() {
                       <CardContent className="p-4 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-sm font-semibold break-words">{e.type}</p>
-                          <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${e.severity === "CRITICAL" ? "bg-red-100 text-red-700" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span>
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${e.severity === "CRITICAL" ? "bg-destructive/10 text-destructive" : "bg-orange-100 text-orange-700"}`}>{e.severity}</span>
                         </div>
                         <div className="text-xs text-muted-foreground space-y-0.5">
                           <p>{new Date(e.createdAt).toLocaleString("fr-FR")}</p>
@@ -560,12 +560,12 @@ export function FraudTab() {
                 <tr key={a.id} className="hover:bg-accent/30">
                   <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{new Date(a.createdAt).toLocaleString("fr-FR")}</td>
                   <td className="px-3 py-2">
-                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.type === "SIGNUP" ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-700"}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.type === "SIGNUP" ? "bg-primary/10 text-primary" : "bg-gray-100 text-gray-700"}`}>
                       {a.type === "SIGNUP" ? "Inscription" : "Connexion"}
                     </span>
                   </td>
                   <td className="px-3 py-2">
-                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.success ? "bg-emerald-100 text-success" : "bg-red-100 text-red-700"}`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold ${a.success ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}>
                       {a.success ? "Succès" : "Échec"}
                     </span>
                   </td>

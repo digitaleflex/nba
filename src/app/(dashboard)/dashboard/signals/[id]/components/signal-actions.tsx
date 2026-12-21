@@ -93,7 +93,7 @@ export function SignalActions({ signalId, signalContent, initialFavorited, initi
         onClick={toggleTaken}
         className={cn(
           "h-9 text-xs rounded-md flex items-center gap-1.5 cursor-pointer font-semibold transition-colors",
-          taken ? "bg-emerald-600 hover:bg-emerald-700 text-white" : "border-emerald-600/30 text-success hover:bg-emerald-50"
+          taken ? "bg-success hover:bg-success text-white" : "border-success/30 text-success hover:bg-success/10"
         )}
       >
         {isTaking ? (

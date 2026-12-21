@@ -103,10 +103,10 @@ function SessionBanner() {
   return (
     <>
       {session ? (
-        <div className="flex items-center gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-2.5">
+        <div className="flex items-center gap-3 rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
           <span className="relative flex size-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-3 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+            <span className="relative inline-flex size-3 rounded-full bg-success" />
           </span>
           <div className="flex-1 text-sm">
             <span className="font-medium">Session active</span>

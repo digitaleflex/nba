@@ -77,10 +77,10 @@ export function ModerationTab() {
       />
 
       {/* Bannir un utilisateur */}
-      <Card className="border-rose-500/20 bg-card">
+      <Card className="border-destructive/20 bg-card">
         <CardContent className="p-5 space-y-4">
           <div className="flex items-center gap-2 mb-2">
-            <Ban className="size-4 text-rose-500" />
+            <Ban className="size-4 text-destructive" />
             <h2 className="text-sm font-semibold text-foreground">Bannir un utilisateur</h2>
           </div>
           <p className="text-xs text-muted-foreground">
@@ -102,7 +102,7 @@ export function ModerationTab() {
             <Button
               onClick={handleBan}
               disabled={banning || !banEmail || !banReason}
-              className="bg-rose-600 hover:bg-rose-700 text-white shrink-0"
+              className="bg-destructive hover:bg-destructive text-white shrink-0"
               size="sm"
             >
               {banning ? <RefreshCw className="size-4 animate-spin" /> : <UserX className="size-4" />}
@@ -128,11 +128,11 @@ export function ModerationTab() {
           ) : (
             <div className="space-y-2">
               {bans.map((b: any, i: number) => (
-                <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-rose-500/5 border border-rose-500/10">
+                <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-destructive/5 border border-destructive/10">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-medium text-foreground">{b.email}</span>
-                      <Badge variant="outline" className="text-xs bg-rose-500/10 text-rose-600 border-rose-500/20">{b.reason}</Badge>
+                      <Badge variant="outline" className="text-xs bg-destructive/10 text-destructive border-destructive/20">{b.reason}</Badge>
                     </div>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       Banni le {new Date(b.bannedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}

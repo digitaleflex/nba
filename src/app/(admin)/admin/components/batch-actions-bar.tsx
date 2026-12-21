@@ -177,7 +177,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
             <button
               onClick={() => batchAction("activate", { isActive: true }, "activé(s)")}
               disabled={loading !== null}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-success hover:bg-emerald-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-success hover:bg-success/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Activer les membres sélectionnés"
             >
               {loading === "activate" ? <Loader2 className="size-4 animate-spin" /> : <CheckCheck className="size-4" />}
@@ -197,7 +197,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
             <button
               onClick={() => batchAction("force_onboarding", { onboardingStatus: "ACTIVE" }, "onboarding forcé")}
               disabled={loading !== null}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Forcer l'onboarding des membres sélectionnés"
             >
               {loading === "force_onboarding" ? <Loader2 className="size-4 animate-spin" /> : <RotateCw className="size-4" />}
@@ -220,7 +220,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
                 <button
                   onClick={batchAssignToPlan}
                   disabled={loading !== null || !assignPlanId}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-violet-600 hover:bg-violet-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50 cursor-pointer"
                   title="Assigner les membres sélectionnés à un plan"
                 >
                   {loading === "assign_plan" ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
@@ -232,7 +232,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
             <button
               onClick={batchDelete}
               disabled={loading !== null}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50 cursor-pointer"
               title="Supprimer les membres inactifs sélectionnés"
             >
               {loading === "delete" ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
@@ -291,7 +291,7 @@ export function BatchActionsBar({ selectedIds, onClear, onSuccess, plans = [] }:
                 {dialogResult.failed > 0 && (
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm">
-                      <XCircle className="size-4 text-rose-500" />
+                      <XCircle className="size-4 text-destructive" />
                       <span>{dialogResult.failed} erreur{dialogResult.failed > 1 ? "s" : ""}</span>
                     </div>
                     {dialogResult.errors && (

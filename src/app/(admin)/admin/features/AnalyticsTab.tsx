@@ -136,7 +136,7 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
       {/* KPI */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard icon={Users} label="Membres" value={data.totalMembers} />
-        <StatCard icon={FileCheck} label="KYC vérifiés" value={`${data.kyc.verifiedPct}%`} tone="success" />
+        <StatCard icon={FileCheck} label="KYC vérifiés" value={`${data.kyc.verifiedPct}%`} tone={data.kyc.verifiedPct > 0 ? "success" : undefined} />
         <StatCard icon={MessageSquare} label="Conversations" value={data.messaging.conversations} />
         <StatCard icon={Laptop} label="Sessions actives" value={data.infra.activeSessions} />
       </div>
@@ -239,21 +239,21 @@ export function AnalyticsTab({ cachedGet }: AnalyticsTabProps) {
                 </RadialBarChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <p className="text-2xl font-bold tabular-nums text-success">{data.kyc.verifiedPct}%</p>
+                <p className={cn("text-2xl font-bold tabular-nums", data.kyc.verifiedPct > 0 ? "text-success" : "text-muted-foreground")}>{data.kyc.verifiedPct}%</p>
                 <p className="text-xs uppercase font-bold tracking-widest text-muted-foreground">vérifiés</p>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3 pt-2 text-center border-t border-border/40 mt-2">
               <div className="pt-3">
-                <p className="text-lg font-bold tabular-nums text-success">{data.kyc.approved}</p>
+                <p className={cn("text-lg font-bold tabular-nums", data.kyc.approved > 0 ? "text-success" : "text-muted-foreground")}>{data.kyc.approved}</p>
                 <p className="text-xs text-muted-foreground">Approuvés</p>
               </div>
               <div className="pt-3 border-x border-border/40">
-                <p className="text-lg font-bold tabular-nums text-amber-600 dark:text-amber-400">{data.kyc.pending}</p>
+                <p className={cn("text-lg font-bold tabular-nums", data.kyc.pending > 0 ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground")}>{data.kyc.pending}</p>
                 <p className="text-xs text-muted-foreground">En attente</p>
               </div>
               <div className="pt-3">
-                <p className="text-lg font-bold tabular-nums text-destructive">{data.kyc.rejected}</p>
+                <p className={cn("text-lg font-bold tabular-nums", data.kyc.rejected > 0 ? "text-destructive" : "text-muted-foreground")}>{data.kyc.rejected}</p>
                 <p className="text-xs text-muted-foreground">Rejetés</p>
               </div>
             </div>

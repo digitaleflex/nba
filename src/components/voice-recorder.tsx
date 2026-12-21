@@ -119,7 +119,7 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
   }
 
   return (
-    <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-3 space-y-2">
+    <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 space-y-2">
       {error ? (
         <div className="space-y-2">
           <p role="alert" className="text-xs text-destructive">{error}</p>
@@ -136,8 +136,8 @@ export function VoiceRecorder({ onDone, onCancel }: VoiceRecorderProps) {
       ) : (
         <div className="flex items-center gap-3">
           <span className="relative flex size-3 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
-            <span className="relative inline-flex size-3 rounded-full bg-rose-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
+            <span className="relative inline-flex size-3 rounded-full bg-destructive" />
           </span>
           <span className="text-sm font-mono font-bold tabular-nums">{formatTime(seconds)}</span>
           <span className="text-xs text-muted-foreground flex-1">Enregistrement en cours… parle maintenant</span>

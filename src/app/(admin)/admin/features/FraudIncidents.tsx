@@ -129,7 +129,7 @@ export function FraudIncidents() {
                           {incident.status === "open" ? "Ouvert" : "Clos"}
                         </Badge>
                         <Badge variant="outline" className="text-xs">{incident.eventCount} événement{incident.eventCount > 1 ? "s" : ""}</Badge>
-                        <Badge variant="outline" className={cn("text-xs", incident.acknowledgedCount > 0 && "text-success border-emerald-500/30")}>
+                        <Badge variant="outline" className={cn("text-xs", incident.acknowledgedCount > 0 && "text-success border-success/30")}>
                           {incident.acknowledgedCount}/{incident.eventCount} traité{incident.acknowledgedCount > 1 ? "s" : ""}
                         </Badge>
                       </div>

@@ -170,7 +170,7 @@ export function FraudTimeline() {
             {incidents.map((incident) => {
               const style = severityStyle(incident.maxSeverity)
               return (
-                <Card key={incident.id} className={cn("border-l-4", incident.maxSeverity === "CRITICAL" ? "border-l-destructive" : incident.maxSeverity === "HIGH" ? "border-l-orange-500" : incident.maxSeverity === "WARNING" ? "border-l-amber-500" : "border-l-emerald-500")}>
+                <Card key={incident.id} className={cn("border-l-4", incident.maxSeverity === "CRITICAL" ? "border-l-destructive" : incident.maxSeverity === "HIGH" ? "border-l-orange-500" : incident.maxSeverity === "WARNING" ? "border-l-amber-500" : "border-l-success")}>
                   <CardContent className="p-4 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">

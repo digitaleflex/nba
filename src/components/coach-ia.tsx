@@ -13,17 +13,17 @@ const severityConfig = {
   },
   tip: {
     icon: Lightbulb,
-    bg: "bg-blue-500/10 border-blue-500/30",
-    text: "text-blue-500",
+    bg: "bg-primary/10 border-primary/30",
+    text: "text-primary",
   },
   insight: {
     icon: BrainCircuit,
-    bg: "bg-violet-500/10 border-violet-500/30",
-    text: "text-violet-500",
+    bg: "bg-primary/10 border-primary/30",
+    text: "text-primary",
   },
   achievement: {
     icon: Sparkles,
-    bg: "bg-emerald-500/10 border-emerald-500/30",
+    bg: "bg-success/10 border-success/30",
     text: "text-success",
   },
 }

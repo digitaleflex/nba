@@ -37,7 +37,7 @@ export function ConnectionStatus({ status, onRefresh, delayMs = 8000 }: Connecti
   if (status === "connected") {
     return (
       <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        <span className={cn("inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse")} />
+        <span className={cn("inline-block h-2 w-2 rounded-full bg-success animate-pulse")} />
         En direct
       </span>
     )

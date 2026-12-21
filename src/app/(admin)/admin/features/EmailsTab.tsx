@@ -99,8 +99,8 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
                         className={cn(
                           "text-xs uppercase",
                           em.status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20",
-                          em.status === "SENT" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                          (em.status === "FAILED" || em.status === "BOUNCED") && "bg-rose-500/10 text-rose-600 border-rose-500/20"
+                          em.status === "SENT" && "bg-success/10 text-success border-success/20",
+                          (em.status === "FAILED" || em.status === "BOUNCED") && "bg-destructive/10 text-destructive border-destructive/20"
                         )}
                       >
                         {em.status}
@@ -109,7 +109,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
                     <td className="px-4 py-3 text-muted-foreground">
                       {new Date(em.sentAt || em.createdAt).toLocaleDateString("fr-FR")}
                     </td>
-                    <td className="px-4 py-3 text-rose-600 text-xs max-w-xs">
+                    <td className="px-4 py-3 text-destructive text-xs max-w-xs">
                       {em.errorMessage || "—"}
                     </td>
                   </tr>
@@ -134,8 +134,8 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
                         className={cn(
                           "text-xs uppercase shrink-0",
                           em.status === "PENDING" && "bg-amber-500/10 text-amber-600 border-amber-500/20",
-                          em.status === "SENT" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                          (em.status === "FAILED" || em.status === "BOUNCED") && "bg-rose-500/10 text-rose-600 border-rose-500/20"
+                          em.status === "SENT" && "bg-success/10 text-success border-success/20",
+                          (em.status === "FAILED" || em.status === "BOUNCED") && "bg-destructive/10 text-destructive border-destructive/20"
                         )}
                       >
                         {em.status}
@@ -147,7 +147,7 @@ export function EmailsTab({ cachedGet, opsData }: EmailsTabProps) {
                     </div>
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>{new Date(em.sentAt || em.createdAt).toLocaleDateString("fr-FR")}</span>
-                      {em.errorMessage ? <span className="text-rose-600 truncate max-w-[60%]">{em.errorMessage}</span> : null}
+                      {em.errorMessage ? <span className="text-destructive truncate max-w-[60%]">{em.errorMessage}</span> : null}
                     </div>
                   </CardContent>
                 </Card>

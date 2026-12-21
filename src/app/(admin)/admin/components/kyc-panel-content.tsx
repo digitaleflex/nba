@@ -31,8 +31,8 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
             <Badge
               variant="outline"
               className={cn(
-                data.status === "APPROVED" && "bg-emerald-500/10 text-success border-emerald-500/20",
-                data.status === "REJECTED" && "bg-rose-500/10 text-rose-400 border-rose-500/20",
+                data.status === "APPROVED" && "bg-success/10 text-success border-success/20",
+                data.status === "REJECTED" && "bg-destructive/10 text-destructive border-destructive/20",
                 data.status === "PENDING" && "bg-amber-500/10 text-amber-400 border-amber-500/20"
               )}
             >
@@ -120,7 +120,7 @@ export function KycPanelContent({ data, onAction, onZoomImage }: KycPanelContent
             <Button
               variant="default"
               size="sm"
-              className="w-full gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border-0"
+              className="w-full gap-1.5 bg-success hover:bg-success text-white border-0"
               onClick={() => onAction("kyc_approve", { id: data.id, notes })}
             >
               <Check className="size-4" /> Approuver le KYC

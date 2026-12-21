@@ -186,7 +186,7 @@ export default function SecurityPage() {
         }
       />
 
-      <Card className={cn("border", suspicious || riskHigh ? "border-amber-500/40 bg-amber-500/5" : "border-emerald-500/30 bg-emerald-500/5")}>
+      <Card className={cn("border", suspicious || riskHigh ? "border-amber-500/40 bg-amber-500/5" : "border-success/30 bg-success/5")}>
         <CardContent className="p-5 flex items-start gap-3">
           {suspicious || riskHigh ? (
             <AlertTriangle className="size-6 shrink-0 text-amber-600" aria-hidden="true" />
@@ -270,7 +270,7 @@ export default function SecurityPage() {
                   <div className="min-w-0 flex-1">
                     <p className="font-medium flex items-center gap-2">
                       {d.name ?? "Appareil sans nom"}
-                      <Badge variant="outline" className={cn("text-xs", d.trusted ? "text-success border-emerald-500/30" : "text-muted-foreground")}>
+                      <Badge variant="outline" className={cn("text-xs", d.trusted ? "text-success border-success/30" : "text-muted-foreground")}>
                         {d.trusted ? "De confiance" : "Non vérifié"}
                       </Badge>
                     </p>

@@ -127,7 +127,7 @@ export function VideoRecorder({ onDone, onCancel }: VideoRecorderProps) {
   }
 
   return (
-    <div className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-3 space-y-2">
+    <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
       {error ? (
         <div className="space-y-2">
           <p role="alert" className="text-xs text-destructive">{error}</p>
@@ -148,8 +148,8 @@ export function VideoRecorder({ onDone, onCancel }: VideoRecorderProps) {
             {recording && (
               <div className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-1">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-rose-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-destructive" />
                 </span>
                 <span className="text-xs font-mono font-bold text-white tabular-nums">{formatTime(seconds)}</span>
               </div>

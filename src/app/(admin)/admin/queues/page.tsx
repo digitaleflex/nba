@@ -83,7 +83,7 @@ export default function AdminQueuesPage() {
       />
 
       {totalFailed > 0 && (
-        <div className="flex items-center gap-2 rounded-lg border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-sm text-rose-600">
+        <div className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           <AlertTriangle className="size-4 shrink-0" />
           {totalFailed} job{totalFailed !== 1 ? "s" : ""} en échec sur l&apos;ensemble des files.
         </div>
@@ -94,31 +94,31 @@ export default function AdminQueuesPage() {
           <Loader2 className="size-6 animate-spin text-primary" />
         </div>
       ) : error ? (
-        <p className="py-10 text-center text-sm text-rose-600">{error}</p>
+        <p className="py-10 text-center text-sm text-destructive">{error}</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">
           {(queues ?? []).map((q) => {
             const hasError = Boolean(q.error)
             return (
-              <Card key={q.name} className={cn(hasError && "border-rose-500/30")}>
+              <Card key={q.name} className={cn(hasError && "border-destructive/30")}>
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Cpu className="size-4 text-primary" />
                     {QUEUE_LABELS[q.name] ?? q.name}
                   </CardTitle>
                   {hasError ? (
-                    <Badge variant="outline" className="text-xs text-rose-600 border-rose-500/20">
+                    <Badge variant="outline" className="text-xs text-destructive border-destructive/20">
                       Indisponible
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="text-xs text-success border-emerald-500/20">
+                    <Badge variant="outline" className="text-xs text-success border-success/20">
                       <CheckCircle2 className="mr-1 size-3" /> Actif
                     </Badge>
                   )}
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {hasError ? (
-                    <p className="text-xs text-rose-600">{q.error}</p>
+                    <p className="text-xs text-destructive">{q.error}</p>
                   ) : (
                     <>
                       <div className="grid grid-cols-2 gap-2 text-sm">
@@ -131,7 +131,7 @@ export default function AdminQueuesPage() {
                         className={cn(
                           "flex items-center justify-between rounded-lg px-3 py-2 text-sm",
                           (q.failed ?? 0) > 0
-                            ? "bg-rose-500/5 text-rose-600"
+                            ? "bg-destructive/5 text-destructive"
                             : "bg-muted/40 text-muted-foreground",
                         )}
                       >

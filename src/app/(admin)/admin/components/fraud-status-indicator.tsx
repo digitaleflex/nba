@@ -21,7 +21,7 @@ interface Health {
 }
 
 const STATUS_META: Record<ComponentStatus, { label: string; dot: string; text: string; badge: string }> = {
-  ok: { label: "Opérationnel", dot: "bg-success", text: "text-success", badge: "text-success border-emerald-500/30" },
+  ok: { label: "Opérationnel", dot: "bg-success", text: "text-success", badge: "text-success border-success/30" },
   degraded: { label: "Dégradé", dot: "bg-amber-500", text: "text-amber-600", badge: "text-amber-600 border-amber-500/30" },
   down: { label: "En panne", dot: "bg-destructive", text: "text-destructive", badge: "text-destructive border-destructive/30" },
 }
