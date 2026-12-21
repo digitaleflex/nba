@@ -3,9 +3,8 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
-import {Card, CardContent, Input, Button, cn, EmptyState, Page, PageHeader} from "@nba/design-system"
+import {Card, CardContent, Input, Button, cn, EmptyState, Page, PageHeader, Select, SelectTrigger, SelectValue, SelectContent, SelectItem} from "@nba/design-system"
 import { useDebouncedValue } from "@nba/design-system/hooks/use-debounced-value"
-import { ArrowRight } from "lucide-react"
 import {
   Radio,
   Search,
@@ -24,6 +23,14 @@ import { useSocket } from "@nba/lib/hooks/use-socket"
 import { useNotificationSound } from "@nba/lib/hooks/use-notification-sound"
 import { MobileFilterSheet } from "./mobile-filter-sheet"
 import { ConnectionStatus } from "./connection-status"
+import {
+  DEFAULT_FILTERS,
+  MARKET_OPTIONS,
+  PERIOD_OPTIONS,
+  STATUS_OPTIONS,
+  countActiveFilters,
+  type SignalFilters,
+} from "./signal-filters"
 
 interface SignalData {
   id: string
@@ -35,6 +42,7 @@ interface SignalData {
   creatorName: string
   audience: string[]
   read: boolean
+  isNew: boolean
   viewCount: number
   favorited: boolean
   archived: boolean
@@ -61,21 +69,6 @@ interface ApiResponse {
   pagination: Pagination
   summary: Summary
 }
-
-type FilterKey = "all" | "unread" | "today" | "week" | "forex" | "indices" | "forex+indices" | "favorite" | "archive" | "taken"
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "Tous" },
-  { key: "unread", label: "Non lus" },
-  { key: "taken", label: "Tradés ✓" },
-  { key: "favorite", label: "Favoris ⭐" },
-  { key: "archive", label: "Archives 📂" },
-  { key: "today", label: "Aujourd'hui" },
-  { key: "week", label: "Cette semaine" },
-  { key: "forex", label: "Forex" },
-  { key: "indices", label: "Deriv" },
-  { key: "forex+indices", label: "Forex + Deriv" },
-]
 
 function formatRelativeDate(dateStr: string): string {
   const date = new Date(dateStr)
@@ -113,6 +106,7 @@ function getDateGroup(dateStr: string): string {
 function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?: boolean }) {
   const Comp = justArrived ? motion.div : "div"
   const head = parseSignalHeadline(signal.content)
+  const timestamp = signal.publishedAt || signal.createdAt
   return (
     <Comp
       {...(justArrived ? { initial: { x: 20, opacity: 0 }, animate: { x: 0, opacity: 1 }, transition: { duration: 0.3 } } : {})}
@@ -127,11 +121,14 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <div className="flex items-center gap-2 font-mono tabular-nums">
               <Clock className="size-4 shrink-0" />
-              <span>{formatRelativeDate(signal.publishedAt || signal.createdAt)}</span>
+              <span>{formatRelativeDate(timestamp)}</span>
               <span aria-hidden="true">·</span>
-              <span>{formatTime(signal.publishedAt || signal.createdAt)}</span>
+              <span>{formatTime(timestamp)}</span>
               {!signal.read && (
-                <span className="label-mono text-primary">Nouveau</span>
+                <span className="flex items-center gap-1 text-primary">
+                  <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                  {signal.isNew ? "Nouveau" : "Non lu"}
+                </span>
               )}
             </div>
             <div className="flex items-center gap-1.5">
@@ -209,12 +206,6 @@ function SignalCard({ signal, justArrived }: { signal: SignalData; justArrived?:
             </div>
           )}
 
-          {!signal.read && (
-            <div className="flex items-center gap-1.5 text-xs font-medium text-primary animate-[fadeIn_0.5s_ease-in] group-hover:gap-2 transition-all">
-              Voir le détail
-              <ArrowRight className="size-4" />
-            </div>
-          )}
         </CardContent>
       </Card>
     </Link>
@@ -272,7 +263,8 @@ export function SignalsView() {
   const [signals, setSignals] = useState<SignalData[]>([])
   const [pagination, setPagination] = useState<Pagination | null>(null)
   const [summary, setSummary] = useState<Summary | null>(null)
-  const [activeFilter, setActiveFilter] = useState<FilterKey>("all")
+  const [filters, setFilters] = useState<SignalFilters>(DEFAULT_FILTERS)
+  const activeFilterCount = countActiveFilters(filters)
   const [activePlanId, setActivePlanId] = useState<string>("all")
   const [activePlans, setActivePlans] = useState<{ id: string; name: string }[]>([])
   const [searchQuery, setSearchQuery] = useState("")
@@ -290,18 +282,19 @@ export function SignalsView() {
   // pour tous les abonnés connectés (canal 'signal' du serveur WebSocket).
   const { subscribe, socket, status } = useSocket()
 
-  const availableFilters = useMemo(() => {
+  const availableMarkets = useMemo(() => {
     if (!summary || !summary.group || summary.group === "Tous les signaux") {
-      return FILTERS
+      return MARKET_OPTIONS
     }
 
     const groupStr = summary.group.toLowerCase()
     const hasForex = groupStr.includes("forex")
     const hasDeriv = groupStr.includes("deriv")
 
-    return FILTERS.filter((f) => {
-      if (f.key === "forex" && !hasForex) return false
-      if (f.key === "indices" && !hasDeriv) return false
+    return MARKET_OPTIONS.filter((m) => {
+      if (m.key === "forex" && !hasForex) return false
+      if (m.key === "indices" && !hasDeriv) return false
+      if (m.key === "forex+indices" && (!hasForex || !hasDeriv)) return false
       return true
     })
   }, [summary])
@@ -311,7 +304,9 @@ export function SignalsView() {
     params.set("page", String(pageNum))
     params.set("limit", "20")
     if (debouncedSearch) params.set("search", debouncedSearch)
-    if (activeFilter !== "all") params.set("filter", activeFilter)
+    if (filters.status !== "all") params.set("filter", filters.status)
+    if (filters.period !== "all") params.set("period", filters.period)
+    if (filters.market !== "all") params.set("market", filters.market)
     if (activePlanId !== "all") params.set("plan", activePlanId)
 
     try {
@@ -352,7 +347,7 @@ export function SignalsView() {
       setLoading(false)
       setLoadingMore(false)
     }
-  }, [debouncedSearch, activeFilter, activePlanId])
+  }, [debouncedSearch, filters, activePlanId])
 
   useEffect(() => {
     fetchSignals(1, false)
@@ -421,21 +416,15 @@ export function SignalsView() {
     fetchSignals(1, false)
   }
 
-  const filteredSignals = useMemo(() => {
-    if (activeFilter === "unread") return signals.filter((s) => !s.read)
-    if (activeFilter === "taken") return signals.filter((s) => s.taken)
-    return signals
-  }, [signals, activeFilter])
-
   const groupedFiltered = useMemo(() => {
     const groups: Record<string, SignalData[]> = {}
-    for (const sig of filteredSignals) {
+    for (const sig of signals) {
       const group = getDateGroup(sig.publishedAt || sig.createdAt)
       if (!groups[group]) groups[group] = []
       groups[group].push(sig)
     }
     return groups
-  }, [filteredSignals])
+  }, [signals])
 
   if (error && signals.length === 0) {
     return (
@@ -473,9 +462,9 @@ export function SignalsView() {
           >
             <SlidersHorizontal className="size-4 mr-1.5" />
             Filtres
-            {activeFilter !== "all" && (
+            {activeFilterCount > 0 && (
               <span className="ml-1.5 size-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">
-                1
+                {activeFilterCount}
               </span>
             )}
           </Button>
@@ -486,17 +475,15 @@ export function SignalsView() {
         </div>
       </div>
 
-      {summary && (summary.new > 0 || summary.unread > 0) && (
+      {summary && summary.unread > 0 && (
         <Card className="border-primary/10 bg-primary/[0.02]">
           <CardContent className="py-3 px-4 sm:px-5">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm">
               <div className="flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-primary animate-pulse shrink-0" />
-                <span className="font-medium text-foreground whitespace-nowrap">{summary.new} nouveau{summary.new > 1 ? "x" : ""}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-muted-foreground">
-                <span className="size-2 rounded-full bg-muted-foreground/40 shrink-0" />
-                <span className="whitespace-nowrap">{summary.unread} non lu{summary.unread > 1 ? "s" : ""}</span>
+                <span className="font-medium text-foreground whitespace-nowrap">
+                  {summary.unread} non lu{summary.unread > 1 ? "s" : ""}
+                </span>
               </div>
               {summary.lastUpdate && (
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground w-full sm:w-auto sm:ml-auto">
@@ -547,13 +534,15 @@ export function SignalsView() {
         </ScrollableRow>
       )}
 
-      <ScrollableRow label="Filtres des signaux">
-          {availableFilters.map((f) => (
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <ScrollableRow label="Statut des signaux">
+          {STATUS_OPTIONS.map((f) => (
             <button
               key={f.key}
-              onClick={() => setActiveFilter(f.key)}
+              onClick={() => setFilters((prev) => ({ ...prev, status: f.key }))}
+              aria-pressed={filters.status === f.key}
               className={`shrink-0 snap-start px-3 py-2 text-xs font-medium rounded-full border transition-colors whitespace-nowrap min-h-11 md:min-h-[36px] ${
-                activeFilter === f.key
+                filters.status === f.key
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
               }`}
@@ -561,7 +550,38 @@ export function SignalsView() {
               {f.label}
             </button>
           ))}
-      </ScrollableRow>
+        </ScrollableRow>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Select
+            value={filters.period}
+            onValueChange={(v) => setFilters((prev) => ({ ...prev, period: v as SignalFilters["period"] }))}
+          >
+            <SelectTrigger className="w-40" aria-label="Période">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {PERIOD_OPTIONS.map((p) => (
+                <SelectItem key={p.key} value={p.key}>{p.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select
+            value={filters.market}
+            onValueChange={(v) => setFilters((prev) => ({ ...prev, market: v as SignalFilters["market"] }))}
+          >
+            <SelectTrigger className="w-40" aria-label="Marché">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {availableMarkets.map((m) => (
+                <SelectItem key={m.key} value={m.key}>{m.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
@@ -583,7 +603,7 @@ export function SignalsView() {
             </Link>
           </CardContent>
         </Card>
-      ) : filteredSignals.length === 0 ? (
+      ) : signals.length === 0 ? (
         <EmptyState
           icon={Radio}
           title={searchQuery ? "Aucun résultat" : "Aucun signal disponible"}
@@ -593,7 +613,7 @@ export function SignalsView() {
           action={searchQuery ? undefined : { label: "Découvrir le Journal", onClick: () => window.location.href = "/dashboard/journal" }}
         />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-3xl xl:max-w-none">
           {Object.entries(groupedFiltered).map(([group, sigs]) => (
             <div key={group} className="space-y-3">
               <div className="flex items-center gap-3">
@@ -603,7 +623,7 @@ export function SignalsView() {
                 <div className="flex-1 h-px bg-border/60" />
                 <span className="text-xs text-muted-foreground">{sigs.length} signal{sigs.length > 1 ? "s" : ""}</span>
               </div>
-              <div className="grid gap-3">
+              <div className="grid gap-3 xl:grid-cols-2">
                 {sigs.map((sig) => (
                   <SignalCard key={sig.id} signal={sig} justArrived={liveArrivals.has(sig.id)} />
                 ))}
@@ -635,8 +655,8 @@ export function SignalsView() {
       <MobileFilterSheet
         open={filterSheetOpen}
         onOpenChange={setFilterSheetOpen}
-        activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
+        filters={filters}
+        onApply={setFilters}
         group={summary?.group}
       />
     </Page>
