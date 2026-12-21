@@ -1,9 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Tooltip, TooltipTrigger, TooltipContent, Card, CardContent, cn } from "@nba/design-system"
+import { Tooltip, TooltipTrigger, TooltipContent, Card, CardContent, Button, cn } from "@nba/design-system"
 import { AutoRetryCountdown } from "@nba/components/auto-retry-countdown"
-import { RefreshCw, HelpCircle, Database, TrendingUp, Trophy, BookOpen, Flame, Tag } from "lucide-react"
+import { RefreshCw, HelpCircle, Database, TrendingUp, Trophy, BookOpen, Flame, Tag, Plus } from "lucide-react"
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   TrendingUp,
@@ -23,9 +24,11 @@ interface KpiDef {
 interface DashboardKpisProps {
   kpis: KpiDef[]
   dbUnavailable: boolean
+  /** Nouveau membre sans aucun trade : on montre une seule carte d'amorçage. */
+  hasTrades?: boolean
 }
 
-export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
+export function DashboardKpis({ kpis, dbUnavailable, hasTrades = true }: DashboardKpisProps) {
   const router = useRouter()
 
   if (dbUnavailable) {
@@ -71,6 +74,26 @@ export function DashboardKpis({ kpis, dbUnavailable }: DashboardKpisProps) {
           ))}
         </div>
       </div>
+    )
+  }
+
+  if (!hasTrades) {
+    return (
+      <Card className="border-border">
+        <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-foreground">Commence ton journal</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Enregistre ton premier trade pour débloquer tes statistiques.
+            </p>
+          </div>
+          <Link href="/dashboard/journal?new=trade" className="shrink-0">
+            <Button size="sm" className="gap-1.5">
+              <Plus className="size-4" /> Nouveau trade
+            </Button>
+          </Link>
+        </CardContent>
+      </Card>
     )
   }
 

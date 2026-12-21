@@ -143,7 +143,7 @@ export function Sidebar({ space, user }: SidebarProps) {
                     title={isCollapsed ? link.label : undefined}
                   >
                     {isActive && !isCollapsed && (
-                      <span className={`absolute right-3 top-1/2 -translate-y-1/2 size-1.5 rounded-full bg-primary-foreground/80 ${reduce ? "" : "animate-pulse"}`} />
+                      <span className="sr-only">Page active</span>
                     )}
                     <span className="relative inline-flex shrink-0">
                       <Icon

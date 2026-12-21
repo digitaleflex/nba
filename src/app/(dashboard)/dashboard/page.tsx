@@ -3,11 +3,11 @@ import { redirect } from "next/navigation"
 import { getServerSession } from "@nba/lib/get-session"
 import { prisma } from "@nba/lib/db"
 import { formatSignedPnl } from "@nba/lib/format-currency"
-import {Card, CardContent, Button, cn, Page, PageHeader} from "@nba/design-system"
+import {Card, CardContent, Badge, Button, Page, PageHeader} from "@nba/design-system"
 import { DashboardKpis } from "./components/dashboard-kpis"
 import { PushAlertsCard } from "@nba/components/push-alerts-card"
+import { getSignalsApi } from "@nba/modules/signals/services/get-signals-api"
 import {
-  BookOpen,
   Plus,
   PenLine,
   Radio,
@@ -82,45 +82,75 @@ export default async function DashboardPage() {
     },
   ]
 
-  const quickActions = [
-    { href: "/dashboard/journal?new=trade", label: "Nouveau trade", icon: Plus, desc: "Enregistre une entrée" },
-    { href: "/dashboard/journal?tab=reflections", label: "Réflexion du jour", icon: PenLine, desc: "Note ton état d'esprit" },
-    { href: "/dashboard/signals", label: "Voir les signaux", icon: Radio, desc: "Le flux du jour" },
-    { href: "/dashboard/journal", label: "Mon journal", icon: BookOpen, desc: "Historique & stats" },
-  ]
+  let latestSignals: Awaited<ReturnType<typeof getSignalsApi>>["signals"] = []
+  let newSignalsCount = 0
+  try {
+    const feed = await getSignalsApi({ limit: 3 })
+    latestSignals = feed.signals
+    newSignalsCount = feed.summary.new
+  } catch {
+    // Flux indisponible : on n'empêche pas le tableau de bord de s'afficher.
+  }
 
   return (
     <Page gap={6}>
       <PageHeader
         title="Tableau de bord"
         description="Vue d'ensemble de ton activité de trading."
+        actions={
+          <>
+            <Link href="/dashboard/journal?new=trade">
+              <Button size="sm" className="gap-1.5"><Plus className="size-4" /> Trade</Button>
+            </Link>
+            <Link href="/dashboard/journal?tab=reflections">
+              <Button size="sm" variant="outline" className="gap-1.5"><PenLine className="size-4" /> Réflexion</Button>
+            </Link>
+          </>
+        }
       />
+
+      {/* Derniers signaux — en premier pour être visible sans scroll sur mobile */}
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h2 className="label-mono text-muted-foreground flex items-center gap-1.5">
+            <Radio className="size-3.5" /> Signaux du jour
+          </h2>
+          <Link href="/dashboard/signals" className="text-xs font-medium text-primary hover:underline">
+            Voir tout{newSignalsCount > 0 ? ` (${newSignalsCount} nouveaux)` : ""}
+          </Link>
+        </div>
+        {latestSignals.length === 0 ? (
+          <Card className="border-border">
+            <CardContent className="p-4 text-sm text-muted-foreground">
+              Aucun signal disponible pour le moment.
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {latestSignals.map((signal) => (
+              <Link key={signal.id} href={`/dashboard/signals/${signal.id}`}>
+                <Card className="border-border hover:border-primary/40 hover:bg-muted/40 transition-colors h-full">
+                  <CardContent className="p-3 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-muted-foreground">
+                        {new Date(signal.publishedAt ?? signal.createdAt).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}
+                      </span>
+                      {signal.audience[0] && (
+                        <Badge variant="secondary" className="text-xs px-2 py-0.5">{signal.audience[0]}</Badge>
+                      )}
+                    </div>
+                    <p className="text-sm text-foreground line-clamp-2">{signal.content}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
 
       <PushAlertsCard variant="banner" />
 
-      <DashboardKpis kpis={kpis} dbUnavailable={dbUnavailable} />
-
-      {/* Actions rapides */}
-      <div>
-        <h2 className="label-mono text-muted-foreground mb-3">Actions rapides</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {quickActions.map((action) => (
-            <Link key={action.label} href={action.href}>
-              <Card className="border-border hover:border-primary/40 hover:bg-muted/40 transition-colors h-full">
-                <CardContent className="p-4 flex items-start gap-3">
-                  <div className="size-9 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                    <action.icon className="size-4 text-primary" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium">{action.label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{action.desc}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </div>
+      <DashboardKpis kpis={kpis} dbUnavailable={dbUnavailable} hasTrades={totalTrades > 0} />
 
       {/* Dernière réflexion + accès signals */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -154,23 +184,6 @@ export default async function DashboardPage() {
                 Aucune réflexion pour l&apos;instant. Commence aujourd&apos;hui&nbsp;!
               </p>
             )}
-          </CardContent>
-        </Card>
-
-        <Card className="border-border">
-          <CardContent className="p-4 flex flex-col">
-            <div className="flex items-center gap-2 mb-3">
-              <Radio className="size-4 text-primary" />
-              <h3 className="text-sm font-semibold">Signaux du jour</h3>
-            </div>
-            <p className="text-sm text-muted-foreground mb-4 flex-1">
-              Accède au flux de signaux premium et filtre par performance.
-            </p>
-            <Link href="/dashboard/signals">
-              <Button className="gap-1.5 w-full sm:w-auto">
-                Voir les signaux <ArrowRight className="size-4" />
-              </Button>
-            </Link>
           </CardContent>
         </Card>
       </div>
