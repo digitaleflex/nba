@@ -1,12 +1,13 @@
 "use client"
 
-import { usePathname } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import { Breadcrumbs as BreadcrumbsUI } from "@nba/design-system"
 import { pathToSegments } from "@nba/app/lib/breadcrumb-labels"
 
 export function PageBreadcrumbs() {
   const pathname = usePathname()
-  const segments = pathToSegments(pathname)
+  const searchParams = useSearchParams()
+  const segments = pathToSegments(pathname, searchParams.get("tab"))
 
   if (segments.length === 0) return null
 
