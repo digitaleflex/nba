@@ -95,6 +95,11 @@ export const msg = {
     CONVERSATION_NOT_FOUND: "Conversation introuvable",
     MESSAGE_NOT_FOUND: "Message introuvable",
     MESSAGE_EMPTY: "Le message ne peut pas être vide",
+    GROUP_TITLE_REQUIRED: "Le nom du groupe est requis",
+    GROUP_TOO_LARGE: "Le groupe dépasse la limite de 50 participants",
+    GROUP_PARTICIPANT_NOT_FOUND: "Ce participant n'est pas dans la conversation",
+    GROUP_MANAGE_FORBIDDEN: "Seul le créateur du groupe peut gérer ses participants",
+    GROUP_LAST_PARTICIPANT: "Impossible de retirer le dernier participant",
     FORMAT_NOT_SUPPORTED: (type: string) =>
       `Format non supporté : ${type}. Formats acceptés : images (JPEG, PNG, WebP, GIF) et vidéos (MP4, WebM, MOV).`,
     IMAGE_TOO_LARGE: "Image trop volumineuse (max 10 Mo)",

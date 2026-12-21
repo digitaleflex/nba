@@ -8,7 +8,7 @@ import { MessageComposer, type SendPayload } from "@nba/components/message-compo
 import { ConversationExportButton } from "@nba/components/conversation-export"
 import { ChatMessage, type ChatMessageData, type QuotedRef } from "@nba/components/chat-message"
 import {Card, CardContent, Input, Button, Avatar, AvatarFallback, Badge, Dialog, DialogContent, DialogHeader, DialogTitle, EmptyState, Page, PageHeader} from "@nba/design-system"
-import { MessageSquare, Loader2, Search, Plus, X, Circle, Send, ArrowLeft, ChevronLeft } from "lucide-react"
+import { MessageSquare, Loader2, Search, Plus, X, Circle, Send, ArrowLeft, ChevronLeft, Users } from "lucide-react"
 import { toast } from "sonner"
 
 interface Other {
@@ -19,10 +19,21 @@ interface Other {
 
 interface Conversation {
   id: string
+  type: string
+  title: string | null
+  isGroup: boolean
   other: Other | null
+  participants: Participant[]
   lastMessage: { id: string; type: string; content: string; senderId: string; createdAt: string } | null
   unreadCount: number
   updatedAt: string
+}
+
+interface Participant {
+  id: string
+  name: string
+  email: string
+  role: string
 }
 
 interface Admin {
@@ -39,6 +50,11 @@ function formatDay(iso: string) {
 }
 function initials(name: string) {
   return name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase()
+}
+
+function conversationLabel(c: Conversation): string {
+  if (c.isGroup) return c.title?.trim() || "Groupe"
+  return c.other?.name ?? "Inconnu"
 }
 
 type ScrollIntent = "none" | "bottom" | "keep"
@@ -61,6 +77,12 @@ export default function MessagesPage() {
   const [searchingAdmins, setSearchingAdmins] = useState(false)
   const [newText, setNewText] = useState("")
   const [selectedAdmin, setSelectedAdmin] = useState<Admin | null>(null)
+  const [pickerMode, setPickerMode] = useState<"direct" | "group">("direct")
+  const [groupTitle, setGroupTitle] = useState("")
+  const [groupAdmins, setGroupAdmins] = useState<Admin[]>([])
+  const [groupInfoOpen, setGroupInfoOpen] = useState(false)
+  const [addQuery, setAddQuery] = useState("")
+  const [addResults, setAddResults] = useState<Admin[]>([])
   const [quoted, setQuoted] = useState<QuotedRef | null>(null)
   const [composerQuoted, setComposerQuoted] = useState<{ id: string; senderName: string; preview: string } | null>(null)
   const [hiddenForMe, setHiddenForMe] = useState<Set<string>>(new Set())
@@ -96,7 +118,10 @@ export default function MessagesPage() {
     if (!query.trim()) return true
     const q = query.trim().toLowerCase()
     return (
-      c.other?.name?.toLowerCase().includes(q) || c.other?.email?.toLowerCase().includes(q)
+      c.other?.name?.toLowerCase().includes(q) ||
+      c.other?.email?.toLowerCase().includes(q) ||
+      c.title?.toLowerCase().includes(q) ||
+      c.participants?.some((p) => p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q))
     )
   })
 
@@ -263,6 +288,83 @@ export default function MessagesPage() {
       }
     },
     [newText, loadConversations, openConversation],
+  )
+
+  const resetPicker = useCallback(() => {
+    setPickerOpen(false)
+    setNewText("")
+    setAdminQuery("")
+    setAdmins([])
+    setSelectedAdmin(null)
+    setPickerMode("direct")
+    setGroupTitle("")
+    setGroupAdmins([])
+  }, [])
+
+  const startGroup = useCallback(async () => {
+    if (!groupTitle.trim() || groupAdmins.length === 0) return
+    const res = await fetch("/api/dashboard/messages/groups", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: groupTitle.trim(),
+        participantIds: groupAdmins.map((a) => a.id),
+        content: newText.trim(),
+      }),
+    })
+    if (res.ok) {
+      const data = await res.json()
+      resetPicker()
+      await loadConversations()
+      openConversation(data.conversationId)
+    } else {
+      const data = await res.json().catch(() => ({}))
+      toast.error(data.error ?? "Impossible de créer le groupe.")
+    }
+  }, [groupTitle, groupAdmins, newText, resetPicker, loadConversations, openConversation])
+
+  const addGroupParticipant = useCallback(
+    async (userId: string) => {
+      if (!selectedIdRef.current) return
+      const res = await fetch(`/api/dashboard/messages/${selectedIdRef.current}/participants`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userIds: [userId] }),
+      })
+      if (res.ok) {
+        setAddQuery("")
+        setAddResults([])
+        await loadConversations()
+        toast.success("Participant ajouté")
+      } else {
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error ?? "Impossible d'ajouter ce participant.")
+      }
+    },
+    [loadConversations],
+  )
+
+  const removeGroupParticipant = useCallback(
+    async (userId: string) => {
+      if (!selectedIdRef.current) return
+      const res = await fetch(`/api/dashboard/messages/${selectedIdRef.current}/participants`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+      })
+      if (res.ok) {
+        if (userId === myId) {
+          setGroupInfoOpen(false)
+          setSelectedId(null)
+        }
+        await loadConversations()
+        toast.success(userId === myId ? "Tu as quitté le groupe" : "Participant retiré")
+      } else {
+        const data = await res.json().catch(() => ({}))
+        toast.error(data.error ?? "Impossible de retirer ce participant.")
+      }
+    },
+    [loadConversations, myId],
   )
 
   const handleQuote = useCallback((m: ChatMessageData) => {
@@ -466,6 +568,25 @@ export default function MessagesPage() {
   }, [adminQuery])
 
   const selected = conversations.find((c) => c.id === selectedId) ?? null
+  const selectedGroup = selected?.isGroup ? selected : null
+  const iAmGroupOwner =
+    selectedGroup?.participants?.some((p) => p.id === myId && p.role === "OWNER") ?? false
+
+  useEffect(() => {
+    if (!addQuery.trim()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setAddResults([])
+      return
+    }
+    const t = setTimeout(async () => {
+      const res = await fetch(`/api/dashboard/admins?q=${encodeURIComponent(addQuery)}`)
+      if (res.ok) {
+        const data = await res.json()
+        setAddResults(data.admins ?? [])
+      }
+    }, 300)
+    return () => clearTimeout(t)
+  }, [addQuery])
   const online = status === "connected"
 
   return (
@@ -541,24 +662,26 @@ export default function MessagesPage() {
                     >
                       <div className="relative shrink-0">
                         <Avatar className="size-10">
-                          <AvatarFallback>{initials(c.other?.name ?? "?")}</AvatarFallback>
+                          <AvatarFallback>{initials(conversationLabel(c))}</AvatarFallback>
                         </Avatar>
-                        {c.other && onlineUsers.has(c.other.id) && (
+                        {!c.isGroup && c.other && onlineUsers.has(c.other.id) && (
                           <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-green-500 border-2 border-background" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium truncate">{c.other?.name ?? "Inconnu"}</p>
+                        <p className="text-sm font-medium truncate">{conversationLabel(c)}</p>
                         <p className="text-xs text-muted-foreground truncate">
-                          {c.lastMessage
-                            ? c.lastMessage.type === "VIDEO"
-                              ? "🎥 Vidéo"
-                              : c.lastMessage.type === "IMAGE"
-                                ? "🖼️ Image"
-                                : c.lastMessage.type === "DOCUMENT"
-                                  ? "📄 Document"
-                                  : plainPreview(c.lastMessage.content)
-                            : "Pas encore de message"}
+                          {c.isGroup
+                            ? `${c.participants?.length ?? 0} participants`
+                            : c.lastMessage
+                              ? c.lastMessage.type === "VIDEO"
+                                ? "🎥 Vidéo"
+                                : c.lastMessage.type === "IMAGE"
+                                  ? "🖼️ Image"
+                                  : c.lastMessage.type === "DOCUMENT"
+                                    ? "📄 Document"
+                                    : plainPreview(c.lastMessage.content)
+                              : "Pas encore de message"}
                         </p>
                       </div>
                       {c.unreadCount > 0 && (
@@ -592,22 +715,38 @@ export default function MessagesPage() {
                     </button>
                     <div className="relative">
                       <Avatar className="size-9">
-                        <AvatarFallback>{initials(selected.other?.name ?? "?")}</AvatarFallback>
+                        <AvatarFallback>{initials(conversationLabel(selected))}</AvatarFallback>
                       </Avatar>
-                      {selected.other && onlineUsers.has(selected.other.id) && (
+                      {!selected.isGroup && selected.other && onlineUsers.has(selected.other.id) && (
                         <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-green-500 border-2 border-background" />
                       )}
                     </div>
-                    <div>
-                      <p className="text-sm font-semibold leading-none">{selected.other?.name}</p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {peerTyping ? "en train d'écrire…" : onlineUsers.has(selected.other?.id ?? "") ? "en ligne" : selected.other?.email}
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold leading-none truncate">{conversationLabel(selected)}</p>
+                      <p className="text-xs text-muted-foreground mt-1 truncate">
+                        {selected.isGroup
+                          ? `${selected.participants?.length ?? 0} participants`
+                          : peerTyping
+                            ? "en train d'écrire…"
+                            : onlineUsers.has(selected.other?.id ?? "")
+                              ? "en ligne"
+                              : selected.other?.email}
                       </p>
                     </div>
                     <ConversationExportButton
                       conversationId={selected.id}
                       apiBase="/api/dashboard/messages"
                     />
+                    {selected.isGroup && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="shrink-0"
+                        onClick={() => setGroupInfoOpen(true)}
+                      >
+                        <Users className="size-4" /> Participants
+                      </Button>
+                    )}
                   </div>
 
                   <div ref={scrollRef} onScroll={onScroll} className="flex-1 overflow-y-auto p-4 space-y-3" role="region" aria-label="Fil de discussion" tabIndex={0}>
@@ -673,12 +812,39 @@ export default function MessagesPage() {
         </CardContent>
       </Card>
 
-      <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
+      <Dialog open={pickerOpen} onOpenChange={(open) => (open ? setPickerOpen(true) : resetPicker())}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Nouveau message</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant={pickerMode === "direct" ? "default" : "outline"}
+                onClick={() => setPickerMode("direct")}
+              >
+                Message direct
+              </Button>
+              <Button
+                size="sm"
+                variant={pickerMode === "group" ? "default" : "outline"}
+                onClick={() => setPickerMode("group")}
+              >
+                <Users className="size-4" /> Groupe
+              </Button>
+            </div>
+
+            {pickerMode === "group" && (
+              <Input
+                placeholder="Nom du groupe..."
+                value={groupTitle}
+                onChange={(e) => setGroupTitle(e.target.value)}
+                maxLength={120}
+                aria-label="Nom du groupe"
+              />
+            )}
+
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
@@ -689,6 +855,26 @@ export default function MessagesPage() {
               />
             </div>
 
+            {pickerMode === "group" && groupAdmins.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {groupAdmins.map((a) => (
+                  <span
+                    key={a.id}
+                    className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs"
+                  >
+                    {a.name}
+                    <button
+                      onClick={() => setGroupAdmins((prev) => prev.filter((x) => x.id !== a.id))}
+                      aria-label={`Retirer ${a.name}`}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+
             <div className="max-h-56 overflow-y-auto space-y-1" role="region" aria-label="Résultats de recherche" tabIndex={0}>
               {searchingAdmins && (
                 <div className="flex justify-center py-4">
@@ -698,24 +884,38 @@ export default function MessagesPage() {
               {!searchingAdmins && admins.length === 0 && adminQuery.trim() && (
                 <p className="text-sm text-muted-foreground text-center py-4">Aucun admin trouvé.</p>
               )}
-              {admins.map((a) => (
-                <button
-                  key={a.id}
-                  onClick={() => setSelectedAdmin(a)}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-muted/60 text-left"
-                >
-                  <Avatar className="size-8">
-                    <AvatarFallback>{initials(a.name)}</AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium truncate">{a.name}</p>
-                    <p className="text-xs text-muted-foreground truncate">{a.email}</p>
-                  </div>
-                </button>
-              ))}
+              {admins.map((a) => {
+                const inGroup = groupAdmins.some((x) => x.id === a.id)
+                return (
+                  <button
+                    key={a.id}
+                    onClick={() =>
+                      pickerMode === "group"
+                        ? setGroupAdmins((prev) =>
+                            inGroup ? prev.filter((x) => x.id !== a.id) : [...prev, a],
+                          )
+                        : setSelectedAdmin(a)
+                    }
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left ${
+                      pickerMode === "group" && inGroup ? "bg-primary/10" : "hover:bg-muted/60"
+                    }`}
+                  >
+                    <Avatar className="size-8">
+                      <AvatarFallback>{initials(a.name)}</AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium truncate">{a.name}</p>
+                      <p className="text-xs text-muted-foreground truncate">{a.email}</p>
+                    </div>
+                    {pickerMode === "group" && inGroup && (
+                      <span className="ml-auto text-primary text-xs">sélectionné</span>
+                    )}
+                  </button>
+                )
+              })}
             </div>
 
-            {selectedAdmin && (
+            {pickerMode === "direct" && selectedAdmin && (
               <div className="pt-3 border-t border-border space-y-2">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-muted-foreground">À :</span>
@@ -736,7 +936,7 @@ export default function MessagesPage() {
                   className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
                 />
                 <div className="flex justify-end gap-2">
-                  <Button variant="outline" onClick={() => setPickerOpen(false)}>
+                  <Button variant="outline" onClick={resetPicker}>
                     Annuler
                   </Button>
                   <Button onClick={() => startConversation(selectedAdmin.id)} disabled={!newText.trim()}>
@@ -745,7 +945,113 @@ export default function MessagesPage() {
                 </div>
               </div>
             )}
+
+            {pickerMode === "group" && (
+              <div className="pt-3 border-t border-border space-y-2">
+                <textarea
+                  value={newText}
+                  onChange={(e) => setNewText(e.target.value)}
+                  rows={2}
+                  placeholder="Premier message (optionnel)..."
+                  className="w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary/50"
+                />
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" onClick={resetPicker}>
+                    Annuler
+                  </Button>
+                  <Button onClick={startGroup} disabled={!groupTitle.trim() || groupAdmins.length === 0}>
+                    <Users className="size-4" /> Créer le groupe
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={groupInfoOpen} onOpenChange={setGroupInfoOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{selectedGroup ? conversationLabel(selectedGroup) : "Groupe"}</DialogTitle>
+          </DialogHeader>
+          {selectedGroup && (
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground">
+                {selectedGroup.participants.length} participants
+                {iAmGroupOwner ? " · tu es le créateur du groupe" : ""}
+              </p>
+
+              <div className="max-h-48 overflow-y-auto space-y-1" role="region" aria-label="Participants du groupe" tabIndex={0}>
+                {selectedGroup.participants.map((p) => (
+                  <div key={p.id} className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-muted/50">
+                    <Avatar className="size-7">
+                      <AvatarFallback>{initials(p.name)}</AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm truncate">
+                        {p.name}
+                        {p.id === myId && <span className="text-muted-foreground"> (toi)</span>}
+                      </p>
+                      <p className="text-xs text-muted-foreground truncate">{p.email}</p>
+                    </div>
+                    {p.role === "OWNER" && (
+                      <Badge variant="secondary" className="shrink-0 text-xs">
+                        Créateur
+                      </Badge>
+                    )}
+                    {iAmGroupOwner && p.id !== myId && (
+                      <button
+                        onClick={() => removeGroupParticipant(p.id)}
+                        className="text-muted-foreground hover:text-destructive"
+                        aria-label={`Retirer ${p.name}`}
+                      >
+                        <X className="size-4" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {iAmGroupOwner && (
+                <div className="pt-3 border-t border-border space-y-2">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Ajouter un participant..."
+                      value={addQuery}
+                      onChange={(e) => setAddQuery(e.target.value)}
+                      className="pl-9"
+                    />
+                  </div>
+                  {addResults.length > 0 && (
+                    <div className="max-h-36 overflow-y-auto space-y-1" role="region" aria-label="Admins à ajouter" tabIndex={0}>
+                      {addResults
+                        .filter((a) => !selectedGroup.participants.some((p) => p.id === a.id))
+                        .map((a) => (
+                          <button
+                            key={a.id}
+                            onClick={() => addGroupParticipant(a.id)}
+                            className="w-full flex items-center gap-2 rounded-md px-2 py-1.5 text-left hover:bg-muted/60"
+                          >
+                            <Avatar className="size-6">
+                              <AvatarFallback>{initials(a.name)}</AvatarFallback>
+                            </Avatar>
+                            <span className="text-sm truncate flex-1">{a.name}</span>
+                            <Plus className="size-4 text-primary" />
+                          </button>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="flex justify-between gap-2 pt-2">
+                <Button variant="outline" onClick={() => removeGroupParticipant(myId)}>
+                  Quitter le groupe
+                </Button>
+                <Button onClick={() => setGroupInfoOpen(false)}>Fermer</Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </Page>

@@ -82,7 +82,10 @@ model User {
 
 model Conversation {
   id        String   @id @default(uuid()) @db.Uuid
+  /// DIRECT (2 participants) ou GROUP (N participants)
   type      String   @default("DIRECT")
+  /// Nom du groupe (null pour une conversation directe)
+  title     String?
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
@@ -96,6 +99,8 @@ model Conversation {
 model ConversationParticipant {
   conversationId String   @map("conversation_id") @db.Uuid
   userId         String   @map("user_id") @db.Uuid
+  /// MEMBER ou OWNER (créateur du groupe, droits de gestion)
+  role           String   @default("MEMBER")
   createdAt      DateTime @default(now()) @map("created_at")
 
   conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)

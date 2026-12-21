@@ -44,9 +44,22 @@ export async function uploadMessageAttachment(file: File) {
   }
 }
 
+export interface ConversationParticipantDTO {
+  id: string
+  name: string
+  email: string
+  role: string
+}
+
 export interface ConversationSummary {
   id: string
+  /** DIRECT (2 participants) ou GROUP (N participants). */
+  type: string
+  /** Nom du groupe, null pour une conversation directe. */
+  title: string | null
+  isGroup: boolean
   other: { id: string; name: string; email: string } | null
+  participants: ConversationParticipantDTO[]
   lastMessage: {
     id: string
     type: string
@@ -100,12 +113,63 @@ export interface MessageDTO {
 
 type ParticipantWithUser = {
   userId: string
+  role?: string
   user: { id: string; name: string; email: string }
 }
 
 function otherUserOf(participants: ParticipantWithUser[], myId: string) {
   const other = participants.find((p) => p.userId !== myId)
   return other?.user ?? null
+}
+
+// ── Conversations de groupe ──
+
+export const CONVERSATION_TYPE = { DIRECT: "DIRECT", GROUP: "GROUP" } as const
+export const GROUP_MAX_PARTICIPANTS = 50
+export const PARTICIPANT_ROLE = { MEMBER: "MEMBER", OWNER: "OWNER" } as const
+
+/**
+ * Déduplique une liste d'IDs de participants en excluant l'acteur lui-même.
+ * Fonction pure, testée unitairement.
+ */
+export function normalizeParticipantIds(actorId: string, ids: string[]): string[] {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const raw of ids) {
+    const id = raw.trim()
+    if (!id || id === actorId || seen.has(id)) continue
+    seen.add(id)
+    out.push(id)
+  }
+  return out
+}
+
+/**
+ * Un participant peut gérer un groupe s'il en est le créateur (OWNER) ou s'il
+ * est modérateur (admin). Fonction pure, testée unitairement.
+ */
+export function canManageGroup(role: string | null | undefined, isModerator: boolean): boolean {
+  return isModerator || role === PARTICIPANT_ROLE.OWNER
+}
+
+/**
+ * Titre affichable d'une conversation : nom du groupe s'il existe, sinon les
+ * prénoms des autres participants (max 3 + « … »).
+ */
+export function conversationDisplayTitle(input: {
+  type: string
+  title: string | null
+  participantNames: string[]
+  myId: string
+}): string {
+  if (input.type === CONVERSATION_TYPE.GROUP) {
+    const title = input.title?.trim()
+    if (title) return title
+    if (input.participantNames.length === 0) return "Groupe"
+    const shown = input.participantNames.slice(0, 3).join(", ")
+    return input.participantNames.length > 3 ? `${shown}…` : shown
+  }
+  return input.participantNames[0] ?? "Conversation"
 }
 
 /**
@@ -138,7 +202,16 @@ export async function listConversations(userId: string): Promise<ConversationSum
 
   return conversations.map((c) => ({
     id: c.id,
+    type: c.type,
+    title: c.title,
+    isGroup: c.type === CONVERSATION_TYPE.GROUP,
     other: otherUserOf(c.participants as ParticipantWithUser[], userId),
+    participants: (c.participants as ParticipantWithUser[]).map((p) => ({
+      id: p.user.id,
+      name: p.user.name,
+      email: p.user.email,
+      role: p.role ?? PARTICIPANT_ROLE.MEMBER,
+    })),
     lastMessage: c.messages[0]
       ? {
           id: c.messages[0].id,
@@ -704,4 +777,180 @@ export async function startConversationAsMember(
   const conversationId = await findOrCreateDirectConversation(memberId, adminId)
   const message = await sendMessage(conversationId, memberId, content, attachment)
   return { conversationId, message }
+}
+
+// ── Conversations de groupe (N participants) ──
+
+/**
+ * Diffuse un événement de mise à jour de conversation à tous ses participants
+ * (même canal temps réel que les messages : diffusion en étoile via Redis).
+ */
+async function publishConversationUpdated(conversationId: string, userIds: string[]) {
+  await Promise.all(
+    userIds.map((userId) =>
+      publishMessage(userId, { type: "CONVERSATION_UPDATED", conversationId }).catch((err) =>
+        log.warn({ err, userId, errorCode: "INTEGRATION_ERROR" }, "Échec diffusion conversation"),
+      ),
+    ),
+  )
+}
+
+async function assertUsersExist(userIds: string[]): Promise<void> {
+  if (userIds.length === 0) return
+  const users = await prisma.user.findMany({
+    where: { id: { in: userIds }, deletedAt: null, isActive: true },
+    select: { id: true },
+  })
+  const found = new Set(users.map((u) => u.id))
+  const missing = userIds.filter((id) => !found.has(id))
+  if (missing.length > 0) throw new AuthError(msg.member.NOT_FOUND, 404)
+}
+
+/**
+ * Crée une conversation de groupe (N participants). Le créateur devient OWNER.
+ * Envoie éventuellement un premier message. Le fan-out temps réel est assuré
+ * par `sendMessage` (un événement par participant).
+ */
+export async function createGroupConversation(
+  creatorId: string,
+  input: {
+    title: string
+    participantIds: string[]
+    content?: string
+    attachment?: MessageAttachment | null
+  },
+): Promise<{ conversationId: string; message: MessageDTO | null }> {
+  const title = input.title.trim()
+  if (!title) throw new AuthError(msg.support.GROUP_TITLE_REQUIRED, 400)
+
+  const participantIds = normalizeParticipantIds(creatorId, input.participantIds)
+  if (participantIds.length === 0) throw new AuthError(msg.member.NOT_FOUND, 400)
+  if (participantIds.length + 1 > GROUP_MAX_PARTICIPANTS) {
+    throw new AuthError(msg.support.GROUP_TOO_LARGE, 400)
+  }
+  await assertUsersExist(participantIds)
+
+  const created = await prisma.conversation.create({
+    data: {
+      type: CONVERSATION_TYPE.GROUP,
+      title,
+      participants: {
+        create: [
+          { userId: creatorId, role: PARTICIPANT_ROLE.OWNER },
+          ...participantIds.map((userId) => ({ userId })),
+        ],
+      },
+    },
+  })
+
+  await invalidatePrefix("conv:")
+  await publishConversationUpdated(created.id, [creatorId, ...participantIds])
+
+  let message: MessageDTO | null = null
+  if (input.content?.trim() || input.attachment) {
+    message = await sendMessage(
+      created.id,
+      creatorId,
+      input.content ?? "",
+      input.attachment ?? null,
+    )
+  }
+
+  return { conversationId: created.id, message }
+}
+
+async function getGroupForActor(conversationId: string, actorId: string) {
+  const conversation = await prisma.conversation.findFirst({
+    where: {
+      id: conversationId,
+      type: CONVERSATION_TYPE.GROUP,
+      participants: { some: { userId: actorId } },
+    },
+    include: { participants: true },
+  })
+  if (!conversation) throw new AuthError(msg.support.CONVERSATION_NOT_FOUND, 404)
+  return conversation
+}
+
+/**
+ * Ajoute des participants à un groupe. Réservé au créateur (OWNER) du groupe
+ * ou à un modérateur. Diffuse la mise à jour à tous les participants.
+ */
+export async function addGroupParticipants(
+  conversationId: string,
+  actorId: string,
+  userIds: string[],
+): Promise<{ added: string[] }> {
+  const group = await getGroupForActor(conversationId, actorId)
+  const actor = group.participants.find((p) => p.userId === actorId)
+  if (!canManageGroup(actor?.role, await isModerator(actorId))) {
+    throw new AuthError(msg.support.GROUP_MANAGE_FORBIDDEN, 403)
+  }
+
+  const existing = new Set(group.participants.map((p) => p.userId))
+  const toAdd = normalizeParticipantIds(actorId, userIds).filter((id) => !existing.has(id))
+  if (toAdd.length === 0) return { added: [] }
+  if (group.participants.length + toAdd.length > GROUP_MAX_PARTICIPANTS) {
+    throw new AuthError(msg.support.GROUP_TOO_LARGE, 400)
+  }
+  await assertUsersExist(toAdd)
+
+  await prisma.conversationParticipant.createMany({
+    data: toAdd.map((userId) => ({ conversationId, userId })),
+    skipDuplicates: true,
+  })
+  await prisma.conversation.update({
+    where: { id: conversationId },
+    data: { updatedAt: new Date() },
+  })
+  await invalidatePrefix("conv:")
+  await publishConversationUpdated(conversationId, [...existing, ...toAdd])
+
+  return { added: toAdd }
+}
+
+/**
+ * Retire un participant d'un groupe. Chacun peut quitter le groupe ; seul le
+ * créateur (OWNER) ou un modérateur peut retirer quelqu'un d'autre. Si l'OWNER
+ * part, le plus ancien participant restant devient OWNER.
+ */
+export async function removeGroupParticipant(
+  conversationId: string,
+  actorId: string,
+  targetUserId: string,
+): Promise<void> {
+  const group = await getGroupForActor(conversationId, actorId)
+  const actor = group.participants.find((p) => p.userId === actorId)
+  const target = group.participants.find((p) => p.userId === targetUserId)
+  if (!target) throw new AuthError(msg.support.GROUP_PARTICIPANT_NOT_FOUND, 404)
+
+  const isSelf = targetUserId === actorId
+  if (!isSelf && !canManageGroup(actor?.role, await isModerator(actorId))) {
+    throw new AuthError(msg.support.GROUP_MANAGE_FORBIDDEN, 403)
+  }
+  if (group.participants.length <= 1) {
+    throw new AuthError(msg.support.GROUP_LAST_PARTICIPANT, 400)
+  }
+
+  await prisma.conversationParticipant.delete({
+    where: { conversationId_userId: { conversationId, userId: targetUserId } },
+  })
+
+  if (target.role === PARTICIPANT_ROLE.OWNER) {
+    const remaining = group.participants
+      .filter((p) => p.userId !== targetUserId)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+    if (remaining[0]) {
+      await prisma.conversationParticipant.update({
+        where: { conversationId_userId: { conversationId, userId: remaining[0].userId } },
+        data: { role: PARTICIPANT_ROLE.OWNER },
+      })
+    }
+  }
+
+  await invalidatePrefix("conv:")
+  await publishConversationUpdated(
+    conversationId,
+    group.participants.map((p) => p.userId),
+  )
 }
