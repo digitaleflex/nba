@@ -61,7 +61,6 @@ export const ADMIN_CONTEXTS: AdminContextDef[] = [
       { value: "signals", label: "Signaux" },
       { value: "emails", label: "E-mails" },
       { value: "notifications", label: "Notifications" },
-      { value: "formation", label: "Formation" },
     ],
   },
   {

@@ -241,7 +241,7 @@ const adminStandaloneLinks: Record<string, NavItem[]> = {
     {
       id: "cache",
       href: "/admin/cache",
-      label: "Cache",
+      label: "Santé & services",
       icon: Database,
       section: "systeme",
       isActive: (pathname) => pathname === "/admin/cache",
@@ -289,7 +289,7 @@ function adminTabLink(value: string, icon: LucideIcon, section: string, required
     // Pas de restriction par défaut : les autres appels restent inchangés.
     ...(requiredRoles ? { requiredRoles } : {}),
     isActive: (pathname: string, searchParams: URLSearchParams) =>
-      pathname === "/admin" && (searchParams.get("tab") ?? "dashboard") === value,
+      pathname === "/admin" && normalizeAdminTab(searchParams.get("tab")) === value,
   }
 }
 
@@ -305,12 +305,18 @@ function adminPageLink(
   return { id, href, label, icon, section, isActive: match, badge }
 }
 
+/**
+ * Entrée d'accueil de l'admin, rendue hors section et en premier dans la
+ * sidebar et le menu mobile. Le tableau de bord n'appartient à aucun rayon métier.
+ */
+export const ADMIN_HOME_ITEM: NavItem = adminTabLink("dashboard", LayoutDashboard, "accueil")
+
 const adminSidebarSections: NavSection[] = [
   {
     id: "a-traiter",
     label: "À traiter",
     items: [
-      adminPageLink("review", "/admin/a-traiter", "Vue d'ensemble", Inbox, "a-traiter",
+      adminPageLink("review", "/admin/a-traiter", "File de traitement", Inbox, "a-traiter",
         (pathname) => pathname === "/admin/a-traiter", "pendingReview"),
       adminTabLink("requests", ListTodo, "a-traiter"),
       adminTabLink("kyc", FileCheck, "a-traiter"),
@@ -346,7 +352,6 @@ const adminSidebarSections: NavSection[] = [
     id: "pilotage",
     label: "Pilotage",
     items: [
-      adminTabLink("dashboard", LayoutDashboard, "pilotage"),
       adminPageLink("tracker", "/admin/tracker", "Tracker", Radar, "pilotage",
         (pathname) => pathname.startsWith("/admin/tracker")),
       adminPageLink("coaching", "/admin/coaching", "Journaux des membres", BookOpen, "pilotage",
@@ -520,4 +525,54 @@ export function getSidebarSections(space: NavSpace, role?: UserRole): NavSection
 export function getSidebarItems(space: NavSpace, role?: UserRole): NavItem[] {
   const sections = getSidebarSections(space, role)
   return sections.flatMap((section) => section.items)
+}
+
+// Alias d'onglets admin conservés pour compatibilité des URLs existantes.
+const ADMIN_TAB_ALIASES: Record<string, string> = {
+  users: "membres",
+}
+
+/** Normalise un onglet admin (`users` → `membres`, vide → `dashboard`). */
+export function normalizeAdminTab(tab: string | null | undefined): string {
+  const value = tab || "dashboard"
+  return ADMIN_TAB_ALIASES[value] ?? value
+}
+
+export interface AdminNavLocation {
+  section: NavSection
+  item: NavItem
+}
+
+const ADMIN_HOME_SECTION: NavSection = { id: "accueil", label: "", items: [ADMIN_HOME_ITEM] }
+
+/**
+ * Retrouve l'entrée de navigation admin correspondant à une URL.
+ * Sert de source unique à la sidebar, au fil d'Ariane et au titre mobile.
+ */
+export function getAdminNavLocation(
+  pathname: string,
+  tab?: string | null,
+): AdminNavLocation | null {
+  const sections = [ADMIN_HOME_SECTION, ...adminSidebarSections, ...getSuperAdminSections()]
+
+  if (pathname === "/admin" || pathname === "/admin/") {
+    const activeTab = normalizeAdminTab(tab)
+    for (const section of sections) {
+      const item = section.items.find((i) => i.id === activeTab)
+      if (item) return { section, item }
+    }
+    return null
+  }
+
+  for (const section of sections) {
+    for (const item of section.items) {
+      // Les onglets `?tab=` ne sont pas des chemins.
+      if (item.href.startsWith("/admin?tab=")) continue
+      if (pathname === item.href || pathname.startsWith(`${item.href}/`)) {
+        return { section, item }
+      }
+    }
+  }
+
+  return null
 }

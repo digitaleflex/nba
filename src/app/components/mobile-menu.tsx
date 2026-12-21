@@ -9,6 +9,7 @@ import { PushAlertsCard } from "@nba/components/push-alerts-card"
 import { useLogout } from "@nba/hooks/use-logout"
 import { ReportBugDialog } from "@nba/components/report-bug-dialog"
 import {
+  ADMIN_HOME_ITEM,
   getMenuNavItems,
   getSidebarSections,
   getSuperAdminSections,
@@ -77,10 +78,11 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
             </Button>
           </DialogHeader>
 
-          <nav aria-label="Navigation" className="flex-1 overflow-y-auto p-3 space-y-1" tabIndex={0}>
+          <nav aria-label="Navigation principale" className="flex-1 overflow-y-auto p-3 space-y-1" tabIndex={0}>
             {space === "admin" ? (
               (() => {
                 const sections = [
+                  { label: "", items: [ADMIN_HOME_ITEM] },
                   ...getSidebarSections("admin", user.role).map((s) => ({ label: s.label, items: s.items })),
                   ...(user.role === "SUPER_ADMIN"
                     ? getSuperAdminSections().map((s) => ({ label: s.label, items: s.items as NavItem[] }))
@@ -91,9 +93,11 @@ export function MobileMenu({ space, user }: MobileMenuProps) {
                   if (sectionLinks.length === 0) return []
                   return [
                     si > 0 ? <div key={`sep-${si}`} className="h-3" /> : null,
-                    <p key={`h-${si}`} className="px-3 pt-1 pb-1 text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                      {section.label}
-                    </p>,
+                    section.label ? (
+                      <p key={`h-${si}`} className="px-3 pt-1 pb-1 text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                        {section.label}
+                      </p>
+                    ) : null,
                     ...sectionLinks.map((link) => {
                       const Icon = link.icon
                       const isActive = isNavItemActive(link, pathname, searchParams)

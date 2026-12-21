@@ -32,7 +32,7 @@ import { FraudStatusIndicator } from "./components/fraud-status-indicator"
 
 import { OpenPanelArgs, RegisterRefetch } from "./features/types"
 import { getTabLabel } from "./admin-context"
-import { getSidebarSections } from "@nba/config/navigation"
+import { getSidebarSections, normalizeAdminTab } from "@nba/config/navigation"
 
 const AdminContextPanel = dynamic(
   () => import("./components/admin-context-panel").then((mod) => mod.AdminContextPanel),
@@ -96,9 +96,9 @@ function LockedMessage({ title, desc }: { title: string; desc: string }) {
 function AdminConsoleContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const rawTab = searchParams.get("tab") || "dashboard"
-  // Alias temporaire issu de la fusion Membres+Comptes (#373) : ?tab=users redirige vers ?tab=membres.
-  const activeTab = rawTab === "users" ? "membres" : rawTab
+  const rawTab = searchParams.get("tab")
+  // Alias issu de la fusion Membres+Comptes (#373) : ?tab=users redirige vers ?tab=membres.
+  const activeTab = normalizeAdminTab(rawTab)
   const { isSuperAdmin } = useAdminRole()
   const adminSections = getSidebarSections("admin", isSuperAdmin ? "SUPER_ADMIN" : "ADMIN")
   const SYSTEM_TABS = ["settings", "crons"]

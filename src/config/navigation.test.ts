@@ -1,14 +1,17 @@
 import { describe, it, expect } from "vitest"
 import { Home } from "lucide-react"
 import {
+  ADMIN_HOME_ITEM,
   badgeForNavItem,
   NAVIGATION,
   filterNavItems,
+  getAdminNavLocation,
   getMobileNavItems,
   getMenuNavItems,
   getSidebarSections,
   getSuperAdminSections,
   isNavItemActive,
+  normalizeAdminTab,
 } from "./navigation"
 
 describe("navigation config", () => {
@@ -73,10 +76,28 @@ describe("navigation config", () => {
   })
 
   it("considère /admin sans ?tab comme le tableau de bord (tab par défaut)", () => {
+    expect(isNavItemActive(ADMIN_HOME_ITEM, "/admin", new URLSearchParams())).toBe(true)
+  })
+
+  it("place le tableau de bord hors des sections métier", () => {
     const sections = getSidebarSections("admin", "ADMIN")
-    const dashboard = sections.flatMap((s) => s.items).find((i) => i.id === "dashboard")
-    expect(dashboard).toBeDefined()
-    expect(isNavItemActive(dashboard!, "/admin", new URLSearchParams())).toBe(true)
+    expect(sections.flatMap((s) => s.items).find((i) => i.id === "dashboard")).toBeUndefined()
+    expect(ADMIN_HOME_ITEM.id).toBe("dashboard")
+  })
+
+  it("normalise les alias d'onglets admin", () => {
+    expect(normalizeAdminTab("users")).toBe("membres")
+    expect(normalizeAdminTab(null)).toBe("dashboard")
+    expect(normalizeAdminTab("kyc")).toBe("kyc")
+  })
+
+  it("retrouve l'entrée de navigation d'un onglet ou d'un chemin", () => {
+    expect(getAdminNavLocation("/admin", "kyc")?.item.label).toBe("KYC")
+    expect(getAdminNavLocation("/admin", "users")?.item.id).toBe("membres")
+    expect(getAdminNavLocation("/admin", null)?.item.id).toBe("dashboard")
+    expect(getAdminNavLocation("/admin/messages")?.item.label).toBe("Messagerie")
+    expect(getAdminNavLocation("/admin/webhooks/dlq")?.item.id).toBe("dlq")
+    expect(getAdminNavLocation("/admin/security/fraud")).toBeNull()
   })
 
   it("n'ajoute pas d'entrée Système à la barre mobile du SUPER_ADMIN (section injectée à part)", () => {

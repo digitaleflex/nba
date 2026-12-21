@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { BrandLogo } from "@nba/app/components/brand-logo"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
@@ -9,11 +9,13 @@ import { Button, cn } from "@nba/design-system"
 import { useMessagingUnread } from "@nba/lib/messaging-unread"
 import { useLogout } from "@nba/hooks/use-logout"
 import {
+  ADMIN_HOME_ITEM,
   badgeForNavItem,
   getSidebarSections,
   getSuperAdminSections,
   isNavItemActive,
   type NavBadgeCounts,
+  type NavItem,
   type NavSpace,
   type UserRole,
 } from "@nba/config/navigation"
@@ -83,7 +85,66 @@ export function Sidebar({ space, user }: SidebarProps) {
     pendingReview > 0 ? (pendingReview > 9 ? "9+" : String(pendingReview)) : null
   const counts: NavBadgeCounts = { messages: messagesBadge, pendingReview: reviewBadge }
 
+  // Garde l'item actif visible quand la liste dépasse la hauteur de la sidebar.
+  const activeRef = useRef<HTMLAnchorElement | null>(null)
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest" })
+  }, [pathname, searchParams])
+
   const showAdminSwitch = space === "dashboard" && (user.role === "ADMIN" || user.role === "SUPER_ADMIN")
+
+  const renderLink = (link: NavItem) => {
+    const Icon = link.icon
+    const isActive = isNavItemActive(link, pathname, searchParams)
+    const itemBadge = badgeForNavItem(link.badge, counts)
+    return (
+      <Link
+        key={link.id}
+        ref={isActive ? activeRef : undefined}
+        href={link.href}
+        aria-current={isActive ? "page" : undefined}
+        className={cn(
+          "flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          isCollapsed ? "justify-center" : "gap-3.5",
+          isActive
+            ? "bg-primary text-primary-foreground font-semibold"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted"
+        )}
+        title={isCollapsed ? link.label : undefined}
+      >
+        {isActive && !isCollapsed && (
+          <span className="sr-only">Page active</span>
+        )}
+        <span className="relative inline-flex shrink-0">
+          <Icon
+            className={cn(
+              "size-5 transition-transform duration-200 group-hover:scale-105",
+              isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground"
+            )}
+          />
+          {itemBadge != null && isCollapsed && (
+            <span className="absolute -top-1 -right-1 size-2 rounded-full bg-primary ring-2 ring-card" />
+          )}
+        </span>
+        {!isCollapsed && (
+          <span className="truncate flex items-center gap-2">
+            {link.label}
+            {itemBadge != null && (
+              <motion.span
+                key={itemBadge}
+                initial={{ scale: reduce ? 1 : 1.5 }}
+                animate={{ scale: 1 }}
+                transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 300, damping: 12 }}
+                className="inline-flex min-w-5 h-5 px-1.5 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold tabular-nums"
+              >
+                {itemBadge}
+              </motion.span>
+            )}
+          </span>
+        )}
+      </Link>
+    )
+  }
 
   return (
     <aside
@@ -115,66 +176,20 @@ export function Sidebar({ space, user }: SidebarProps) {
           )}
         </div>
 
-        <nav aria-label="Navigation" className={isCollapsed ? "space-y-1.5" : "space-y-5"}
-        >
+        <nav aria-label="Navigation principale" className={isCollapsed ? "space-y-1.5" : "space-y-5"}>
+          {space === "admin" && (
+            <div className={cn("space-y-1", !isCollapsed && "pb-2")}>
+              {renderLink(ADMIN_HOME_ITEM)}
+            </div>
+          )}
           {sections.map((section, sectionIdx) => (
             <div key={section.id} aria-labelledby={isCollapsed ? undefined : `section-${section.id}`} className={cn("space-y-1", sectionIdx > 0 && !isCollapsed && "pt-2")}>
               {!isCollapsed && section.label && (
-                <p className="flex items-center gap-2 px-3 text-xs uppercase font-bold tracking-widest text-muted-foreground">
+                <h2 id={`section-${section.id}`} className="flex items-center gap-2 px-3 text-xs uppercase font-bold tracking-widest text-muted-foreground">
                   {section.label}
-                </p>
+                </h2>
               )}
-              {section.items.map((link) => {
-                const Icon = link.icon
-                const isActive = isNavItemActive(link, pathname, searchParams)
-                const itemBadge = badgeForNavItem(link.badge, counts)
-                return (
-                  <Link
-                    key={link.id}
-                    href={link.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                      isCollapsed ? "justify-center" : "gap-3.5",
-                      isActive
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                    )}
-                    title={isCollapsed ? link.label : undefined}
-                  >
-                    {isActive && !isCollapsed && (
-                      <span className="sr-only">Page active</span>
-                    )}
-                    <span className="relative inline-flex shrink-0">
-                      <Icon
-                        className={cn(
-                          "size-5 transition-transform duration-200 group-hover:scale-105",
-                          isActive ? "text-primary-foreground" : "text-muted-foreground group-hover:text-foreground"
-                        )}
-                      />
-                      {itemBadge != null && isCollapsed && (
-                        <span className="absolute -top-1 -right-1 size-2 rounded-full bg-primary ring-2 ring-card" />
-                      )}
-                    </span>
-                    {!isCollapsed && (
-                      <span className="truncate flex items-center gap-2">
-                        {link.label}
-                        {itemBadge != null && (
-                          <motion.span
-                            key={itemBadge}
-                            initial={{ scale: reduce ? 1 : 1.5 }}
-                            animate={{ scale: 1 }}
-                            transition={reduce ? { duration: 0.001 } : { type: "spring", stiffness: 300, damping: 12 }}
-                            className="inline-flex min-w-5 h-5 px-1.5 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold tabular-nums"
-                          >
-                            {itemBadge}
-                          </motion.span>
-                        )}
-                      </span>
-                    )}
-                  </Link>
-                )
-              })}
+              {section.items.map(renderLink)}
             </div>
           ))}
 
