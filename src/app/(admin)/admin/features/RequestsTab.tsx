@@ -325,8 +325,8 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
             const card = (
               <Card key={req.id} className="border-border/60 bg-card">
                 <CardContent className="p-5 space-y-4">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-start gap-2">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-2 min-w-0">
                     {pending && (
                       <Checkbox
                         checked={selectedIds.has(req.id)}
@@ -343,18 +343,21 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
                     {plans.length > 0 ? (
-                      <select
-                        aria-label="Changer de plan"
-                        value={req.plan.id}
-                        onChange={(e) => handleChangePlan(req.id, e.target.value)}
-                        className="text-xs border border-border rounded-md bg-card px-2 py-1 text-foreground cursor-pointer outline-none focus:border-primary/50 max-w-[140px] truncate min-h-11 md:min-h-0"
-                      >
-                        {plans.map((p) => (
-                          <option key={p.id} value={p.id}>{p.name}</option>
-                        ))}
-                      </select>
+                      <label className="flex flex-col items-end gap-0.5">
+                        <span className="text-xs uppercase tracking-wide text-muted-foreground">Plan demandé</span>
+                        <select
+                          aria-label="Plan demandé"
+                          value={req.plan.id}
+                          onChange={(e) => handleChangePlan(req.id, e.target.value)}
+                          className="text-xs border border-border rounded-md bg-card px-2 py-1 text-foreground cursor-pointer outline-none focus:border-primary/50 max-w-[140px] truncate min-h-11 md:min-h-0"
+                        >
+                          {plans.map((p) => (
+                            <option key={p.id} value={p.id}>{p.name}</option>
+                          ))}
+                        </select>
+                      </label>
                     ) : (
                       <Badge variant="outline" className="text-xs border-border">
                         {req.plan.name}
@@ -374,12 +377,36 @@ export function RequestsTab({ cachedGet, invalidate, refreshOps }: RequestsTabPr
                     <span>Progression Onboarding</span>
                     <span className="font-semibold text-foreground">{req.onboarding.progress}%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-neutral-800 rounded-full overflow-hidden">
+                  <div
+                    role="progressbar"
+                    aria-label="Progression onboarding"
+                    aria-valuenow={req.onboarding.progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 w-full bg-muted rounded-full overflow-hidden"
+                  >
                     <div
                       style={{ width: `${req.onboarding.progress}%` }}
                       className="h-full bg-primary transition-all duration-300"
                     />
                   </div>
+                  {req.onboarding.checklist && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5">
+                      {[
+                        { done: req.onboarding.checklist.emailVerified, label: "E-mail" },
+                        { done: req.onboarding.checklist.kycSubmitted, label: "KYC" },
+                        { done: req.onboarding.checklist.brokerSubmitted, label: "Broker" },
+                        { done: req.onboarding.checklist.reviewed, label: "Validation" },
+                      ].map((step) => (
+                        <span
+                          key={step.label}
+                          className={step.done ? "text-success" : "text-muted-foreground"}
+                        >
+                          {step.done ? "✓" : "○"} {step.label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {req.status !== "PENDING" && (
